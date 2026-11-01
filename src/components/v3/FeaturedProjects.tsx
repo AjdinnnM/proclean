@@ -128,6 +128,40 @@ const PROJECTS: Project[] = [
       { src: "/images/photos/kalea-sajam/kalea-sajam-blagovaonica.jpg", alt: "Izložbeni postav spreman za posjetitelje" },
     ],
   },
+  {
+    slug: "zf-event-bugatti-rimac",
+    title: "Event za ZF Aftermarket",
+    client: "Test staza Bugatti Rimac · organizator Day Holiday",
+    badge: "Čišćenje na eventu",
+    period: "Višednevni event",
+    cover: "/images/photos/zf-event/zf-event-ulaz-welcome.jpg",
+    href: "/reference/zf-event-bugatti-rimac",
+    summary:
+      "Agencija Day Holiday organizirala je višednevni poslovni event za ZF Aftermarket na test stazi Bugatti Rimac. Pro Clean je pripremio cijeli prostor prije dolaska gostiju — učionice, prijemni prostor, terasu i sanitarije — i zatim ostao na lokaciji održavajući čistoću između svake grupe i smjene, do predaje prostora.",
+    stats: [
+      { value: "Više dana", label: "trajanje eventa" },
+      { value: "Test staza", label: "Bugatti Rimac" },
+      { value: "Day Holiday", label: "organizator" },
+    ],
+    scope: [
+      "Priprema cijelog prostora prije dolaska gostiju",
+      "Čišćenje učionica i prezentacijskih prostorija",
+      "Priprema prijemnog prostora i registracije",
+      "Strojno pranje vanjske terase i prilaza",
+      "Održavanje čistoće između grupa i smjena",
+      "Sanitarni čvorovi i odvoz otpada tijekom eventa",
+    ],
+    gallery: [
+      { src: "/images/photos/zf-event/zf-event-dolazak-rimac.jpg", alt: "Pro Clean ekipa dolazi na test stazu Bugatti Rimac" },
+      { src: "/images/photos/zf-event/zf-event-ulaz-welcome.jpg", alt: "Čišćenje ulaznog prostora prije dolaska gostiju" },
+      { src: "/images/photos/zf-event/zf-event-ucionica-usisavanje.jpg", alt: "Usisavanje učionice tijekom ZF eventa" },
+      { src: "/images/photos/zf-event/zf-event-ucionica-spremna.jpg", alt: "Učionica pripremljena za prezentaciju" },
+      { src: "/images/photos/zf-event/zf-event-registracija.jpg", alt: "Prijemni prostor i registracija sudionika" },
+      { src: "/images/photos/zf-event/zf-event-terasa-oprana.jpg", alt: "Terasa nakon strojnog pranja" },
+      { src: "/images/photos/zf-event/zf-event-terasa-lounge.jpg", alt: "Lounge prostor pripremljen za pauze" },
+      { src: "/images/photos/zf-event/zf-event-zgrada-dan.jpg", alt: "Lokacija eventa na test stazi Bugatti Rimac" },
+    ],
+  },
 ];
 
 export function FeaturedProjects() {
@@ -169,7 +203,7 @@ export function FeaturedProjects() {
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {PROJECTS.map((p) => (
             <button
               key={p.slug}
@@ -183,7 +217,7 @@ export function FeaturedProjects() {
                   alt={p.title}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+                  sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 <span className="absolute top-4 left-4 bg-[#3B82F6] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">

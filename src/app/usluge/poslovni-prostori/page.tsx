@@ -273,7 +273,7 @@ export default function PoslovniProstoriPage() {
         <div className="max-w-6xl mx-auto px-5">
           <Reveal className="text-xs font-bold text-[#3B82F6] uppercase tracking-widest mb-5 text-center">Naše reference</Reveal>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          <div className="grid md:grid-cols-2 gap-5 lg:gap-6">
             <Reveal variant="left">
               <a href="/reference/cvjecarna-skrinjaric" className="group block rounded-[20px] overflow-hidden shadow-lg border border-gray-100 relative h-full">
                 <div className="relative w-full h-[220px] sm:h-[260px] md:h-[300px] lg:h-[340px]">
@@ -336,7 +336,7 @@ export default function PoslovniProstoriPage() {
                     alt="Kalea salon namještaja, Family Mall Zagreb — Pro Clean"
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(min-width:1024px) 380px, (min-width:768px) 50vw, 100vw"
+                    sizes="(min-width:768px) 50vw, 100vw"
                     style={{ transform: "translateZ(0)" }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -351,6 +351,33 @@ export default function PoslovniProstoriPage() {
                     </span>
                   </div>
                   <span className="absolute top-4 left-5 bg-[#3B82F6] text-white text-xs font-bold px-3 py-1.5 rounded-full">Salon namještaja</span>
+                </div>
+              </a>
+            </Reveal>
+
+            <Reveal variant="up" delay={350}>
+              <a href="/reference/zf-event-bugatti-rimac" className="group block rounded-[20px] overflow-hidden shadow-lg border border-gray-100 relative h-full">
+                <div className="relative w-full h-[220px] sm:h-[260px] md:h-[300px] lg:h-[340px]">
+                  <Image
+                    src="/images/photos/zf-event/zf-event-ulaz-welcome.jpg"
+                    alt="Čišćenje na eventu za ZF Aftermarket, test staza Bugatti Rimac — Pro Clean Zagreb"
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes="(min-width:768px) 50vw, 100vw"
+                    style={{ transform: "translateZ(0)" }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3">
+                    <div className="min-w-0">
+                      <span className="text-xs font-bold text-white/70 uppercase tracking-widest block mb-1">Referenca</span>
+                      <span className="text-white font-extrabold text-lg md:text-xl leading-snug block">ZF Aftermarket<br /> — test staza Bugatti Rimac</span>
+                      <span className="text-white/60 text-xs block mt-1">Priprema i održavanje prostora na eventu</span>
+                    </div>
+                    <span className="flex items-center gap-1.5 bg-white text-[#3B82F6] text-xs font-bold px-4 py-2 rounded-full group-hover:bg-[#3B82F6] group-hover:text-white transition-colors shrink-0">
+                      Pogledaj →
+                    </span>
+                  </div>
+                  <span className="absolute top-4 left-5 bg-[#3B82F6] text-white text-xs font-bold px-3 py-1.5 rounded-full">Event</span>
                 </div>
               </a>
             </Reveal>
