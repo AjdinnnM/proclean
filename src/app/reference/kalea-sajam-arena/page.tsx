@@ -50,10 +50,10 @@ const jsonLd = {
   author: { "@type": "Organization", name: "Pro Clean", url: "https://www.procleanzg.com" },
   publisher: { "@type": "Organization", name: "Pro Clean", url: "https://www.procleanzg.com" },
   image: "https://www.procleanzg.com/images/photos/kalea-sajam/kalea-sajam-kuhinja.jpg",
-  about: {
-    "@type": "Event",
-    name: "Sajam namještaja i dizajna",
-    location: { "@type": "Place", name: "Arena Zagreb", address: { "@type": "PostalAddress", addressLocality: "Zagreb", addressCountry: "HR" } },
+  contentLocation: {
+    "@type": "Place",
+    name: "Arena Zagreb",
+    address: { "@type": "PostalAddress", addressLocality: "Zagreb", addressCountry: "HR" },
   },
 };
 

@@ -54,16 +54,10 @@ const jsonLd = {
   author: { "@type": "Organization", name: "Pro Clean", url: abs("/") },
   publisher: { "@type": "Organization", name: "Pro Clean", url: abs("/") },
   image: abs(HERO),
-  about: {
-    "@type": "Event",
-    name: "ZF Aftermarket Tech Days",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    organizer: { "@type": "Organization", name: "Day Holiday" },
-    location: {
-      "@type": "Place",
-      name: "Test staza Bugatti Rimac",
-      address: { "@type": "PostalAddress", addressCountry: "HR" },
-    },
+  contentLocation: {
+    "@type": "Place",
+    name: "Test staza Bugatti Rimac",
+    address: { "@type": "PostalAddress", addressCountry: "HR" },
   },
 };
 
