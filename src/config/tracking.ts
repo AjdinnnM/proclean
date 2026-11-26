@@ -6,7 +6,7 @@
  */
 
 /** Google Ads ID računa. Nađeš ga gore desno u Google Adsu, format AW-123456789. */
-export const GOOGLE_ADS_ID = "AW-XXXXXXXXX";
+export const GOOGLE_ADS_ID = "AW-18550352523";
 
 /** GA4 mjerni ID. Već postoji i radi — ne diraj osim ako mijenjaš svojstvo. */
 export const GA4_ID = "G-85VEGE6K4X";
@@ -16,10 +16,10 @@ export const GA4_ID = "G-85VEGE6K4X";
  * Alati → Mjerenje → Konverzije → otvori radnju → "Postavi oznaku sam"
  * Format je uvijek: AW-123456789/AbCdEfGhIj
  */
-export const CONVERSION_PHONE    = "AW-XXXXXXXXX/xxxx";
-export const CONVERSION_WHATSAPP = "AW-XXXXXXXXX/xxxx";
-export const CONVERSION_EMAIL    = "AW-XXXXXXXXX/xxxx";
-export const CONVERSION_FORM     = "AW-XXXXXXXXX/xxxx";
+export const CONVERSION_PHONE    = "AW-18550352523/k75aCNLmlcAdEIvVv41F";
+export const CONVERSION_WHATSAPP = "AW-18550352523/jjXRCNXmlcAdEIvVv41F";
+export const CONVERSION_EMAIL    = "AW-18550352523/cbwICNjmlcAdEIvVv41F";
+export const CONVERSION_FORM     = "AW-18550352523/-hyGCNvmlcAdEIvVv41F";
 
 /** Kontakt podaci koje delegacija prepoznaje u linkovima. */
 export const TEL_NUMBER      = "+385994840416";
