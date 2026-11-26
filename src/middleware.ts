@@ -33,8 +33,14 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   /**
-   * Ne diramo statiku i slike — preusmjeravanje HTML stranica je dovoljno,
-   * a ovako ne usporavamo posluživanje datoteka.
+   * Ne diramo statiku, slike ni /api.
+   *
+   * Statiku zato što je dovoljno preusmjeriti HTML stranice, a ovako ne
+   * usporavamo posluživanje datoteka.
+   *
+   * /api zato što 301 na POST zahtjev smije pretvoriti u GET i baciti sadržaj —
+   * ako netko ima staru karticu otvorenu i pošalje obrazac, upit bi se izgubio.
+   * Ovako obrazac sa stare domene i dalje normalno stigne na mail.
    */
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|images|videos|seo).*)"],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|images|videos|seo).*)"],
 };
