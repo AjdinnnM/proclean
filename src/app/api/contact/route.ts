@@ -7,6 +7,15 @@ type ContactBody = {
   service: string;
   message?: string;
   email?: string;
+  // oznake kampanje — dolaze sa stranice, govore je li upit stigao s oglasa
+  gclid?: string;
+  gbraid?: string;
+  wbraid?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_term?: string;
+  utm_content?: string;
 };
 
 export async function POST(request: NextRequest) {
@@ -30,6 +39,14 @@ export async function POST(request: NextRequest) {
     if (apiKey) {
       const adminEmail = process.env.ADMIN_EMAIL ?? "proclean.hr@outlook.com";
       const fromEmail  = process.env.FROM_EMAIL  ?? "onboarding@resend.dev";
+      // sažetak oznaka kampanje za prikaz u mailu
+      const izvor = [
+        body.gclid || body.gbraid || body.wbraid ? "Google Ads klik" : null,
+        body.utm_campaign ? `kampanja: ${body.utm_campaign}` : null,
+        body.utm_source ? `izvor: ${body.utm_source}` : null,
+        body.utm_term ? `ključna riječ: ${body.utm_term}` : null,
+      ].filter(Boolean).join(" · ");
+
       const html = `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto">
           <div style="background:#0266f0;padding:24px 32px;border-radius:12px 12px 0 0">
@@ -43,6 +60,12 @@ export async function POST(request: NextRequest) {
               <tr><td style="padding:8px 0;color:#666">Usluga:</td><td>${body.service}</td></tr>
               ${body.message ? `<tr><td style="padding:8px 0;color:#666;vertical-align:top">Poruka:</td><td>${body.message}</td></tr>` : ""}
             </table>
+            ${izvor
+              ? `<div style="margin-top:20px;padding:12px 16px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px">
+                   <div style="font-size:12px;color:#9a3412;font-weight:600;margin-bottom:4px">📣 Upit je stigao s oglasa</div>
+                   <div style="font-size:12px;color:#7c2d12">${izvor}</div>
+                 </div>`
+              : ""}
             <p style="margin-top:20px;font-size:12px;color:#999">Primljeno: ${new Date().toLocaleString("hr-HR")}</p>
           </div>
         </div>`;

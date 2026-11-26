@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
+import { Analytics } from "@/components/Analytics";
+import { GA4_ID, GOOGLE_ADS_ID, ADS_SPREMAN, TAG_AKTIVAN } from "@/config/tracking";
 
 const inter = Inter({
   variable: "--font-v3-body",
@@ -43,12 +45,27 @@ export default function RootLayout({
       className={`${inter.variable} ${display.variable} antialiased`}
     >
       <head>
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-85VEGE6K4X" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-85VEGE6K4X');`,
-          }}
-        />
+        {TAG_AKTIVAN && (
+          <>
+            {/* 1. Consent Mode v2 — MORA prije gtag.js. Sve odbijeno dok korisnik ne pristane. */}
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+try{var p=localStorage.getItem('pc_pristanak');if(p==='sve'){gtag('consent','update',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});}}catch(e){}`,
+              }}
+            />
+            {/* 2. Sam tag, asinkrono da ne usporava stranicu */}
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} />
+            {/* 3. Konfiguracija — GA4 uvijek, Ads samo kad je ID upisan */}
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `gtag('js',new Date());gtag('config','${GA4_ID}');`
+                  + (ADS_SPREMAN ? `gtag('config','${GOOGLE_ADS_ID}');` : ""),
+              }}
+            />
+          </>
+        )}
       </head>
       <body
         className="min-h-screen flex flex-col"
@@ -60,6 +77,7 @@ export default function RootLayout({
         }}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );

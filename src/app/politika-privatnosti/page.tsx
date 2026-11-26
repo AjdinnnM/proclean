@@ -120,6 +120,21 @@ export default function PolitikaPrivatnostiPage() {
               postaviti da odbije sve ili neke kolačiće; u tom slučaju pojedini dijelovi
               stranice možda neće ispravno funkcionirati.
             </p>
+            <p>
+              Uz analitiku koristimo i <strong>Google Ads</strong> za mjerenje učinka naših
+              oglasa. Ti kolačići bilježe je li posjet stranici došao s oglasa i je li nakon
+              toga uslijedio kontakt (poziv, poruka ili poslani obrazac), kako bismo znali
+              koji oglasi donose upite. U tu svrhu Google može obrađivati Vaše podatke i
+              izvan Europskog gospodarskog prostora.
+            </p>
+            <p>
+              <strong>Vaš izbor.</strong> Pri prvom posjetu stranici ponudit ćemo Vam izbor
+              između „Prihvati sve“ i „Samo nužni“. Dok ne odaberete, kolačići za analitiku i
+              oglašavanje <strong>ostaju isključeni</strong>. Ako odaberete „Samo nužni“, Google
+              Analytics i Google Ads neće postavljati kolačiće ni primati Vaše podatke. Izbor
+              se pamti u Vašem pregledniku, a možete ga u svakom trenutku promijeniti brisanjem
+              podataka stranice u postavkama preglednika.
+            </p>
 
             <h3 className="legal-h3">c) Podaci o uređaju</h3>
             <p>

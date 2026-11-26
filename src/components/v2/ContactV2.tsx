@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackConversion, atribucija } from "@/lib/tracking";
 
 const SERVICES = [
   "Čišćenje stubišta",
@@ -31,9 +32,12 @@ export function ContactV2() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        // uz upit šaljemo i gclid/UTM da se u mailu vidi je li došao s oglasa
+        body: JSON.stringify({ ...form, ...atribucija() }),
       });
       setStatus(res.ok ? "success" : "error");
+      // konverzija se broji SAMO kad je slanje stvarno uspjelo
+      if (res.ok) trackConversion("form", { form_name: "kontakt" });
     } catch {
       setStatus("error");
     }

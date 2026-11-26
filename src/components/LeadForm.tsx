@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "./Reveal";
 import { cn } from "@/lib/utils";
+import { trackConversion, atribucija } from "@/lib/tracking";
 
 const SERVICES = [
   "Čišćenje stubišta",
@@ -56,7 +57,8 @@ export function LeadForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        // uz upit šaljemo i gclid/UTM da se u mailu vidi je li došao s oglasa
+        body: JSON.stringify({ ...form, ...atribucija() }),
       });
       if (!res.ok) {
         console.error("[LeadForm] API error", res.status);
@@ -64,6 +66,8 @@ export function LeadForm() {
         return;
       }
       setStatus("success");
+      // konverzija se broji SAMO kad je slanje stvarno uspjelo
+      trackConversion("form", { form_name: "lead" });
     } catch (err) {
       console.error("[LeadForm] fetch failed", err);
       setStatus("error");
