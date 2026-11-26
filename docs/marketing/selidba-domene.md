@@ -112,6 +112,20 @@ Bez ovog koraka ide puno sporije.
 - [ ] **Google Ads** — završni URL-ovi u sve 3 kampanje i svi sitelinkovi.
       Preusmjeravanje bi ih spasilo, ali Ads ne voli preusmjeravanja i zna
       srezati ocjenu odredišne stranice. Promijeniti ručno.
+
+      Provjereno u računu — ovi oglasi pokazuju staru domenu:
+
+      | Kampanja | Prikazana putanja |
+      |---|---|
+      | Izgradnja | `procleanzg.com/ciscenje/nakon-radova` |
+      | Garaže | `www.procleanzg.com/čišćenje/garaža` |
+      | Stubišta | `www.procleanzg.com/stubista/zagreb` |
+      | Stubišta | `www.procleanzg.com/zgrade/stubista` |
+      | Stubišta | `www.procleanzg.com/stubista/ponuda` |
+
+      Domenu u prikazanoj putanji Ads povlači iz završnog URL-a, pa je dovoljno
+      promijeniti završni URL — prikazani dio se sredi sam. Sitelinkove treba
+      posebno, oni imaju vlastite URL-ove.
 - [ ] **Google Business Profile** — polje web stranice
 - [ ] **Instagram** — link u opisu profila
 - [ ] **Potpis u e-mailu**
