@@ -8,6 +8,7 @@ import { TypewriterText } from "@/components/v3/TypewriterText";
 import { AnimatedChecklist } from "@/components/v3/AnimatedChecklist";
 import { FeaturedProjects } from "@/components/v3/FeaturedProjects";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { SITE_URL, abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Čišćenje nakon građevinskih radova Zagreb — novogradnja, renovacija, poslovni objekti | Pro Clean",
@@ -27,16 +28,16 @@ export const metadata: Metadata = {
     "uklanjanje građevinske prašine",
     "Pro Clean Zagreb",
   ],
-  alternates: { canonical: "https://www.procleanzg.com/usluge/izgradnja" },
+  alternates: { canonical: abs("/usluge/izgradnja") },
   openGraph: {
     title: "Čišćenje nakon građevinskih radova Zagreb — Pro Clean",
     description:
       "Završno čišćenje novogradnje, renovacija i poslovnih objekata u Zagrebu. Od 10.000 m² zgrada do stanova.",
-    url: "https://www.procleanzg.com/usluge/izgradnja",
+    url: abs("/usluge/izgradnja"),
     siteName: "Pro Clean Zagreb",
     locale: "hr_HR",
     type: "website",
-    images: [{ url: "https://www.procleanzg.com/images/photos/vukovarska/vukovarska-zgrada.jpg", width: 1200, height: 630, alt: "Čišćenje nakon građevinskih radova — Pro Clean Zagreb" }],
+    images: [{ url: abs("/images/photos/vukovarska/vukovarska-zgrada.jpg"), width: 1200, height: 630, alt: "Čišćenje nakon građevinskih radova — Pro Clean Zagreb" }],
   },
 };
 
@@ -53,7 +54,7 @@ const jsonLd = {
     telephone: "+385994840416",
     email: "proclean.hr@outlook.com",
     address: { "@type": "PostalAddress", addressLocality: "Zagreb", postalCode: "10000", addressCountry: "HR" },
-    url: "https://www.procleanzg.com",
+    url: SITE_URL,
     openingHours: "Mo-Sa 08:00-20:00",
   },
   areaServed: { "@type": "City", name: "Zagreb" },
@@ -74,8 +75,8 @@ const breadcrumbLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Pro Clean", item: "https://www.procleanzg.com" },
-    { "@type": "ListItem", position: 2, name: "Čišćenje nakon izgradnje", item: "https://www.procleanzg.com/usluge/izgradnja" },
+    { "@type": "ListItem", position: 1, name: "Pro Clean", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Čišćenje nakon izgradnje", item: abs("/usluge/izgradnja") },
   ],
 };
 

@@ -8,21 +8,22 @@ import { ProcessStepsAnimated } from "@/components/v3/ProcessStepsAnimated";
 import { TypewriterText } from "@/components/v3/TypewriterText";
 import { RotatingTypes } from "@/components/v3/RotatingTypes";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { SITE_URL, abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Pranje prozora Zagreb — Pro Clean | Iznutra i izvana, pranje na visini",
   description:
     "Profesionalno pranje prozora, izloga i staklenih fasada u Zagrebu. Pranje na visini uz dizalice. Bez tragova, obje strane. Pozovite 099 484 0416.",
   keywords: ["pranje prozora Zagreb", "čišćenje prozora Zagreb", "pranje fasadnog stakla", "pranje izloga Zagreb", "pranje prozora na visini", "Pro Clean Zagreb"],
-  alternates: { canonical: "https://www.procleanzg.com/usluge/prozori" },
+  alternates: { canonical: abs("/usluge/prozori") },
   openGraph: {
     title: "Pranje prozora Zagreb — Pro Clean | Na visini i iznutra",
     description: "Profesionalno pranje prozora i fasadnog stakla u Zagrebu. Radimo i na visini uz dizalice.",
-    url: "https://www.procleanzg.com/usluge/prozori",
+    url: abs("/usluge/prozori"),
     siteName: "Pro Clean Zagreb",
     locale: "hr_HR",
     type: "website",
-    images: [{ url: "https://www.procleanzg.com/images/photos/img-2810.jpg", width: 1200, height: 630, alt: "Pranje prozora Pro Clean Zagreb" }],
+    images: [{ url: abs("/images/photos/img-2810.jpg"), width: 1200, height: 630, alt: "Pranje prozora Pro Clean Zagreb" }],
   },
 };
 
@@ -37,7 +38,7 @@ const jsonLd = {
     telephone: "+385994840416",
     email: "proclean.hr@outlook.com",
     address: { "@type": "PostalAddress", addressLocality: "Zagreb", postalCode: "10000", addressCountry: "HR" },
-    url: "https://www.procleanzg.com",
+    url: SITE_URL,
     openingHours: "Mo-Sa 08:00-20:00",
   },
   areaServed: { "@type": "City", name: "Zagreb" },

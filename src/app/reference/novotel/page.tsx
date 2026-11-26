@@ -2,20 +2,21 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ImageLightbox } from "@/components/ImageLightbox";
+import { SITE_URL, abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Novotel Zagreb — Pranje prozora nakon izgradnje | Pro Clean",
   description:
     "Pro Clean djelatnici sudjelovali su kao vanjski suradnici na čišćenju svih prozora i staklenih površina nakon završetka izgradnje hotela Novotel u Zagrebu. Izvođač radova: Kamgrad.",
-  alternates: { canonical: "https://www.procleanzg.com/reference/novotel" },
+  alternates: { canonical: abs("/reference/novotel") },
   openGraph: {
     title: "Novotel Zagreb — Pranje prozora nakon izgradnje | Pro Clean",
     description: "Pro Clean kao vanjski suradnik na završnom čišćenju prozora Novotel Zagreb. Izvođač: Kamgrad.",
-    url: "https://www.procleanzg.com/reference/novotel",
+    url: abs("/reference/novotel"),
     siteName: "Pro Clean Zagreb",
     locale: "hr_HR",
     type: "website",
-    images: [{ url: "https://www.procleanzg.com/images/photos/prozori/pranje-prozora-novotel-zagreb.jpg", width: 1200, height: 630, alt: "Novotel Zagreb — Pro Clean pranje prozora" }],
+    images: [{ url: abs("/images/photos/prozori/pranje-prozora-novotel-zagreb.jpg"), width: 1200, height: 630, alt: "Novotel Zagreb — Pro Clean pranje prozora" }],
   },
 };
 
@@ -24,9 +25,9 @@ const jsonLd = {
   "@type": "Article",
   headline: "Novotel Zagreb — Pranje prozora nakon izgradnje",
   description: "Pro Clean djelatnici sudjelovali su kao vanjski suradnici na završnom čišćenju prozora i staklenih fasada hotela Novotel Zagreb.",
-  author: { "@type": "Organization", name: "Pro Clean", url: "https://www.procleanzg.com" },
-  publisher: { "@type": "Organization", name: "Pro Clean", url: "https://www.procleanzg.com" },
-  image: "https://www.procleanzg.com/images/photos/prozori/pranje-prozora-novotel-zagreb.jpg",
+  author: { "@type": "Organization", name: "Pro Clean", url: SITE_URL },
+  publisher: { "@type": "Organization", name: "Pro Clean", url: SITE_URL },
+  image: abs("/images/photos/prozori/pranje-prozora-novotel-zagreb.jpg"),
 };
 
 const PHOTOS = [

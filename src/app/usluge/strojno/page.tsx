@@ -4,13 +4,14 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { Footer } from "@/components/Footer";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Strojno pranje podova Zagreb — Pro Clean | Garaže i poslovni prostori",
   description:
     "Profesionalno strojno pranje i ribanje tvrdih podova u Zagrebu. Garaže, parkirališta, skladišta, poslovni prostori. Industrijska oprema. Pozovite 099 484 0416.",
   keywords: ["strojno pranje podova Zagreb", "ribanje podova Zagreb", "čišćenje garaže Zagreb", "profesionalno čišćenje podova", "Pro Clean Zagreb"],
-  alternates: { canonical: "https://www.procleanzg.com/usluge/strojno" },
+  alternates: { canonical: abs("/usluge/strojno") },
 };
 
 const INCLUDES = [

@@ -4,13 +4,14 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { Footer } from "@/components/Footer";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Generalno čišćenje stanova i ureda Zagreb — Pro Clean",
   description:
     "Jednokratno dubinsko čišćenje stanova, kuća i ureda u Zagrebu. Čišćenje pri doseljenju, iseljenju ili proljetnom čišćenju. Pozovite 099 484 0416.",
   keywords: ["generalno čišćenje Zagreb", "čišćenje stana Zagreb", "dubinsko čišćenje Zagreb", "čišćenje ureda Zagreb", "Pro Clean Zagreb"],
-  alternates: { canonical: "https://www.procleanzg.com/usluge/generalke" },
+  alternates: { canonical: abs("/usluge/generalke") },
 };
 
 const INCLUDES = [

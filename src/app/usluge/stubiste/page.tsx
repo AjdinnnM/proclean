@@ -6,21 +6,22 @@ import { LightboxProvider, ZoomImage } from "@/components/Lightbox";
 import { ProcessStepsAnimated } from "@/components/v3/ProcessStepsAnimated";
 import { TypewriterText } from "@/components/v3/TypewriterText";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { SITE_URL, abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Čišćenje stubišta Zagreb — Pro Clean | Redovito i jednokratno",
   description:
     "Profesionalno čišćenje stubišta u stambenim zgradama Zagreba — redovito ili jednokratno. Pozovite 099 484 0416.",
   keywords: ["čišćenje stubišta Zagreb","čišćenje stepeništa Zagreb","stambena zajednica čišćenje Zagreb","Pro Clean Zagreb"],
-  alternates: { canonical: "https://www.procleanzg.com/usluge/stubiste" },
+  alternates: { canonical: abs("/usluge/stubiste") },
   openGraph: {
     title: "Čišćenje stubišta Zagreb — Pro Clean",
     description: "Redovito i jednokratno čišćenje stubišta u stambenim zgradama Zagreba.",
-    url: "https://www.procleanzg.com/usluge/stubiste",
+    url: abs("/usluge/stubiste"),
     siteName: "Pro Clean Zagreb",
     locale: "hr_HR",
     type: "website",
-    images: [{ url: "https://www.procleanzg.com/images/photos/stubiste-lobby.jpg", width: 1200, height: 630, alt: "Čišćenje stubišta Pro Clean Zagreb" }],
+    images: [{ url: abs("/images/photos/stubiste-lobby.jpg"), width: 1200, height: 630, alt: "Čišćenje stubišta Pro Clean Zagreb" }],
   },
 };
 
@@ -35,7 +36,7 @@ const jsonLd = {
     telephone: "+385994840416",
     email: "proclean.hr@outlook.com",
     address: { "@type": "PostalAddress", addressLocality: "Zagreb", postalCode: "10000", addressCountry: "HR" },
-    url: "https://www.procleanzg.com",
+    url: SITE_URL,
     openingHours: "Mo-Sa 08:00-20:00",
   },
   areaServed: { "@type": "City", name: "Zagreb" },

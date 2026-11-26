@@ -8,21 +8,22 @@ import { ProcessStepsAnimated } from "@/components/v3/ProcessStepsAnimated";
 import { TypewriterText } from "@/components/v3/TypewriterText";
 import { InvesticijaCallout } from "@/components/v3/InvesticijaCallout";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { SITE_URL, abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Čišćenje garaža Zagreb — Pro Clean | Strojno ribanje i metenje",
   description:
     "Profesionalno čišćenje garaža u Zagrebu — metenje, uklanjanje paučine, strojno ribanje i završno usisavanje. Popust za veće površine. Pozovite 099 484 0416.",
   keywords: ["čišćenje garaža Zagreb","pranje garaže Zagreb","čišćenje podzemne garaže","strojno ribanje garaže","Pro Clean garaža Zagreb"],
-  alternates: { canonical: "https://www.procleanzg.com/usluge/garaza" },
+  alternates: { canonical: abs("/usluge/garaza") },
   openGraph: {
     title: "Čišćenje garaža Zagreb — Pro Clean",
     description: "Strojno ribanje i temeljito čišćenje garaža u Zagrebu. Cijena po dogovoru.",
-    url: "https://www.procleanzg.com/usluge/garaza",
+    url: abs("/usluge/garaza"),
     siteName: "Pro Clean Zagreb",
     locale: "hr_HR",
     type: "website",
-    images: [{ url: "https://www.procleanzg.com/images/photos/img-2381.jpg", width: 1200, height: 630, alt: "Čišćenje garaže Pro Clean Zagreb" }],
+    images: [{ url: abs("/images/photos/img-2381.jpg"), width: 1200, height: 630, alt: "Čišćenje garaže Pro Clean Zagreb" }],
   },
 };
 
@@ -37,7 +38,7 @@ const jsonLd = {
     telephone: "+385994840416",
     email: "proclean.hr@outlook.com",
     address: { "@type": "PostalAddress", addressLocality: "Zagreb", postalCode: "10000", addressCountry: "HR" },
-    url: "https://www.procleanzg.com",
+    url: SITE_URL,
     openingHours: "Mo-Sa 08:00-20:00",
   },
   areaServed: { "@type": "City", name: "Zagreb" },

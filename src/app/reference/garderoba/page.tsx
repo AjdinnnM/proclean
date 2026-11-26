@@ -2,20 +2,21 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ImageLightbox } from "@/components/ImageLightbox";
+import { SITE_URL, abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Garderoba Store — Čišćenje nakon renovacije coffee shopa | Pro Clean",
   description:
     "Pro Clean angažiran za grubo čišćenje i završnu pripremu prostora coffee shopa Garderoba Store u Zagrebu nakon renovacije. Izvođač adaptacije: Creato adaptacije i dizajn.",
-  alternates: { canonical: "https://www.procleanzg.com/reference/garderoba" },
+  alternates: { canonical: abs("/reference/garderoba") },
   openGraph: {
     title: "Garderoba Store — Čišćenje nakon renovacije | Pro Clean Zagreb",
     description: "Završno čišćenje coffee shopa Garderoba Store nakon adaptacije — stolarija, stakla, sanitarni čvorovi. Izvođač: Creato.",
-    url: "https://www.procleanzg.com/reference/garderoba",
+    url: abs("/reference/garderoba"),
     siteName: "Pro Clean Zagreb",
     locale: "hr_HR",
     type: "website",
-    images: [{ url: "https://www.procleanzg.com/images/photos/izgradnja/ciscenje-nakon-izgradnje-poslije.jpg", width: 1200, height: 630, alt: "Garderoba Store coffee shop — Pro Clean Zagreb" }],
+    images: [{ url: abs("/images/photos/izgradnja/ciscenje-nakon-izgradnje-poslije.jpg"), width: 1200, height: 630, alt: "Garderoba Store coffee shop — Pro Clean Zagreb" }],
   },
 };
 
@@ -24,8 +25,8 @@ const jsonLd = {
   "@type": "Article",
   headline: "Garderoba Store — Čišćenje nakon renovacije coffee shopa",
   description: "Pro Clean angažiran za grubo čišćenje i završnu pripremu prostora coffee shopa Garderoba Store u Zagrebu nakon adaptacije.",
-  author: { "@type": "Organization", name: "Pro Clean", url: "https://www.procleanzg.com" },
-  image: "https://www.procleanzg.com/images/photos/izgradnja/ciscenje-nakon-izgradnje-poslije.jpg",
+  author: { "@type": "Organization", name: "Pro Clean", url: SITE_URL },
+  image: abs("/images/photos/izgradnja/ciscenje-nakon-izgradnje-poslije.jpg"),
 };
 
 const PAIRS = [

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { trackConversion, atribucija } from "@/lib/tracking";
+import { SITE_DOMAIN, SITE_URL } from "@/lib/site-url";
 
 const SERVICES = [
   "Čišćenje stubišta",
@@ -112,7 +113,7 @@ export function ContactV3() {
                   Instagram: @proclean_hr
                 </a>
                 <a
-                  href="https://procleanzg.com"
+                  href={SITE_URL}
                   className="flex items-center gap-3 text-[#3F3F3F] hover:text-[#0A0A0A] transition-colors"
                 >
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-[#3B82F6]">
@@ -120,7 +121,7 @@ export function ContactV3() {
                       <circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                     </svg>
                   </span>
-                  procleanzg.com
+                  {SITE_DOMAIN}
                 </a>
               </div>
             </div>

@@ -4,6 +4,7 @@ import "./globals.css";
 import { site } from "@/content/site";
 import { Analytics } from "@/components/Analytics";
 import { GA4_ID, GOOGLE_ADS_ID, ADS_SPREMAN, TAG_AKTIVAN } from "@/config/tracking";
+import { SITE_URL } from "@/lib/site-url";
 
 const inter = Inter({
   variable: "--font-v3-body",
@@ -19,6 +20,12 @@ const display = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
+  /**
+   * Temelj za sve relativne adrese u metapodacima. Bez ovoga Next.js ne zna
+   * pretvoriti npr. "/images/og.jpg" u punu adresu, pa Facebook i Google
+   * dobiju nepotpun link. Povlači se iz site-url.ts — mijenja se na jednom mjestu.
+   */
+  metadataBase: new URL(SITE_URL),
   title: `${site.brand.name} — Premium čišćenje u Zagrebu`,
   description: site.hero.subheading,
   manifest: "/site.webmanifest",

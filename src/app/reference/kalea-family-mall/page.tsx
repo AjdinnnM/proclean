@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PhotoGallery } from "@/components/Lightbox";
 import { Reveal } from "@/components/Reveal";
 import { AnimatedStats, type Stat } from "@/components/v3/AnimatedStats";
+import { SITE_URL, abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Čišćenje nakon renovacije salona — Kalea, Family Mall Zagreb | Pro Clean",
@@ -19,18 +20,18 @@ export const metadata: Metadata = {
     "priprema prostora za otvaranje",
     "Pro Clean Zagreb",
   ],
-  alternates: { canonical: "https://www.procleanzg.com/reference/kalea-family-mall" },
+  alternates: { canonical: abs("/reference/kalea-family-mall") },
   openGraph: {
     title: "Kalea Family Mall — čišćenje nakon renovacije salona | Pro Clean",
     description:
       "Priprema prvog Kalea salona namještaja u Hrvatskoj za otvaranje. Završno čišćenje nakon renovacije prostora.",
-    url: "https://www.procleanzg.com/reference/kalea-family-mall",
+    url: abs("/reference/kalea-family-mall"),
     siteName: "Pro Clean Zagreb",
     locale: "hr_HR",
     type: "article",
     images: [
       {
-        url: "https://www.procleanzg.com/images/photos/kalea/kalea-salon-gotovo.jpg",
+        url: abs("/images/photos/kalea/kalea-salon-gotovo.jpg"),
         width: 1200,
         height: 630,
         alt: "Kalea salon namještaja u Family Mallu nakon završnog čišćenja — Pro Clean Zagreb",
@@ -45,9 +46,9 @@ const jsonLd = {
   headline: "Kalea Family Mall — čišćenje nakon renovacije i priprema salona za otvaranje",
   description:
     "Pro Clean je izveo završno čišćenje nakon renovacije prvog Kalea salona namještaja u Hrvatskoj, u Family Mallu u Zagrebu, i pripremio prostor za otvaranje.",
-  author: { "@type": "Organization", name: "Pro Clean", url: "https://www.procleanzg.com" },
-  publisher: { "@type": "Organization", name: "Pro Clean", url: "https://www.procleanzg.com" },
-  image: "https://www.procleanzg.com/images/photos/kalea/kalea-salon-gotovo.jpg",
+  author: { "@type": "Organization", name: "Pro Clean", url: SITE_URL },
+  publisher: { "@type": "Organization", name: "Pro Clean", url: SITE_URL },
+  image: abs("/images/photos/kalea/kalea-salon-gotovo.jpg"),
   about: {
     "@type": "Place",
     name: "Kalea salon namještaja, Family Mall Zagreb",
@@ -59,9 +60,9 @@ const breadcrumbLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Pro Clean", item: "https://www.procleanzg.com" },
-    { "@type": "ListItem", position: 2, name: "Čišćenje nakon izgradnje", item: "https://www.procleanzg.com/usluge/izgradnja" },
-    { "@type": "ListItem", position: 3, name: "Kalea Family Mall", item: "https://www.procleanzg.com/reference/kalea-family-mall" },
+    { "@type": "ListItem", position: 1, name: "Pro Clean", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Čišćenje nakon izgradnje", item: abs("/usluge/izgradnja") },
+    { "@type": "ListItem", position: 3, name: "Kalea Family Mall", item: abs("/reference/kalea-family-mall") },
   ],
 };
 

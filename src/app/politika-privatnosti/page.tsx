@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { abs, SITE_DOMAIN } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Politika privatnosti — Pro Clean Zagreb",
   description:
-    "Politika privatnosti web stranice procleanzg.com — kako Pro Clean prikuplja, koristi i štiti vaše osobne podatke u skladu s GDPR-om.",
+    `Politika privatnosti web stranice ${SITE_DOMAIN} — kako Pro Clean prikuplja, koristi i štiti vaše osobne podatke u skladu s GDPR-om.`,
   robots: { index: true, follow: true },
-  alternates: { canonical: "https://procleanzg.com/politika-privatnosti" },
+  alternates: { canonical: abs("/politika-privatnosti") },
 };
 
 export default function PolitikaPrivatnostiPage() {
@@ -36,7 +37,7 @@ export default function PolitikaPrivatnostiPage() {
           <section>
             <h2 className="legal-h2">Voditelj obrade podataka</h2>
             <p>
-              Web stranica <strong>procleanzg.com</strong> u vlasništvu je obrta{" "}
+              Web stranica <strong>{SITE_DOMAIN}</strong> u vlasništvu je obrta{" "}
               <strong>Pro Clean, obrt za usluge</strong> sa sjedištem u Zagrebu (u daljnjem
               tekstu: „Pro Clean“). Za sva pitanja vezana uz obradu osobnih podataka možete
               nas kontaktirati na{" "}
@@ -56,7 +57,7 @@ export default function PolitikaPrivatnostiPage() {
             <p>
               Ova Politika privatnosti opisuje kako Pro Clean prikuplja, koristi i čuva Vaše
               osobne podatke, te objašnjava Vaša zakonska prava kojima kontrolirate našu
-              upotrebu tih podataka. Korištenjem stranice procleanzg.com potvrđujete da ste
+              upotrebu tih podataka. Korištenjem stranice {SITE_DOMAIN} potvrđujete da ste
               pročitali i razumjeli ovu Politiku privatnosti.
             </p>
           </section>
@@ -248,7 +249,7 @@ export default function PolitikaPrivatnostiPage() {
           </section>
 
           <p className="text-[13px] text-[#6B7280] pt-4 border-t border-black/5 uppercase tracking-wide">
-            Nastavkom korištenja web stranice procleanzg.com potvrđujete da ste upoznati s
+            Nastavkom korištenja web stranice {SITE_DOMAIN} potvrđujete da ste upoznati s
             odredbama ove Politike privatnosti te da pristajete na obradu podataka u navedene
             svrhe.
           </p>

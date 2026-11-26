@@ -6,6 +6,7 @@ import { ProcessStepsAnimated } from "@/components/v3/ProcessStepsAnimated";
 import { TypewriterText } from "@/components/v3/TypewriterText";
 import { AnimatedChecklist } from "@/components/v3/AnimatedChecklist";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { SITE_URL, abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Generalno čišćenje poslovnih prostora i stanova Zagreb — Pro Clean",
@@ -27,15 +28,15 @@ export const metadata: Metadata = {
     "spremačica Zagreb",
     "Pro Clean Zagreb",
   ],
-  alternates: { canonical: "https://www.procleanzg.com/usluge/poslovni-prostori" },
+  alternates: { canonical: abs("/usluge/poslovni-prostori") },
   openGraph: {
     title: "Čišćenje poslovnih prostora Zagreb — Pro Clean",
     description: "Generalno čišćenje kafića, restorana, ureda, cvjećarni i butika u Zagrebu. Cijena po dogovoru.",
-    url: "https://www.procleanzg.com/usluge/poslovni-prostori",
+    url: abs("/usluge/poslovni-prostori"),
     siteName: "Pro Clean Zagreb",
     locale: "hr_HR",
     type: "website",
-    images: [{ url: "https://www.procleanzg.com/images/services/office.jpg", width: 1200, height: 630, alt: "Čišćenje poslovnih prostora Pro Clean Zagreb" }],
+    images: [{ url: abs("/images/services/office.jpg"), width: 1200, height: 630, alt: "Čišćenje poslovnih prostora Pro Clean Zagreb" }],
   },
 };
 
@@ -50,7 +51,7 @@ const jsonLd = {
     telephone: "+385994840416",
     email: "proclean.hr@outlook.com",
     address: { "@type": "PostalAddress", addressLocality: "Zagreb", postalCode: "10000", addressCountry: "HR" },
-    url: "https://www.procleanzg.com",
+    url: SITE_URL,
     openingHours: "Mo-Sa 08:00-20:00",
   },
   areaServed: { "@type": "City", name: "Zagreb" },
