@@ -58,13 +58,19 @@ provjeri() {
 
   local ocekivano="$CILJ$putanja"
 
-  if [ "$status" = "301" ] && [ "$lokacija" = "$ocekivano" ]; then
-    printf '  \033[32mOK\033[0m   301  %s%s\n' "$host" "$putanja"
+  # 301 i 308 su oba TRAJNA preusmjeravanja i Google ih tretira jednako.
+  # 302 i 307 su PRIVREMENA — ona govore Googleu da zadrzi staru adresu,
+  # pa se bodovi ne prenose. Zato ih ovdje racunamo kao gresku.
+  if { [ "$status" = "301" ] || [ "$status" = "308" ]; } && [ "$lokacija" = "$ocekivano" ]; then
+    printf '  \033[32mOK\033[0m   %s  %s%s\n' "$status" "$host" "$putanja"
     ok=$((ok+1))
   else
     printf '  \033[31mLOSE\033[0m %s  %s%s\n' "${status:-???}" "$host" "$putanja"
     printf '       dobio:    %s\n' "${lokacija:-(bez preusmjeravanja)}"
     printf '       ocekivao: %s\n' "$ocekivano"
+    case "$status" in
+      302|307) printf '       NAPOMENA: %s je PRIVREMENO preusmjeravanje. Mora biti 301 ili 308.\n' "$status" ;;
+    esac
     lose=$((lose+1))
   fi
 }
