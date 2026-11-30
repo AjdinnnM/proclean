@@ -10,7 +10,7 @@
  * Prije promjene provjeri da nova domena stvarno radi — ako je upišeš prije
  * nego što DNS proradi, middleware će slati posjetitelje na mrtvu adresu.
  */
-export const SITE_URL = "https://www.procleanzg.com";
+export const SITE_URL = "https://www.proclean.hr";
 
 /**
  * Domena za ispis u tekstu — bez protokola i bez "www.".
