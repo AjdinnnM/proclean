@@ -242,6 +242,8 @@ export default function GarazaPage() {
         images={[
           "/images/photos/garaza/garaza-prije.jpg",
           "/images/photos/garaza/garaza-poslije.jpg",
+          "/images/photos/garaza/garaza-prije-6.jpg",
+          "/images/photos/garaza/garaza-poslije-6.jpg",
           "/images/photos/garaza/garaza-prije-2.jpg",
           "/images/photos/garaza/garaza-poslije-2.jpg",
           "/images/photos/garaza/garaza-prije-3.jpg",
@@ -250,8 +252,6 @@ export default function GarazaPage() {
           "/images/photos/garaza/garaza-poslije-4.jpg",
           "/images/photos/garaza/garaza-prije-5.jpg",
           "/images/photos/garaza/garaza-poslije-5.jpg",
-          "/images/photos/garaza/garaza-prije-6.jpg",
-          "/images/photos/garaza/garaza-poslije-6.jpg",
           "/images/photos/garaza/garaza-rad-1.jpg",
           "/images/photos/garaza/garaza-rad-2.jpg",
           "/images/photos/garaza/garaza-rad-3.jpg",
@@ -273,11 +273,11 @@ export default function GarazaPage() {
               startIndex={0}
               pairs={[
                 { before: "/images/photos/garaza/garaza-prije.jpg", after: "/images/photos/garaza/garaza-poslije.jpg" },
+                { before: "/images/photos/garaza/garaza-prije-6.jpg", after: "/images/photos/garaza/garaza-poslije-6.jpg" },
                 { before: "/images/photos/garaza/garaza-prije-2.jpg", after: "/images/photos/garaza/garaza-poslije-2.jpg" },
                 { before: "/images/photos/garaza/garaza-prije-3.jpg", after: "/images/photos/garaza/garaza-poslije-3.jpg" },
                 { before: "/images/photos/garaza/garaza-prije-4.jpg", after: "/images/photos/garaza/garaza-poslije-4.jpg" },
                 { before: "/images/photos/garaza/garaza-prije-5.jpg", after: "/images/photos/garaza/garaza-poslije-5.jpg" },
-                { before: "/images/photos/garaza/garaza-prije-6.jpg", after: "/images/photos/garaza/garaza-poslije-6.jpg" },
               ]}
             />
           </Reveal>
