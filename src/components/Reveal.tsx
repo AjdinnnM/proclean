@@ -95,7 +95,11 @@ export function Reveal({
   const style: React.CSSProperties = hydrated
     ? {
         ...(visible ? VISIBLE : HIDDEN[variant]),
-        transition: `opacity ${TRAJANJE_MS}ms ease-out, transform ${TRAJANJE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+        // Sve odvojeno, bez skraćenog "transition" — miješanje skraćenog i
+        // pojedinačnog zapisa React prijavljuje kao grešku u konzoli.
+        transitionProperty: "opacity, transform",
+        transitionDuration: `${TRAJANJE_MS}ms`,
+        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
         transitionDelay: visible ? `${Math.min(delay, MAX_ODGODA_MS)}ms` : "0ms",
         willChange: "opacity, transform",
       }
