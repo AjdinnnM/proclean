@@ -11,9 +11,11 @@ import { ServiceIcon } from "@/components/ServiceIcon";
 import { SITE_URL, abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  title: "Čišćenje nakon građevinskih radova Zagreb — novogradnja, renovacija, poslovni objekti | Pro Clean",
+  // Naslov je bio 103 znaka, opis 230 — Google reže na ~60 odnosno ~155,
+  // pa je pola teksta nestajalo u rezultatima. Najvažnije je sada sprijeda.
+  title: "Čišćenje nakon građevinskih radova Zagreb | Pro Clean",
   description:
-    "Završno čišćenje nakon gradnje i renovacije u Zagrebu — stanovi, kuće, zgrade i poslovni objekti. Uklanjamo građevinsku prašinu, ostatke boje, silikona i ljepila. Prostor spreman za useljenje i primopredaju. 099 484 0416.",
+    "Završno čišćenje nakon gradnje i renovacije u Zagrebu. Uklanjamo prašinu, ostatke boje, silikona i ljepila — prostor spreman za useljenje.",
   keywords: [
     "čišćenje nakon građevinskih radova Zagreb",
     "čišćenje nakon izgradnje Zagreb",

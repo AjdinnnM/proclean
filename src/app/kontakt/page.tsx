@@ -1,9 +1,11 @@
 import { ContactV3 } from "@/components/v3/ContactV3";
 import type { Metadata } from "next";
+import { abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Kontakt — Pro Clean Zagreb | Zatraži besplatnu ponudu",
   description: "Pošalji upit za čišćenje stubišta, garaža, prozora ili prostora nakon izgradnje. Odgovaramo unutar 2 sata.",
+  alternates: { canonical: abs("/kontakt") },
 };
 
 export default function KontaktPage() {
@@ -16,7 +18,7 @@ export default function KontaktPage() {
           <span>Kontakt</span>
         </p>
       </div>
-      <ContactV3 />
+      <ContactV3 kaoNaslovStranice />
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { TypewriterText } from "@/components/v3/TypewriterText";
 import { AnimatedChecklist } from "@/components/v3/AnimatedChecklist";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { SITE_URL, abs } from "@/lib/site-url";
+import { faqJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Generalno čišćenje poslovnih prostora i stanova Zagreb — Pro Clean",
@@ -189,6 +190,7 @@ export default function PoslovniProstoriPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ)) }} />
 
       {/* ── HERO ── */}
       <section className="relative bg-white pt-8 lg:pt-14 pb-0 overflow-hidden">

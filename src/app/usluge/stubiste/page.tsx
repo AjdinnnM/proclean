@@ -7,6 +7,7 @@ import { ProcessStepsAnimated } from "@/components/v3/ProcessStepsAnimated";
 import { TypewriterText } from "@/components/v3/TypewriterText";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { SITE_URL, abs } from "@/lib/site-url";
+import { faqJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Čišćenje stubišta Zagreb — Pro Clean | Redovito i jednokratno",
@@ -63,6 +64,7 @@ export default function StubistePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ)) }} />
 
       {/* ── HERO ── */}
       <section className="bg-white pt-4 lg:pt-14 pb-16 lg:pb-24 overflow-hidden">

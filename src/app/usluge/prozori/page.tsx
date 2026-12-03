@@ -9,6 +9,7 @@ import { TypewriterText } from "@/components/v3/TypewriterText";
 import { RotatingTypes } from "@/components/v3/RotatingTypes";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { SITE_URL, abs } from "@/lib/site-url";
+import { faqJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Pranje prozora Zagreb — Pro Clean | Iznutra i izvana, pranje na visini",
@@ -97,6 +98,7 @@ export default function ProzoriPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ)) }} />
 
       {/* ── HERO ── */}
       <section className="relative bg-white pt-8 lg:pt-14 pb-0 overflow-hidden">

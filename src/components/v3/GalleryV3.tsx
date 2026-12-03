@@ -119,7 +119,15 @@ const PHOTOS: { src: string; cat: string; alt: string }[] = [
   { src: "/images/photos/kalea-sajam/kalea-sajam-postav.jpg",          cat: "poslovni", alt: "Kalea izložbeni postav na Sajmu namještaja i dizajna" },
 ];
 
-export function GalleryV3() {
+/**
+ * `kaoNaslovStranice` postavlja glavni naslov na <h1>.
+ *
+ * Na /galerija je ovo jedini sadržaj stranice pa mora biti h1 — stranica
+ * je inače bila bez ijednog h1. Tamo gdje se sekcija ubacuje među druge,
+ * ostaje h2, jer bi dva h1 zbunila i Google i čitače ekrana.
+ */
+export function GalleryV3({ kaoNaslovStranice = false }: { kaoNaslovStranice?: boolean } = {}) {
+  const Naslov = kaoNaslovStranice ? "h1" : "h2";
   const [active, setActive] = useState<string | null>(null);
   const [cat, setCat] = useState("sve");
   const [mounted, setMounted] = useState(false);
@@ -162,12 +170,12 @@ export function GalleryV3() {
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
         <Reveal className="text-center mb-10">
           <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-3">Naš rad</p>
-          <h2
+          <Naslov
             className="font-semibold text-[#0A0A0A] text-[28px] lg:text-[40px] leading-[1.05] tracking-[-0.02em]"
             style={{ fontFamily: "var(--font-v3-display)" }}
           >
             Galerija radova
-          </h2>
+          </Naslov>
         </Reveal>
 
         {/* Category filter */}

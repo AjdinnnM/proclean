@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { Footer } from "@/components/Footer";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { abs } from "@/lib/site-url";
+import { faqJsonLd, uslugaJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Generalno čišćenje stanova i ureda Zagreb — Pro Clean",
@@ -46,6 +47,13 @@ const FAQ = [
 export default function GeneralkePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(uslugaJsonLd({
+        naziv: "Generalno čišćenje stanova i kuća Zagreb",
+        opis: "Jednokratno dubinsko čišćenje stana ili kuće u Zagrebu — podovi, stolarija, sanitarije, kuhinja i svi detalji koje redovito čišćenje preskoči.",
+        putanja: "/usluge/generalke",
+      })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ)) }} />
+
       <div className="min-h-screen bg-white" style={{ fontFamily: "'Manrope', sans-serif" }}>
 
         {/* ── NAV ── */}

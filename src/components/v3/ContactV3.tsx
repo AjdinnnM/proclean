@@ -14,7 +14,9 @@ const SERVICES = [
 
 type Status = "idle" | "loading" | "success" | "error";
 
-export function ContactV3() {
+/** Vidi GalleryV3 — na /kontakt naslov mora biti h1, drugdje h2. */
+export function ContactV3({ kaoNaslovStranice = false }: { kaoNaslovStranice?: boolean } = {}) {
+  const Naslov = kaoNaslovStranice ? "h1" : "h2";
   const [form, setForm] = useState({ name: "", phone: "", service: "", message: "", email: "" });
   const [status, setStatus] = useState<Status>("idle");
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -60,13 +62,13 @@ export function ContactV3() {
             <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-5">
               Zatraži ponudu
             </p>
-            <h2
+            <Naslov
               className="text-[40px] lg:text-[60px] leading-[0.98] tracking-[-0.025em] text-[#0A0A0A] font-semibold"
               style={{ fontFamily: "var(--font-v3-display)" }}
             >
               Javljamo se<br />
               <span className="text-[#3B82F6] italic font-normal">unutar 2 sata.</span>
-            </h2>
+            </Naslov>
             <p className="mt-6 text-[15px] lg:text-[16px] text-[#3F3F3F] leading-[1.65] max-w-[380px]">
               Bez obveze, bez poziva po hladnom. Pošalji broj i uslugu, a mi ti
               vraćamo s konkretnom ponudom — ili zovemo prvi.

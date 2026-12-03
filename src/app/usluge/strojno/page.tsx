@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { Footer } from "@/components/Footer";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { abs } from "@/lib/site-url";
+import { faqJsonLd, uslugaJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Strojno pranje podova Zagreb — Pro Clean | Garaže i poslovni prostori",
@@ -46,6 +47,13 @@ const FAQ = [
 export default function StrojnoPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(uslugaJsonLd({
+        naziv: "Strojno pranje podova Zagreb",
+        opis: "Strojno ribanje i pranje tvrdih podova u Zagrebu — beton, epoksid, keramika, kamen i PVC. Stroj istovremeno pere, riba i usisava vodu.",
+        putanja: "/usluge/strojno",
+      })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ)) }} />
+
       <div className="min-h-screen bg-white" style={{ fontFamily: "'Manrope', sans-serif" }}>
 
         {/* ── NAV ── */}

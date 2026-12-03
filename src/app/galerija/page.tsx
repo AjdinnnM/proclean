@@ -15,7 +15,7 @@ export default function GalerijaPage() {
     <>
       <HeaderV3 />
       <main>
-        <GalleryV3 />
+        <GalleryV3 kaoNaslovStranice />
       </main>
       <FooterV3 />
     </>
