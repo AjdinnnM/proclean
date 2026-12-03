@@ -14,12 +14,31 @@ type Props = {
   variant?: Variant;
 };
 
+/**
+ * Namjerno kratak pomak.
+ *
+ * Prije je bio 24–28 px uz 800 ms, pa je svaki odlomak vidljivo "uskakao" i
+ * stranica je djelovala kao niz skočnih prozora. Sada je pomak jedva primjetan
+ * i služi samo da sadržaj ne bljesne naglo — ne da privlači pažnju na sebe.
+ */
 const HIDDEN: Record<Variant, React.CSSProperties> = {
-  up:    { opacity: 0, transform: "translate3d(0, 24px, 0)" },
+  up:    { opacity: 0, transform: "translate3d(0, 10px, 0)" },
   fade:  { opacity: 0, transform: "translate3d(0, 0, 0)" },
-  left:  { opacity: 0, transform: "translate3d(-28px, 0, 0)" },
-  right: { opacity: 0, transform: "translate3d(28px, 0, 0)" },
+  left:  { opacity: 0, transform: "translate3d(-12px, 0, 0)" },
+  right: { opacity: 0, transform: "translate3d(12px, 0, 0)" },
 };
+
+/** Koliko traje pojavljivanje. Kratko = smireno. */
+const TRAJANJE_MS = 420;
+
+/**
+ * Gornja granica za kaskadno odgađanje.
+ *
+ * Stranice su prosljeđivale odgode do 550 ms, pa su se elementi pojavljivali
+ * jedan po jedan dok korisnik već gleda dalje. Ovime kaskada ostaje, ali se
+ * cijela grupa složi gotovo odjednom.
+ */
+const MAX_ODGODA_MS = 150;
 const VISIBLE: React.CSSProperties = {
   opacity: 1,
   transform: "translate3d(0, 0, 0)",
@@ -76,8 +95,8 @@ export function Reveal({
   const style: React.CSSProperties = hydrated
     ? {
         ...(visible ? VISIBLE : HIDDEN[variant]),
-        transition: "opacity 800ms ease-out, transform 800ms cubic-bezier(0.22, 1, 0.36, 1)",
-        transitionDelay: visible ? `${delay}ms` : "0ms",
+        transition: `opacity ${TRAJANJE_MS}ms ease-out, transform ${TRAJANJE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+        transitionDelay: visible ? `${Math.min(delay, MAX_ODGODA_MS)}ms` : "0ms",
         willChange: "opacity, transform",
       }
     : { opacity: 1 };

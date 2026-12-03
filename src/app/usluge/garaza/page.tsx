@@ -248,6 +248,10 @@ export default function GarazaPage() {
           "/images/photos/garaza/garaza-poslije-3.jpg",
           "/images/photos/garaza/garaza-prije-4.jpg",
           "/images/photos/garaza/garaza-poslije-4.jpg",
+          "/images/photos/garaza/garaza-prije-5.jpg",
+          "/images/photos/garaza/garaza-poslije-5.jpg",
+          "/images/photos/garaza/garaza-prije-6.jpg",
+          "/images/photos/garaza/garaza-poslije-6.jpg",
           "/images/photos/garaza/garaza-rad-1.jpg",
           "/images/photos/garaza/garaza-rad-2.jpg",
           "/images/photos/garaza/garaza-rad-3.jpg",
@@ -272,6 +276,8 @@ export default function GarazaPage() {
                 { before: "/images/photos/garaza/garaza-prije-2.jpg", after: "/images/photos/garaza/garaza-poslije-2.jpg" },
                 { before: "/images/photos/garaza/garaza-prije-3.jpg", after: "/images/photos/garaza/garaza-poslije-3.jpg" },
                 { before: "/images/photos/garaza/garaza-prije-4.jpg", after: "/images/photos/garaza/garaza-poslije-4.jpg" },
+                { before: "/images/photos/garaza/garaza-prije-5.jpg", after: "/images/photos/garaza/garaza-poslije-5.jpg" },
+                { before: "/images/photos/garaza/garaza-prije-6.jpg", after: "/images/photos/garaza/garaza-poslije-6.jpg" },
               ]}
             />
           </Reveal>
@@ -295,11 +301,12 @@ export default function GarazaPage() {
             </p>
           </Reveal>
           <Reveal variant="up" delay={100}>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4 max-w-3xl mx-auto">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 max-w-4xl mx-auto">
               {[
                 { src: "/videos/garaza-akcija-1.mp4", poster: "/videos/garaza-akcija-1-poster.jpg" },
                 { src: "/videos/garaza-akcija-2.mp4", poster: "/videos/garaza-akcija-2-poster.jpg" },
                 { src: "/videos/garaza-akcija-3.mp4", poster: "/videos/garaza-akcija-3-poster.jpg" },
+                { src: "/videos/garaza-akcija-4.mp4", poster: "/videos/garaza-akcija-4-poster.jpg" },
               ].map((v) => (
                 <div key={v.src} className="relative aspect-[9/16] rounded-[14px] sm:rounded-[20px] overflow-hidden shadow-xl shadow-[#3B82F6]/15 ring-1 ring-white/60 bg-black">
                   <video
@@ -330,7 +337,7 @@ export default function GarazaPage() {
           </Reveal>
           <Reveal variant="up" delay={100}>
             <WorkGallery
-              startIndex={8}
+              startIndex={12}
               images={[
                 { src: "/images/photos/garaza/garaza-rad-1.jpg", alt: "Kärcher stroj za strojno ribanje poda garaže — Pro Clean Zagreb" },
                 { src: "/images/photos/garaza/garaza-rad-2.jpg", alt: "Strojno pranje poda garaže s pjenom — Pro Clean Zagreb" },
@@ -415,7 +422,7 @@ export default function GarazaPage() {
                   {/* Warning icon container — bigger */}
                   <div className="relative h-14 w-14 rounded-[16px] bg-[#FEF3C7] flex items-center justify-center mb-5 transition-all duration-500 group-hover:bg-[#D97706] group-hover:scale-110 group-hover:rotate-[-6deg] group-data-[active=true]:bg-[#D97706] group-data-[active=true]:scale-110 group-data-[active=true]:rotate-[-6deg]">
                     <span className="text-[#D97706] group-hover:text-white group-data-[active=true]:text-white transition-colors duration-500">{item.icon}</span>
-                    <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-[#F97316] ring-2 ring-white animate-pulse" />
+                    <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-[#F97316] ring-2 ring-white" />
                   </div>
 
                   <h3 className="font-semibold text-[#0A0A0A] text-[19px] lg:text-[20px] mb-2.5 tracking-tight" style={{ fontFamily: "var(--font-v3-display)" }}>
