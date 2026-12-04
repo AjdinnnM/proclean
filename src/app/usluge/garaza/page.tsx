@@ -134,8 +134,8 @@ const RELATED = [
     icon: <ServiceIcon slug="izgradnja" />,
   },
   {
-    href: "/usluge/prozori", title: "Pranje prozora", sub: "Obje strane · na visini",
-    icon: <ServiceIcon slug="prozori" />,
+    href: "/usluge/strojno", title: "Strojno pranje podova", sub: "Garaže, hale, skladišta",
+    icon: <ServiceIcon slug="strojno" />,
   },
 ];
 

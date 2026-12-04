@@ -57,6 +57,15 @@ const SERVICES = [
       <ServiceIcon slug="prozori" />
     ),
   },
+  {
+    title: "Strojno pranje podova",
+    desc: "Garaže, hale, skladišta, trgovine",
+    href: "/usluge/strojno",
+    image: "/images/photos/garaza/strojno-pranje-poda-garaze.jpg",
+    icon: (
+      <ServiceIcon slug="strojno" />
+    ),
+  },
 ];
 
 export function HeaderV3() {
