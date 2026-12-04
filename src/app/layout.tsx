@@ -1,23 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { Analytics } from "@/components/Analytics";
 import { GA4_ID, GOOGLE_ADS_ID, ADS_SPREMAN, TAG_AKTIVAN } from "@/config/tracking";
 import { SITE_URL } from "@/lib/site-url";
-
-const inter = Inter({
-  variable: "--font-v3-body",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const display = Bricolage_Grotesque({
-  variable: "--font-v3-display",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
 
 export const metadata: Metadata = {
   /**
@@ -49,9 +35,16 @@ export default function RootLayout({
   return (
     <html
       lang="hr"
-      className={`${inter.variable} ${display.variable} antialiased`}
+      className="antialiased"
     >
       <head>
+        {/*
+          Unaprijed dohvaćamo samo latin rez oba fonta — to je ono što
+          se vidi u prvoj sekundi. latin-ext (č, ć, š, ž, đ) preglednik
+          povuče sam kad naiđe na ta slova.
+        */}
+        <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {TAG_AKTIVAN && (
           <>
             {/* 1. Consent Mode v2 — MORA prije gtag.js. Sve odbijeno dok korisnik ne pristane. */}
