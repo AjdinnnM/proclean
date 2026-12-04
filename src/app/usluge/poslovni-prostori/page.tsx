@@ -10,10 +10,14 @@ import { SITE_URL, abs } from "@/lib/site-url";
 import { faqJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Generalno čišćenje poslovnih prostora i stanova Zagreb — Pro Clean",
+  title: "Čišćenje poslovnih prostora Zagreb — Pro Clean",
   description:
-    "Generalno (jednokratno dubinsko) čišćenje u Zagrebu — ugostiteljstvo, uredi, cvjećarne, butici, skladišta, stanovi i kuće. Ne tjedno održavanje, već temeljiti zahvat. R1 račun. 099 484 0416.",
+    "Čišćenje poslovnih prostora u Zagrebu — ugostiteljstvo, uredi, butici, sportski centri, skladišta, stanovi i kuće. Radimo van radnog vremena. R1 račun. 099 484 0416.",
   keywords: [
+    "čišćenje poslovnih prostora Zagreb",
+    "čišćenje sportskih centara Zagreb",
+    "čišćenje dvorana i teretana",
+    "čišćenje svlačionica",
     "generalno čišćenje Zagreb",
     "generalno čišćenje poslovnih prostora",
     "generalno čišćenje stana",
@@ -32,7 +36,7 @@ export const metadata: Metadata = {
   alternates: { canonical: abs("/usluge/poslovni-prostori") },
   openGraph: {
     title: "Čišćenje poslovnih prostora Zagreb — Pro Clean",
-    description: "Generalno čišćenje kafića, restorana, ureda, cvjećarni i butika u Zagrebu. Cijena po dogovoru.",
+    description: "Čišćenje kafića, restorana, ureda, butika i sportskih centara u Zagrebu. Cijena po dogovoru.",
     url: abs("/usluge/poslovni-prostori"),
     siteName: "Pro Clean Zagreb",
     locale: "hr_HR",
@@ -45,7 +49,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Čišćenje poslovnih prostora Zagreb",
-  description: "Profesionalno generalno čišćenje kafića, restorana, ureda, cvjećarni, butika i skladišta u Zagrebu.",
+  description: "Profesionalno čišćenje kafića, restorana, ureda, cvjećarni, butika, sportskih centara i skladišta u Zagrebu. Po potrebi i jednokratno generalno čišćenje.",
   provider: {
     "@type": "LocalBusiness",
     name: "Pro Clean",
@@ -155,6 +159,27 @@ const TIPOVI = [
       </svg>
     ),
   },
+  {
+    title: "Sportski centri",
+    desc: "Dvorane, teretane, svlačionice i tuševi. Sprave, strunjače, podovi i sanitarije — tamo gdje higijena nije stvar dojma nego zdravlja.",
+    icon: (
+      // Uteg. Lopta s meridijanima se na ovoj veličini čita kao globus,
+      // pa bi kartica izgledala kao da vodi na web — uteg je nedvosmislen.
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M2 12h1.5M20.5 12H22" /><rect x="3.5" y="8.5" width="3" height="7" rx="1" /><rect x="17.5" y="8.5" width="3" height="7" rx="1" /><path d="M6.5 12h11" />
+      </svg>
+    ),
+  },
+  {
+    title: "Generalno čišćenje",
+    desc: "Jednokratan temeljit zahvat kad prostor treba više od redovitog održavanja — pred otvaranje, nakon evenata, prije sezone ili nakon adaptacije.",
+    icon: (
+      // Zvjezdica — označava "sve odjednom, do detalja".
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m12 3 2.6 5.8 6.4.7-4.8 4.3 1.3 6.2L12 17l-5.5 3 1.3-6.2L3 9.5l6.4-.7Z" />
+      </svg>
+    ),
+  },
 ];
 
 const CHECKLIST = [
@@ -172,7 +197,7 @@ const CHECKLIST = [
 
 const WHY = [
   { title: "Radimo van radnog vremena", desc: "Nakon zatvaranja, noću, vikendom ili praznicima — bez ometanja vašeg poslovanja." },
-  { title: "Generalno, ne održavanje", desc: "Mi dolazimo na jednokratno generalno čišćenje — dubinski, do detalja, prostor kao nov." },
+  { title: "Jednokratno ili redovito", desc: "Generalno čišćenje kad prostor treba temeljit zahvat, ili dolazak po dogovoru — kako vama odgovara." },
   { title: "R1 račun", desc: "Izdajemo R1 za obrtnike, tvrtke i investitore. PDV uključen, bez skrivenih troškova." },
   { title: "Vlastita oprema", desc: "Profesionalni strojevi, sredstva i ekipa koja zna što radi. Bez improvizacije." },
 ];
@@ -215,7 +240,7 @@ export default function PoslovniProstoriPage() {
 
               <Reveal variant="up" delay={100}>
                 <h1 className="font-semibold text-[#0A0A0A] text-[40px] sm:text-[52px] lg:text-[64px] leading-[0.98] tracking-[-0.03em] mb-6" style={{ fontFamily: "var(--font-v3-display)" }}>
-                  Generalno čišćenje<br />
+                  Čišćenje<br />
                   <TypewriterText text="poslovnih prostora." className="italic font-normal text-[#3B82F6]" delay={500} speed={70} />
                 </h1>
               </Reveal>
@@ -224,8 +249,8 @@ export default function PoslovniProstoriPage() {
                 <div className="relative pl-5 mb-8 max-w-lg">
                   <span className="absolute left-0 top-1.5 bottom-1.5 w-[2px] bg-gradient-to-b from-[#3B82F6] via-[#3B82F6]/60 to-transparent rounded-full" />
                   <p className="text-[16px] lg:text-[17px] leading-[1.55] text-[#3F3F3F]">
-                    Ugostiteljstvo, uredi, cvjećarne, butici, skladišta, stanovi i kuće —
-                    <strong className="text-[#0A0A0A]"> jednokratno dubinsko čišćenje</strong>, ne redovito održavanje.
+                    Ugostiteljstvo, uredi, butici, sportski centri, skladišta, stanovi i kuće —
+                    <strong className="text-[#0A0A0A]"> jednokratno ili redovito</strong>, kako vama odgovara.
                     Prostor kao nov.
                   </p>
                 </div>
@@ -234,7 +259,7 @@ export default function PoslovniProstoriPage() {
               <Reveal variant="up" delay={350}>
                 <ul className="grid gap-2.5 mb-9 max-w-md">
                   {[
-                    "Jednokratno generalno — ne tjedno održavanje",
+                    "Jednokratno generalno ili redovito održavanje",
                     "Radimo van radnog vremena, vikendom i noću",
                     "Vlastita oprema, profesionalna sredstva, R1 račun",
                   ].map((item, i) => (
