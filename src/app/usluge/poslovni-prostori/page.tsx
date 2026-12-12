@@ -226,7 +226,7 @@ export default function PoslovniProstoriPage() {
         />
 
         <div className="max-w-6xl mx-auto px-5">
-          <div className="max-w-3xl">
+          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-14 items-center">
 
             {/* Left — text */}
             <div className="pb-12 lg:pb-20 relative">
@@ -292,6 +292,60 @@ export default function PoslovniProstoriPage() {
               </Reveal>
             </div>
 
+            {/* Right — fotografija s terena */}
+            <Reveal variant="fade" delay={200} className="pb-12 lg:pb-20">
+              <div className="relative rounded-[20px] lg:rounded-[26px] overflow-hidden shadow-xl shadow-black/10">
+                <div className="relative aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5]">
+                  <Image
+                    src="/images/photos/poslovni/ciscenje-poslovnog-prostora-zagreb.jpg"
+                    alt="Pro Clean ekipa pere izlog i strojno pere pod u novom poslovnom prostoru u Zagrebu"
+                    fill
+                    priority
+                    className="object-cover"
+                    sizes="(min-width:1024px) 460px, 100vw"
+                  />
+                </div>
+                <span className="absolute bottom-4 left-4 bg-white/95 backdrop-blur text-[#0A0A0A] text-[11px] font-semibold px-3 py-1.5 rounded-full shadow-sm">
+                  Naša ekipa na terenu
+                </span>
+              </div>
+            </Reveal>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ── VIDEO S TERENA ── */}
+      <section className="bg-[#FAFAF7] py-14 lg:py-18">
+        <div className="max-w-5xl mx-auto px-5">
+          <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-12 items-center">
+            <Reveal variant="up">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-3">Snimka s terena</p>
+              <h2
+                className="font-semibold text-[#0A0A0A] text-[24px] lg:text-[32px] leading-[1.1] tracking-[-0.02em] mb-4"
+                style={{ fontFamily: "var(--font-v3-display)" }}
+              >
+                Ovako to <span className="italic font-normal text-[#3B82F6]">izgleda uživo.</span>
+              </h2>
+              <p className="text-[15px] text-[#3F3F3F] leading-[1.7]">
+                Strojno pranje poda, izlozi i stolarija — sve u jednom dolasku, prije nego što prostor primi prve goste.
+              </p>
+            </Reveal>
+
+            <Reveal variant="fade" delay={150}>
+              <div className="relative rounded-[20px] overflow-hidden shadow-xl shadow-black/10 bg-black max-w-[340px] mx-auto lg:mx-0">
+                <video
+                  className="w-full h-auto block"
+                  src="/videos/poslovni-akcija-1.mp4"
+                  poster="/videos/poslovni-akcija-1-poster.jpg"
+                  controls
+                  playsInline
+                  muted
+                  loop
+                  preload="none"
+                />
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
