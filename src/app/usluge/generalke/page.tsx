@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ImageLightbox } from "@/components/ImageLightbox";
 import { PhotoGallery } from "@/components/Lightbox";
 import { Reveal } from "@/components/Reveal";
 import { AnimatedStats, type Stat } from "@/components/v3/AnimatedStats";
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     siteName: "Pro Clean Zagreb",
     locale: "hr_HR",
     type: "website",
-    images: [{ url: abs("/images/services/apartment.jpg"), width: 1200, height: 630, alt: "Generalno čišćenje stana — Pro Clean Zagreb" }],
+    images: [{ url: abs("/images/photos/stanovi/generalno-ciscenje-stana-zagreb.jpg"), width: 1200, height: 630, alt: "Generalno čišćenje stana — Pro Clean Zagreb" }],
   },
 };
 
@@ -141,7 +142,22 @@ const FAQ = [
  * koja prodaje baš tu uslugu bilo bi zavaravanje. Čim fotke stignu,
  * upiši ih ovdje i sekcija se pojavi sama.
  */
-const GALERIJA: { src: string; alt: string }[] = [];
+const PAROVI = [
+  { before: "/images/photos/stanovi/stan-tus-kabina-prije.jpg", after: "/images/photos/stanovi/stan-tus-kabina-poslije.jpg", label: "Tuš kabina" },
+  { before: "/images/photos/stanovi/stan-umivaonik-prije.jpg", after: "/images/photos/stanovi/stan-umivaonik-poslije.jpg", label: "Umivaonik i radna ploča" },
+  { before: "/images/photos/stanovi/stan-prag-vrata-prije.jpg", after: "/images/photos/stanovi/stan-prag-vrata-poslije.jpg", label: "Prag balkonskih vrata" },
+  { before: "/images/photos/stanovi/stan-kvaka-prije.jpg", after: "/images/photos/stanovi/stan-kvaka-poslije.jpg", label: "Kvaka" },
+];
+
+const GALERIJA: { src: string; alt: string }[] = [
+  { src: "/images/photos/stanovi/ciscenje-tus-kabine-stan.jpg", alt: "Pro Clean pere staklo tuš kabine pri generalnom čišćenju stana" },
+  { src: "/images/photos/stanovi/ciscenje-kupaonice-stan-zagreb.jpg", alt: "Očišćena kupaonica s mramornim pločicama nakon generalnog čišćenja stana u Zagrebu" },
+  { src: "/images/photos/stanovi/generalno-ciscenje-kupaonice.jpg", alt: "Kupaonica nakon generalnog čišćenja — tuš, WC i umivaonik bez kamenca" },
+  { src: "/images/photos/stanovi/ciscenje-kade-stan.jpg", alt: "Očišćena kada i pločice nakon dubinskog čišćenja stana" },
+  { src: "/images/photos/stanovi/ciscenje-sanitarija-stan.jpg", alt: "Sanitarije nakon generalnog čišćenja stana u Zagrebu" },
+  { src: "/images/photos/stanovi/ciscenje-tusa-i-wc-a.jpg", alt: "Tuš kabina i WC školjka nakon generalnog čišćenja" },
+  { src: "/images/photos/stanovi/ciscenje-wc-skoljke-stan.jpg", alt: "WC školjka očišćena i dezinficirana nakon generalnog čišćenja stana" },
+];
 
 export default function GeneralkePage() {
   return (
@@ -161,10 +177,9 @@ export default function GeneralkePage() {
 
           <Reveal variant="fade" className="relative rounded-[18px] lg:rounded-[24px] overflow-hidden shadow-xl shadow-black/10">
             <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[16/8]">
-              {/* PRIVREMENA SLIKA — zamijeniti fotografijom vlastitog rada. */}
               <Image
-                src="/images/services/apartment.jpg"
-                alt="Generalno čišćenje stana i kuće u Zagrebu — Pro Clean"
+                src="/images/photos/stanovi/generalno-ciscenje-stana-zagreb.jpg"
+                alt="Pro Clean čisti rasvjetu pri generalnom čišćenju stana u Zagrebu"
                 fill
                 priority
                 className="object-cover hero-zoom-in"
@@ -297,6 +312,25 @@ export default function GeneralkePage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── PRIJE I POSLIJE ── */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="max-w-5xl mx-auto px-5">
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-3">Prije i poslije</p>
+            <h2
+              className="font-semibold text-[#0A0A0A] text-[26px] lg:text-[36px] leading-[1.1] tracking-[-0.02em]"
+              style={{ fontFamily: "var(--font-v3-display)" }}
+            >
+              Ista kupaonica, <span className="italic font-normal text-[#3B82F6]">isti dan.</span>
+            </h2>
+            <p className="text-[15px] text-[#3F3F3F] leading-[1.65] mt-4">
+              Kamenac, masnoća i naslage koje obično čišćenje ne skida. Povuci klizač da vidiš razliku.
+            </p>
+          </div>
+          <Reveal variant="up"><ImageLightbox pairs={PAROVI} extras={[]} /></Reveal>
         </div>
       </section>
 

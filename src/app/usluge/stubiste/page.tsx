@@ -239,12 +239,14 @@ export default function StubistePage() {
                   "/images/photos/stubiste/strojno-ciscenje-ulaza-zgrade.jpg",
                   "/images/photos/stubiste/strojno-pranje-plocica-stubiste.jpg",
                   "/images/photos/stubiste/stroj-za-ribanje-poda-stubiste.jpg",
+                  "/images/photos/stubiste/ciscenje-lifta-zagreb.jpg",
                 ]}
               >
               <div className="relative w-full h-[360px] lg:h-[480px] rounded-[24px] overflow-hidden shadow-2xl shadow-black/10 group grid grid-cols-2 grid-rows-2 gap-2 bg-white p-2">
-                <ZoomImage src="/images/photos/stubiste/strojno-ciscenje-ulaza-zgrade.jpg" alt="Strojno čišćenje ulaza stambene zgrade — Pro Clean Zagreb" sizes="(min-width:1024px) 25vw, 50vw" className="col-span-1 row-span-2 rounded-[18px] overflow-hidden" />
+                <ZoomImage src="/images/photos/stubiste/strojno-ciscenje-ulaza-zgrade.jpg" alt="Strojno čišćenje ulaza stambene zgrade — Pro Clean Zagreb" sizes="(min-width:1024px) 25vw, 50vw" className="col-span-1 row-span-1 rounded-[18px] overflow-hidden" />
                 <ZoomImage src="/images/photos/stubiste/strojno-pranje-plocica-stubiste.jpg" alt="Strojno pranje pločica u stubištu — Pro Clean" sizes="(min-width:1024px) 25vw, 50vw" className="col-span-1 row-span-1 rounded-[18px] overflow-hidden" />
                 <ZoomImage src="/images/photos/stubiste/stroj-za-ribanje-poda-stubiste.jpg" alt="Stroj za ribanje poda u lobby-u stambene zgrade — Pro Clean" sizes="(min-width:1024px) 25vw, 50vw" className="col-span-1 row-span-1 rounded-[18px] overflow-hidden" />
+                <ZoomImage src="/images/photos/stubiste/ciscenje-lifta-zagreb.jpg" alt="Očišćena kabina lifta u stambenoj zgradi — Pro Clean Zagreb" sizes="(min-width:1024px) 25vw, 50vw" className="col-span-1 row-span-1 rounded-[18px] overflow-hidden" />
 
                 {/* Periodic shine */}
                 <div aria-hidden className="absolute inset-0 pointer-events-none overflow-hidden">
