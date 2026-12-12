@@ -49,6 +49,15 @@ const SERVICES = [
     ),
   },
   {
+    title: "Generalno čišćenje stanova",
+    desc: "Jednokratno dubinsko — stanovi i kuće",
+    href: "/usluge/generalke",
+    image: "/images/services/apartment.jpg",
+    icon: (
+      <ServiceIcon slug="generalke" />
+    ),
+  },
+  {
     title: "Pranje prozora",
     desc: "Iznutra, izvana i na visini",
     href: "/usluge/prozori",
