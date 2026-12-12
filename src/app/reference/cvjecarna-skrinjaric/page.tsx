@@ -6,13 +6,13 @@ import { AnimatedStats, type Stat } from "@/components/v3/AnimatedStats";
 import { SITE_URL, abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  title: "Cvjećarna Skrinjarić — Generalno čišćenje nakon evenata | Pro Clean Zagreb",
+  title: "Cvjećarna Skrinjarić — Čišćenje nakon zauzetih dana | Pro Clean Zagreb",
   description:
-    "Pro Clean obavlja generalno čišćenje prostora Cvjećarne Skrinjarić u Zagrebu nakon velikih evenata, vjenčanja i sezonskih akcija. Pouzdana suradnja.",
+    "Pro Clean obavlja generalno čišćenje prostora Cvjećarne Skrinjarić u Zagrebu nakon najzahtjevnijih dana — Svih svetih, Valentinova, Majčinog dana. Pouzdana suradnja.",
   alternates: { canonical: abs("/reference/cvjecarna-skrinjaric") },
   openGraph: {
     title: "Cvjećarna Skrinjarić — Referenca | Pro Clean Zagreb",
-    description: "Generalno čišćenje Cvjećarne Skrinjarić nakon velikih evenata i sezonskih akcija.",
+    description: "Generalno čišćenje Cvjećarne Skrinjarić nakon najzahtjevnijih dana u godini.",
     url: abs("/reference/cvjecarna-skrinjaric"),
     siteName: "Pro Clean Zagreb",
     locale: "hr_HR",
@@ -25,14 +25,14 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: "Cvjećarna Skrinjarić — referenca Pro Clean Zagreb",
-  description: "Pro Clean čisti prostor Cvjećarne Skrinjarić u Zagrebu nakon velikih evenata, vjenčanja i sezonskih akcija.",
+  description: "Pro Clean čisti prostor Cvjećarne Skrinjarić u Zagrebu nakon Svih svetih, Valentinova i drugih zauzetih dana.",
   author: { "@type": "Organization", name: "Pro Clean", url: SITE_URL },
   image: abs("/images/reference/cvjecarna-skrinjaric.jpg"),
 };
 
 const STATS: Stat[] = [
   { text: "Cvjećarna", label: "vrsta prostora" },
-  { text: "Nakon evenata", label: "kada dolazimo" },
+  { text: "Nakon gužve", label: "kada dolazimo" },
   { text: "Stalna suradnja", label: "odnos s klijentom" },
 ];
 
@@ -40,7 +40,7 @@ const HIGHLIGHTS = [
   {
     n: "01",
     title: "Nakon velikih evenata",
-    desc: "Vjenčanja, krštenja, sahrane, korporativna otvorenja — čistimo prostor nakon velikih cvjetnih aranžmana, listova, vode i propalih latica.",
+    desc: "Svi sveti, Valentinovo, Majčin dan — čistimo prostor nakon velikih cvjetnih aranžmana, listova, vode i propalih latica.",
   },
   {
     n: "02",
@@ -96,17 +96,17 @@ export default function CvjecarnaSkrinjaricReferencePage() {
 
           <Reveal variant="up" delay={120} className="mt-7 max-w-3xl">
             <span className="inline-block bg-[#3B82F6] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full mb-4">
-              Generalno čišćenje nakon evenata
+              Generalno čišćenje nakon zauzetih dana
             </span>
             <h1
               className="font-semibold text-[#0A0A0A] text-[30px] sm:text-[40px] lg:text-[52px] leading-[1.05] tracking-[-0.02em]"
               style={{ fontFamily: "var(--font-v3-display)" }}
             >
-              Nakon vjenčanja i sezone —<br />
+              Nakon najzahtjevnijih dana —<br />
               <span className="italic font-normal text-[#3B82F6]">Cvjećarna Skrinjarić.</span>
             </h1>
             <p className="text-[15px] lg:text-[17px] text-[#3F3F3F] mt-4 leading-[1.65]">
-              Vlažni prostori, biljni ostaci, frižideri i izlozi. Dolazimo nakon velikih akcija i prije nego što počne sljedeća.
+              Svi sveti, Valentinovo, Majčin dan. Dolazimo kad prođe najgore i prostor vratimo u red prije nego počne sljedeći val.
             </p>
           </Reveal>
 
@@ -129,7 +129,7 @@ export default function CvjecarnaSkrinjaricReferencePage() {
                       { label: "Klijent", value: "Cvjećarna Skrinjarić" },
                       { label: "Lokacija", value: "Zagreb" },
                       { label: "Vrsta posla", value: "Generalno čišćenje" },
-                      { label: "Kada", value: "Nakon evenata · sezonski" },
+                      { label: "Kada", value: "Nakon zauzetih dana · sezonski" },
                       { label: "Učestalost", value: "Po pozivu" },
                     ].map((item) => (
                       <div key={item.label} className="border-b border-gray-100 pb-4 last:border-0 last:pb-0">
@@ -158,8 +158,8 @@ export default function CvjecarnaSkrinjaricReferencePage() {
                 <Reveal variant="up" delay={100}>
                   <p>
                     <strong className="text-[#0A0A0A]">Cvjećarna Skrinjarić</strong> jedan je od naših klijenata
-                    za kojeg redovito obavljamo generalno čišćenje — najčešće nakon velikih akcija oko
-                    Valentinova, Majčinog dana, vjenčanja i drugih evenata koji zahtijevaju cvjetne aranžmane velikih razmjera.
+                    za kojeg redovito obavljamo generalno čišćenje — najčešće nakon najzahtjevnijih dana u godini —
+                    Svih svetih, Valentinova i Majčinog dana, kad se radi u smjenama i prostor trpi najviše.
                   </p>
                 </Reveal>
 
@@ -176,7 +176,7 @@ export default function CvjecarnaSkrinjaricReferencePage() {
                   <p>
                     Nakon <strong className="text-[#0A0A0A]">velikog evenata</strong> dolazimo u dogovoreni termin i radimo
                     generalno: skupljamo latice i listove, peremo podove, brišemo izloge, frižidere, sanitarije
-                    i iznosimo otpad. Cilj je da prostor sutradan izgleda kao da nije bilo velikih akcija.
+                    i iznosimo otpad. Cilj je da prostor sutradan izgleda kao da nije bilo gužve.
                   </p>
                 </Reveal>
 
@@ -282,10 +282,6 @@ export default function CvjecarnaSkrinjaricReferencePage() {
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(min-width: 1024px) 1100px, 100vw"
               />
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
-              <span className="absolute bottom-5 left-5 text-white text-[13px] font-semibold uppercase tracking-[0.14em]">
-                Vanjski izlog
-              </span>
             </div>
           </Reveal>
 
@@ -309,10 +305,6 @@ export default function CvjecarnaSkrinjaricReferencePage() {
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                     sizes="(min-width: 768px) 340px, 50vw"
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span className="absolute bottom-3 left-3 right-3 text-white text-[11px] font-semibold uppercase tracking-[0.12em] opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">
-                    {img.label}
-                  </span>
                 </div>
               </Reveal>
             ))}
