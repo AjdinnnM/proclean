@@ -338,11 +338,11 @@ export default function PoslovniProstoriPage() {
                   className="w-full h-auto block"
                   src="/videos/poslovni-akcija-1.mp4"
                   poster="/videos/poslovni-akcija-1-poster.jpg"
-                  controls
-                  playsInline
+                  autoPlay
                   muted
                   loop
-                  preload="none"
+                  playsInline
+                  preload="metadata"
                 />
               </div>
             </Reveal>
