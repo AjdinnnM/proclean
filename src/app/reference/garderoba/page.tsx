@@ -2,12 +2,23 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ImageLightbox } from "@/components/ImageLightbox";
+import { Reveal } from "@/components/Reveal";
+import { AnimatedStats, type Stat } from "@/components/v3/AnimatedStats";
 import { SITE_URL, abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Garderoba Store — Čišćenje nakon renovacije coffee shopa | Pro Clean",
   description:
     "Pro Clean angažiran za grubo čišćenje i završnu pripremu prostora coffee shopa Garderoba Store u Zagrebu nakon renovacije. Izvođač adaptacije: Creato adaptacije i dizajn.",
+  keywords: [
+    "čišćenje nakon renovacije Zagreb",
+    "čišćenje coffee shopa",
+    "čišćenje nakon adaptacije lokala",
+    "Garderoba Store Zagreb",
+    "Creato adaptacije i dizajn",
+    "priprema lokala za otvaranje",
+    "Pro Clean Zagreb",
+  ],
   alternates: { canonical: abs("/reference/garderoba") },
   openGraph: {
     title: "Garderoba Store — Čišćenje nakon renovacije | Pro Clean Zagreb",
@@ -26,8 +37,36 @@ const jsonLd = {
   headline: "Garderoba Store — Čišćenje nakon renovacije coffee shopa",
   description: "Pro Clean angažiran za grubo čišćenje i završnu pripremu prostora coffee shopa Garderoba Store u Zagrebu nakon adaptacije.",
   author: { "@type": "Organization", name: "Pro Clean", url: SITE_URL },
+  publisher: { "@type": "Organization", name: "Pro Clean", url: SITE_URL },
   image: abs("/images/photos/izgradnja/ciscenje-nakon-izgradnje-poslije.jpg"),
 };
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Pro Clean", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Čišćenje nakon izgradnje", item: abs("/usluge/izgradnja") },
+    { "@type": "ListItem", position: 3, name: "Garderoba Store", item: abs("/reference/garderoba") },
+  ],
+};
+
+const STATS: Stat[] = [
+  { text: "Coffee shop", label: "vrsta prostora" },
+  { text: "Nakon adaptacije", label: "faza radova" },
+  { text: "Spremno za otvaranje", label: "predano u stanju" },
+];
+
+const OPSEG = [
+  "Grubo čišćenje nakon završetka građevinskih radova",
+  "Stolarija — okviri, šarke, pragovi i klupčice",
+  "Skidanje ljepila i zaštitnih folija sa stakala",
+  "Uklanjanje naljepnica s novih površina",
+  "Poliranje stakala do kristalne čistoće",
+  "Dezinfekcija i priprema sanitarnih čvorova",
+  "Uklanjanje prašine od bušenja i rezanja",
+  "Završni pregled poda, zidova i svih detalja",
+];
 
 const PAIRS = [
   { before: "/images/photos/izgradnja/ciscenje-nakon-izgradnje-prije.jpg", after: "/images/photos/izgradnja/ciscenje-nakon-izgradnje-poslije.jpg", label: "Glavni prostor" },
@@ -36,143 +75,173 @@ const PAIRS = [
   { before: "/images/photos/izgradnja/ciscenje-nakon-izgradnje-zagreb-2.jpg", after: "/images/photos/izgradnja/ciscenje-gradjevinske-prasine-zagreb.jpg", label: "Kupaonica" },
 ];
 
-export default function GarzedobaReferencePage() {
+const DODATNE = [
+  "/images/photos/izgradnja/ciscenje-nakon-renovacije-zagreb.jpg",
+  "/images/photos/izgradnja/ciscenje-nakon-adaptacije-sank.jpg",
+  "/images/photos/izgradnja/ciscenje-stana-nakon-izgradnje.jpg",
+];
+
+export default function GarderobaReferencePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      {/* ── BREADCRUMB ── */}
-      <div className="bg-[#FAFAF7] pt-8 pb-0">
-        <div className="max-w-6xl mx-auto px-5">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#6B7280]">
-            <Link href="/" className="hover:text-[#3B82F6] transition-colors">Pro Clean</Link>
-            {" › "}
-            <Link href="/usluge/izgradnja" className="hover:text-[#3B82F6] transition-colors">Čišćenje nakon izgradnje</Link>
-            {" › "}
-            <span>Garderoba Store</span>
-          </p>
-        </div>
-      </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
       {/* ── HERO ── */}
-      <section className="relative w-full overflow-hidden" style={{ aspectRatio: "21/8", minHeight: "220px" }}>
-        <Image
-          src="/images/photos/izgradnja/ciscenje-nakon-izgradnje-poslije.jpg"
-          alt="Garderoba Store coffee shop — Pro Clean Zagreb"
-          fill priority
-          className="object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/80 via-[#0A0A0A]/30 to-transparent" />
-        <div className="absolute inset-0 flex flex-col justify-end max-w-6xl mx-auto px-5 pb-8 md:pb-14">
-          <span className="inline-flex items-center gap-2 bg-[#3B82F6] text-white text-xs font-bold px-3 py-1.5 rounded-full mb-4 w-fit">
-            Čišćenje nakon renovacije
-          </span>
-          <h1 className="font-extrabold text-white text-xl sm:text-3xl md:text-5xl xl:text-[52px] leading-tight tracking-tight max-w-3xl" style={{ fontFamily: "var(--font-v3-display)" }}>
-            Garderoba Store —<br className="hidden sm:block" /> završno čišćenje coffee shopa
-          </h1>
-        </div>
-      </section>
-
-      {/* ── UVOD ── */}
-      <section className="bg-[#FAFAF7] py-16">
-        <div className="max-w-6xl mx-auto px-5">
-          <div className="grid lg:grid-cols-3 gap-10 lg:gap-16">
-
-            {/* Sidebar */}
-            <div className="lg:order-2">
-              <div className="bg-white rounded-[20px] p-7 border border-gray-100 shadow-sm sticky top-24">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-5">O projektu</p>
-                <dl className="space-y-4">
-                  {[
-                    { label: "Projekt", value: "Garderoba Store — Coffee Shop" },
-                    { label: "Izvođač adaptacije", value: "Creato adaptacije i dizajn" },
-                    { label: "Vrsta posla", value: "Čišćenje nakon renovacije" },
-                    { label: "Uloga Pro Clean", value: "Grubo čišćenje i finish priprema" },
-                  ].map((item) => (
-                    <div key={item.label} className="border-b border-gray-100 pb-4 last:border-0 last:pb-0">
-                      <dt className="text-[11px] text-gray-400 font-semibold uppercase tracking-wider mb-1">{item.label}</dt>
-                      <dd className="text-sm font-bold text-[#0A0A0A]">{item.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <a href="/kontakt" className="mt-6 w-full inline-flex items-center justify-center gap-2 bg-[#3B82F6] text-white font-medium px-6 py-3.5 rounded-full hover:bg-[#2563EB] transition-all text-sm">
-                  Zatraži ponudu za vaš projekt →
-                </a>
-              </div>
-            </div>
-
-            {/* Tekst */}
-            <div className="lg:col-span-2 lg:order-1">
-              <p className="text-[11px] font-bold text-[#3B82F6] uppercase tracking-[0.18em] mb-4">Kako je nastao ovaj projekt</p>
-              <h2 className="font-extrabold text-[#0A0A0A] text-2xl md:text-3xl tracking-tight mb-6" style={{ fontFamily: "var(--font-v3-display)" }}>
-                Renovacija coffee shopa — od gradilišta do otvaranja
-              </h2>
-
-              <div className="space-y-5 text-gray-500 text-base leading-relaxed">
-                <p>
-                  Garderoba Store odlučila je otvoriti vlastiti coffee shop unutar svog prostora u Zagrebu.
-                  Adaptaciju i dizajn interijera preuzeo je <strong className="text-[#0A0A0A]">Creato adaptacije i dizajn</strong>,
-                  a Pro Clean je angažiran za grubo čišćenje i završnu pripremu prostora — onaj korak između
-                  kraja građevinskih radova i prvog dana rada.
-                </p>
-                <p>
-                  Prostor je po završetku adaptacije zahtijevao temeljito čišćenje: prašina od bušenja i
-                  rezanja, ostaci ljepila i naljepnica na staklima, zaprljana nova stolarija te sanitarni
-                  čvorovi koje nitko nije dirao dok su trajali radovi. Naš zadatak bio je ostaviti sve
-                  u stanju u kakvom se može otvoriti sutradan.
-                </p>
-                <p>
-                  Čistili smo stolariju detaljno — okvire, šarke, pragove i klupčice. Stakla smo ribali
-                  od ljepila i zaštitnih folija, skidali naljepnice s novih površina i polirali do
-                  kristalne čistoće. Sanitarni čvorovi su dezinficirani i pripremljeni za upotrebu.
-                  Cijeli pod, zidovi i svi detalji pregledani su na kraju još jedanput.
-                </p>
-                <p>
-                  Rezultat je prostor koji je spreman za otvaranje — čist do zadnjeg kuta, bez tragova
-                  gradilišta, s uređenjem koje je Creato pažljivo osmislio i koje smo mi jednako pažljivo
-                  zaštitili i pripremili.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── PRIJE / POSLIJE + LIGHTBOX ── */}
-      <section className="bg-white py-14">
+      <section className="bg-gradient-to-b from-[#FAFAF7] via-[#FAFAF7] to-white pt-4 lg:pt-6 pb-14 lg:pb-20">
         <div className="max-w-5xl mx-auto px-5">
-          <p className="text-[11px] font-bold text-[#3B82F6] uppercase tracking-[0.18em] mb-6 text-center">Fotografije s projekta</p>
-          <ImageLightbox
-            pairs={PAIRS}
-            extras={[
-              "/images/photos/izgradnja/ciscenje-nakon-renovacije-zagreb.jpg",
-              "/images/photos/izgradnja/ciscenje-nakon-adaptacije-sank.jpg",
-              "/images/photos/izgradnja/ciscenje-stana-nakon-izgradnje.jpg",
-            ]}
-          />
+          <div className="flex items-center gap-2 mb-5 flex-wrap">
+            <Link href="/" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">Pro Clean</Link>
+            <span className="text-gray-300">›</span>
+            <Link href="/usluge/izgradnja" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">Čišćenje nakon izgradnje</Link>
+            <span className="text-gray-300">›</span>
+            <span className="text-xs text-gray-500 font-medium">Garderoba Store</span>
+          </div>
+
+          <Reveal variant="fade" className="relative rounded-[18px] lg:rounded-[24px] overflow-hidden shadow-xl shadow-black/10">
+            <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[16/8]">
+              <Image
+                src="/images/photos/izgradnja/ciscenje-nakon-izgradnje-poslije.jpg"
+                alt="Coffee shop Garderoba Store nakon završnog čišćenja — Pro Clean Zagreb"
+                fill
+                priority
+                className="object-cover hero-zoom-in"
+                sizes="(min-width:1024px) 1000px, 100vw"
+              />
+            </div>
+          </Reveal>
+
+          <Reveal variant="up" delay={120} className="mt-7 max-w-3xl">
+            <span className="inline-block bg-[#3B82F6] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full mb-4">
+              Čišćenje nakon renovacije
+            </span>
+            <h1
+              className="font-semibold text-[#0A0A0A] text-[30px] sm:text-[40px] lg:text-[52px] leading-[1.05] tracking-[-0.02em]"
+              style={{ fontFamily: "var(--font-v3-display)" }}
+            >
+              Od gradilišta do otvaranja —<br />
+              <span className="italic font-normal text-[#3B82F6]">Garderoba Store.</span>
+            </h1>
+            <p className="text-[15px] lg:text-[17px] text-[#3F3F3F] mt-4 leading-[1.65]">
+              Završna priprema coffee shopa nakon adaptacije. Izvođač adaptacije i dizajna: Creato adaptacije i dizajn.
+            </p>
+          </Reveal>
+
+          <AnimatedStats stats={STATS} />
+        </div>
+      </section>
+
+      {/* ── O PROJEKTU ── */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="max-w-3xl mx-auto px-5">
+          <Reveal variant="up">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-4">O projektu</p>
+            <h2
+              className="font-semibold text-[#0A0A0A] text-[26px] lg:text-[36px] leading-[1.1] tracking-[-0.02em] mb-6"
+              style={{ fontFamily: "var(--font-v3-display)" }}
+            >
+              Korak između zadnjeg radnika i prvog gosta
+            </h2>
+            <div className="space-y-5 text-[15px] lg:text-[16px] text-[#3F3F3F] leading-[1.75]">
+              <p>
+                Garderoba Store odlučila je otvoriti vlastiti coffee shop unutar svog prostora u Zagrebu.
+                Adaptaciju i dizajn interijera preuzeo je <strong>Creato adaptacije i dizajn</strong>, a{" "}
+                <strong>Pro Clean</strong> je angažiran za grubo čišćenje i završnu pripremu prostora — onaj
+                korak između kraja građevinskih radova i prvog dana rada.
+              </p>
+              <p>
+                Prostor je po završetku adaptacije zahtijevao temeljito čišćenje: prašina od bušenja i rezanja,
+                ostaci ljepila i naljepnica na staklima, zaprljana nova stolarija te sanitarni čvorovi koje nitko
+                nije dirao dok su trajali radovi.
+              </p>
+              <p>
+                Čistili smo stolariju detaljno — okvire, šarke, pragove i klupčice. Stakla smo ribali od ljepila i
+                zaštitnih folija, skidali naljepnice s novih površina i polirali do kristalne čistoće. Sanitarni
+                čvorovi su dezinficirani i pripremljeni za upotrebu. Cijeli pod, zidovi i svi detalji pregledani su
+                na kraju još jedanput.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal variant="up" delay={120} className="mt-10 rounded-[20px] bg-[#FAFAF7] border border-black/5 p-6 lg:p-8">
+            <h3
+              className="font-semibold text-[#0A0A0A] text-[19px] lg:text-[21px] tracking-tight mb-3"
+              style={{ fontFamily: "var(--font-v3-display)" }}
+            >
+              Zadatak: prostor koji se može otvoriti sutradan
+            </h3>
+            <p className="text-[15px] text-[#3F3F3F] leading-[1.7]">
+              Kod lokala rok nije stvar ponosa nego računa — svaki dan bez gostiju je dan bez prihoda.
+              Rezultat je prostor bez ijednog traga gradilišta, s uređenjem koje je Creato pažljivo osmislio i{" "}
+              <strong className="text-[#0A0A0A]">koje smo mi jednako pažljivo zaštitili i pripremili.</strong>
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── OPSEG RADOVA ── */}
+      <section className="bg-gradient-to-b from-white to-[#FAFAF7] py-16 lg:py-20">
+        <div className="max-w-3xl mx-auto px-5">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-4">Opseg radova</p>
+          <h2
+            className="font-semibold text-[#0A0A0A] text-[26px] lg:text-[36px] leading-[1.1] tracking-[-0.02em] mb-8"
+            style={{ fontFamily: "var(--font-v3-display)" }}
+          >
+            Što je obuhvaćala priprema prostora
+          </h2>
+          <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3.5">
+            {OPSEG.map((item, i) => (
+              <Reveal as="li" key={item} delay={i * 70} variant="up" className="flex items-start gap-3 text-[14.5px] text-[#3F3F3F] leading-[1.55]">
+                <span className="mt-0.5 h-5 w-5 rounded-full bg-[#DBEAFE] text-[#3B82F6] flex items-center justify-center text-[11px] font-bold shrink-0">
+                  ✓
+                </span>
+                {item}
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── PRIJE / POSLIJE ── */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="max-w-5xl mx-auto px-5">
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-3">Prije i poslije</p>
+            <h2
+              className="font-semibold text-[#0A0A0A] text-[26px] lg:text-[36px] leading-[1.1] tracking-[-0.02em]"
+              style={{ fontFamily: "var(--font-v3-display)" }}
+            >
+              Fotografije <span className="italic font-normal text-[#3B82F6]">s projekta.</span>
+            </h2>
+          </div>
+          <Reveal variant="up"><ImageLightbox pairs={PAIRS} extras={DODATNE} /></Reveal>
         </div>
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-20 bg-[#FAFAF7]">
-        <div className="max-w-[920px] mx-auto px-6 lg:px-10 text-center">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-5">Zatraži ponudu</p>
-          <h2 className="text-[36px] lg:text-[52px] leading-[1.02] tracking-[-0.025em] text-[#0A0A0A] font-semibold mb-4" style={{ fontFamily: "var(--font-v3-display)" }}>
-            Završavate renovaciju?<br />
-            <span className="text-[#3B82F6] italic font-normal">Tu smo za vas.</span>
+      <section className="bg-gradient-to-b from-white to-[#FAFAF7] py-16 lg:py-20">
+        <div className="max-w-2xl mx-auto px-5 text-center">
+          <h2
+            className="font-semibold text-[#0A0A0A] text-[28px] lg:text-[40px] leading-[1.05] tracking-[-0.02em] mb-4"
+            style={{ fontFamily: "var(--font-v3-display)" }}
+          >
+            Otvarate lokal?
           </h2>
-          <p className="text-[15px] lg:text-[16px] text-[#3F3F3F] leading-[1.65] max-w-[500px] mx-auto mb-10">
-            Surađujemo s izvođačima i investitorima na završnom čišćenju nakon adaptacija i izgradnje.
-            Kontaktirajte nas — dogovaramo termin prema vašem roku.
+          <p className="text-[15px] text-[#3F3F3F] leading-[1.65] mb-8">
+            Radimo završno čišćenje nakon adaptacije — kafići, restorani, butici i uredi.
+            Dolazimo na uvid i šaljemo ponudu unutar 24 sata.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="/kontakt" className="group inline-flex items-center justify-center gap-2 bg-[#3B82F6] text-white font-medium px-7 py-4 rounded-full text-[15px] hover:bg-[#2563EB] transition-all shadow-[0_0_30px_-8px_rgba(59,130,246,0.6)]">
+            <Link
+              href="/kontakt"
+              className="inline-flex items-center justify-center gap-2 bg-[#3B82F6] text-white font-medium px-7 py-4 rounded-full hover:bg-[#2563EB] active:scale-[0.97] transition-all text-[15px] shadow-lg"
+            >
               Zatraži besplatnu ponudu
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="tel:+385994840416" className="inline-flex items-center justify-center gap-2 bg-white text-[#0A0A0A] font-medium px-7 py-4 rounded-full text-[15px] border border-black/10 hover:border-[#3B82F6]/40 transition-all">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </Link>
+            <a
+              href="tel:+385994840416"
+              className="inline-flex items-center justify-center gap-2 border-2 border-gray-200 text-gray-700 font-medium px-6 py-4 rounded-full hover:border-blue-400 hover:text-[#3B82F6] transition-all text-[14px]"
+            >
               099 484 0416
             </a>
           </div>

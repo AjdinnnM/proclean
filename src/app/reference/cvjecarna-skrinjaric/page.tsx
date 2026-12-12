@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { AnimatedStats, type Stat } from "@/components/v3/AnimatedStats";
 import { SITE_URL, abs } from "@/lib/site-url";
 
 export const metadata: Metadata = {
@@ -28,6 +29,12 @@ const jsonLd = {
   author: { "@type": "Organization", name: "Pro Clean", url: SITE_URL },
   image: abs("/images/reference/cvjecarna-skrinjaric.jpg"),
 };
+
+const STATS: Stat[] = [
+  { text: "Cvjećarna", label: "vrsta prostora" },
+  { text: "Nakon evenata", label: "kada dolazimo" },
+  { text: "Stalna suradnja", label: "odnos s klijentom" },
+];
 
 const HIGHLIGHTS = [
   {
@@ -63,39 +70,47 @@ export default function CvjecarnaSkrinjaricReferencePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* ── BREADCRUMB ── */}
-      <div className="bg-[#FAFAF7] pt-8 pb-0">
-        <div className="max-w-6xl mx-auto px-5">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#6B7280]">
-            <Link href="/" className="hover:text-[#3B82F6] transition-colors">Pro Clean</Link>
-            {" › "}
-            <Link href="/usluge/poslovni-prostori" className="hover:text-[#3B82F6] transition-colors">Poslovni prostori</Link>
-            {" › "}
-            <span>Cvjećarna Skrinjarić</span>
-          </p>
-        </div>
-      </div>
-
       {/* ── HERO ── */}
-      <section className="relative w-full overflow-hidden" style={{ aspectRatio: "21/8", minHeight: "220px" }}>
-        <Image
-          src="/images/reference/cvjecarna-skrinjaric.jpg"
-          alt="Cvjećarna Skrinjarić — Pro Clean Zagreb"
-          fill priority
-          className="object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/85 via-[#0A0A0A]/40 to-transparent" />
-        <div className="absolute inset-0 flex flex-col justify-end max-w-6xl mx-auto px-5 pb-8 md:pb-14">
-          <span className="inline-flex items-center gap-2 bg-[#3B82F6] text-white text-xs font-bold px-3 py-1.5 rounded-full mb-4 w-fit">
-            Referenca
-          </span>
-          <h1 className="font-extrabold text-white text-xl sm:text-3xl md:text-5xl xl:text-[52px] leading-tight tracking-tight max-w-3xl" style={{ fontFamily: "var(--font-v3-display)" }}>
-            Cvjećarna Skrinjarić —<br className="hidden sm:block" /> čišćenje nakon evenata
-          </h1>
+      <section className="bg-gradient-to-b from-[#FAFAF7] via-[#FAFAF7] to-white pt-4 lg:pt-6 pb-14 lg:pb-20">
+        <div className="max-w-5xl mx-auto px-5">
+          <div className="flex items-center gap-2 mb-5 flex-wrap">
+            <Link href="/" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">Pro Clean</Link>
+            <span className="text-gray-300">›</span>
+            <Link href="/usluge/poslovni-prostori" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">Poslovni prostori</Link>
+            <span className="text-gray-300">›</span>
+            <span className="text-xs text-gray-500 font-medium">Cvjećarna Skrinjarić</span>
+          </div>
 
-          {/* Animated shine on title */}
-          <div aria-hidden className="absolute bottom-8 left-5 right-5 pointer-events-none overflow-hidden" />
+          <Reveal variant="fade" className="relative rounded-[18px] lg:rounded-[24px] overflow-hidden shadow-xl shadow-black/10">
+            <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[16/8]">
+              <Image
+                src="/images/reference/cvjecarna-skrinjaric.jpg"
+                alt="Cvjećarna Skrinjarić u Zagrebu — generalno čišćenje nakon evenata, Pro Clean"
+                fill
+                priority
+                className="object-cover hero-zoom-in"
+                sizes="(min-width:1024px) 1000px, 100vw"
+              />
+            </div>
+          </Reveal>
+
+          <Reveal variant="up" delay={120} className="mt-7 max-w-3xl">
+            <span className="inline-block bg-[#3B82F6] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full mb-4">
+              Generalno čišćenje nakon evenata
+            </span>
+            <h1
+              className="font-semibold text-[#0A0A0A] text-[30px] sm:text-[40px] lg:text-[52px] leading-[1.05] tracking-[-0.02em]"
+              style={{ fontFamily: "var(--font-v3-display)" }}
+            >
+              Nakon vjenčanja i sezone —<br />
+              <span className="italic font-normal text-[#3B82F6]">Cvjećarna Skrinjarić.</span>
+            </h1>
+            <p className="text-[15px] lg:text-[17px] text-[#3F3F3F] mt-4 leading-[1.65]">
+              Vlažni prostori, biljni ostaci, frižideri i izlozi. Dolazimo nakon velikih akcija i prije nego što počne sljedeća.
+            </p>
+          </Reveal>
+
+          <AnimatedStats stats={STATS} />
         </div>
       </section>
 
