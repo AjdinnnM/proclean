@@ -1,7 +1,8 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { startAuthentication } from "@simplewebauthn/browser";
 import { bazaUPregledniku } from "@/lib/supabase/klijent";
 
 /**
@@ -11,11 +12,10 @@ import { bazaUPregledniku } from "@/lib/supabase/klijent";
  * zapisanu u kodu, istu za sve. Sad svatko ima svoj racun, pa se u
  * bazi zna tko je sto napravio i tko sto smije vidjeti.
  *
- * U dizajnu je Face ID glavni nacin prijave. Face ID na webu znaci
- * WebAuthn i zasebne kljuceve po uredaju — to dolazi kasnije. Dotad
- * ima nesto gotovo jednako dobro: kad se lozinka spremi u iCloud
- * Keychain, iPhone je sam nudi i otkljuca Face IDom. Radnik je upise
- * jednom.
+ * Face ID je gore, kao u dizajnu, i pokaze se samo kad ga uredaj zna
+ * napraviti. Lozinka ostaje ispod i nije rezerva nego ravnopravan put:
+ * Face ID se vezuje uz jedan uredaj, pa bi bez lozinke izgubljen
+ * telefon znacio izgubljen racun.
  */
 
 function Obrazac() {
@@ -25,6 +25,69 @@ function Obrazac() {
   const [lozinka, setLozinka] = useState("");
   const [greska, setGreska] = useState<string | null>(null);
   const [radi, setRadi] = useState(false);
+  const [imaFaceId, setImaFaceId] = useState(false);
+  const [faceIdRadi, setFaceIdRadi] = useState(false);
+
+  /*
+   * Gumb se crta tek kad se zna da uredaj ima ugradenu provjeru —
+   * inace bi na stolnom racunalu nudio nesto sto ne postoji. Provjera
+   * mora u useEffect jer window na posluzitelju nema.
+   */
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.PublicKeyCredential) return;
+    window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()
+      .then(setImaFaceId)
+      .catch(() => setImaFaceId(false));
+  }, []);
+
+  /** Natrag tamo gdje je krenuo, ako je proxy to zapamtio. */
+  function kamoDalje(): string {
+    const dalje = parametri.get("dalje");
+    return dalje?.startsWith("/portal") ? dalje : "/portal";
+  }
+
+  async function faceId() {
+    setGreska(null);
+    setFaceIdRadi(true);
+    try {
+      const postavke = await fetch("/api/portal/faceid/prijava").then((o) =>
+        o.json(),
+      );
+      const potpis = await startAuthentication({ optionsJSON: postavke });
+
+      const o = await fetch("/api/portal/faceid/prijava", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(potpis),
+      });
+      const tijelo = await o.json();
+      if (!o.ok) throw new Error(tijelo.greska ?? "Prijava nije prošla.");
+
+      // Jednokratni token iz provjerenog potpisa pretvara se u sesiju.
+      const { error } = await bazaUPregledniku().auth.verifyOtp({
+        token_hash: tijelo.token,
+        type: "magiclink",
+      });
+      if (error) throw new Error("Prijava nije prošla.");
+
+      router.push(kamoDalje());
+      router.refresh();
+    } catch (e) {
+      /*
+       * Kad covjek sam odustane, iPhone to javi kao gresku. To nije
+       * kvar i ne treba crvenu poruku.
+       */
+      const odustao =
+        e instanceof Error &&
+        (e.name === "NotAllowedError" || e.name === "AbortError");
+      if (!odustao) {
+        setGreska(
+          e instanceof Error ? e.message : "Face ID nije uspio. Upiši lozinku.",
+        );
+      }
+      setFaceIdRadi(false);
+    }
+  }
 
   async function posalji(e: React.FormEvent) {
     e.preventDefault();
@@ -51,14 +114,37 @@ function Obrazac() {
       return;
     }
 
-    // Natrag tamo gdje je krenuo, ako je proxy to zapamtio.
-    const dalje = parametri.get("dalje");
-    router.push(dalje?.startsWith("/portal") ? dalje : "/portal");
+    router.push(kamoDalje());
     router.refresh();
   }
 
   return (
     <form onSubmit={posalji} className="mt-auto flex w-full flex-col gap-2.5">
+      {imaFaceId && (
+        <>
+          <button
+            type="button"
+            onClick={faceId}
+            disabled={faceIdRadi}
+            className="flex h-[54px] items-center justify-center gap-2.5 rounded-2xl bg-[var(--p-action)] text-[17px] font-bold text-white disabled:opacity-60"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" />
+              <path d="M9 10v1M15 10v1M12 10v3h-1M9 16c1.8 1.2 4.2 1.2 6 0" />
+            </svg>
+            {faceIdRadi ? "Čekam…" : "Prijava Face IDom"}
+          </button>
+
+          <div className="my-1 flex items-center gap-3">
+            <span className="h-px flex-1 bg-[var(--p-line)]" />
+            <span className="text-[13px] font-semibold text-[var(--p-sub)]">
+              ILI LOZINKOM
+            </span>
+            <span className="h-px flex-1 bg-[var(--p-line)]" />
+          </div>
+        </>
+      )}
+
       <label htmlFor="email" className="text-sm font-semibold text-[var(--p-sub)]">
         E-mail
       </label>

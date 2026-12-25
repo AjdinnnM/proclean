@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Odjava } from "@/components/portal/Odjava";
+import { FaceIdPrekidac } from "@/components/portal/FaceIdPrekidac";
 
 /**
  * Postavke — veze s iPhoneom.
@@ -97,6 +98,8 @@ export default function PostavkePage() {
           );
         })}
       </div>
+
+      <FaceIdPrekidac />
 
       <Odjava />
     </div>

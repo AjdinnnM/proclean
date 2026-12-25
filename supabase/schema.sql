@@ -339,3 +339,40 @@ drop trigger if exists na_novog_korisnika on auth.users;
 create trigger na_novog_korisnika
   after insert on auth.users
   for each row execute function novi_profil();
+
+-- ---------------------------------------------------------------------
+-- Face ID / Touch ID
+--
+-- Passkey je par kljuceva. Privatni ostaje u Secure Enclaveu telefona i
+-- otkljucava ga samo lice ili prst; ovdje stoji samo javni, kojim se
+-- provjerava potpis. Zato ovdje nema niceg tajnog: javni kljuc nikome
+-- ne pomaze bez uredaja koji drzi privatni.
+--
+-- Lozinka ostaje i dalje. Passkey je drugi put do istog racuna, za
+-- telefon na kojem se duga lozinka ne da tipkati — a ne zamjena, jer
+-- izgubljen telefon inace znaci izgubljen pristup.
+-- ---------------------------------------------------------------------
+
+create table if not exists vjerodajnice (
+  id          text primary key,
+  profil_id   uuid not null references profili on delete cascade,
+  javni_kljuc bytea not null,
+  -- Brojac potpisa. Ako padne ili stane, isti kljuc koristi netko drugi.
+  brojac      bigint not null default 0,
+  prijenosi   text[],
+  naziv       text,
+  created_at  timestamptz not null default now(),
+  zadnja      timestamptz
+);
+
+create index if not exists vjerodajnice_profil on vjerodajnice (profil_id);
+
+alter table vjerodajnice enable row level security;
+
+-- Svatko vidi i brise samo svoje. Upis ide preko posluzitelja, nakon
+-- sto je potpis provjeren, pa ovdje nema insert pravila.
+create policy "svoje vjerodajnice" on vjerodajnice
+  for select using (profil_id = auth.uid());
+
+create policy "brisanje svojih vjerodajnica" on vjerodajnice
+  for delete using (profil_id = auth.uid());
