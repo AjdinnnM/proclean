@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     "strojno pranje garaže Zagreb",
     "Pro Clean Zagreb",
   ],
+  // Skriveno do objave, kao i stranica za urede.
+  robots: { index: false, follow: false },
   alternates: { canonical: abs("/usluge/strojno") },
   openGraph: {
     title: "Strojno pranje podova Zagreb — Pro Clean",

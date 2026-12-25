@@ -465,7 +465,7 @@ export default function UrediPage() {
           <div className="grid gap-4 sm:grid-cols-3">
             {[
               { href: "/usluge/poslovni-prostori", title: "Generalno čišćenje", sub: "Poslovni prostori i stanovi", icon: <ServiceIcon slug="poslovni-prostori" /> },
-              { href: "/usluge/strojno", title: "Strojno pranje podova", sub: "Beton, epoksi, pločice", icon: <ServiceIcon slug="strojno" /> },
+              { href: "/usluge/garaza", title: "Čišćenje garaža", sub: "Strojno ribanje i pranje podova", icon: <ServiceIcon slug="garaza" /> },
               { href: "/usluge/prozori", title: "Pranje prozora", sub: "Iznutra i izvana · na visini", icon: <ServiceIcon slug="prozori" /> },
             ].map((s, i) => (
               <Reveal key={s.title} delay={i * 70} variant={i % 2 === 0 ? "left" : "right"}>
