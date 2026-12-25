@@ -11,9 +11,12 @@ import { faqJsonLd } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Čišćenje poslovnih prostora Zagreb — Pro Clean",
   description:
-    "Čišćenje poslovnih prostora u Zagrebu — ugostiteljstvo, uredi, butici, sportski centri, skladišta, stanovi i kuće. Radimo van radnog vremena. R1 račun. 099 484 0416.",
+    "Čišćenje i redovito održavanje ureda i poslovnih prostora u Zagrebu — uredi, ugostiteljstvo, butici, sportski centri, skladišta, stanovi i kuće. Radimo van radnog vremena. R1 račun. 099 484 0416.",
   keywords: [
     "čišćenje poslovnih prostora Zagreb",
+    "čišćenje ureda Zagreb",
+    "održavanje ureda Zagreb",
+    "redovito čišćenje ureda",
     "čišćenje sportskih centara Zagreb",
     "čišćenje dvorana i teretana",
     "čišćenje svlačionica",
@@ -201,6 +204,10 @@ const WHY = [
 ];
 
 const FAQ = [
+  {
+    q: "Održavate li urede redovito?",
+    a: "Da. Uredi su nam najčešći redoviti posao — dolazimo dogovorenim ritmom, najčešće tjedno ili nekoliko puta tjedno, izvan radnog vremena ili rano ujutro. Radni stolovi, sanitarije, kuhinja, staklene pregrade i podovi, bez ometanja vašeg rada.",
+  },
   { q: "Što znači 'generalno čišćenje'?", a: "Generalno čišćenje je jednokratno dubinsko čišćenje cijelog prostora — peremo podove, čistimo stolariju, sanitarije, izloge, masnoće u kuhinjama i sve detalje koje redovito čišćenje preskoči. To NIJE tjedno/mjesečno održavanje, već jednokratni temeljiti zahvat — pred otvaranje, nakon evenata, prije sezone ili nakon dužeg perioda bez generalke." },
   { q: "Radite li van radnog vremena?", a: "Da — to je naš standard za poslovne prostore. Najčešće čistimo nakon zatvaranja, noću ili vikendom, kako vaš rad ne bi bio prekinut ni minute." },
   { q: "Možete li doći jednokratno ili samo s ugovorom?", a: "Najčešće dolazimo jednokratno — generalno čišćenje pred otvaranje sezone, nakon evenata, adaptacije ili kad prostor zahtijeva temeljit zahvat. Po dogovoru radimo i redovito održavanje." },
@@ -247,7 +254,7 @@ export default function PoslovniProstoriPage() {
                 <div className="relative pl-5 mb-8 max-w-lg">
                   <span className="absolute left-0 top-1.5 bottom-1.5 w-[2px] bg-gradient-to-b from-[#3B82F6] via-[#3B82F6]/60 to-transparent rounded-full" />
                   <p className="text-[16px] lg:text-[17px] leading-[1.55] text-[#3F3F3F]">
-                    Ugostiteljstvo, uredi, butici, sportski centri, skladišta, stanovi i kuće —
+                    Uredi, ugostiteljstvo, butici, sportski centri, skladišta, stanovi i kuće —
                     <strong className="text-[#0A0A0A]"> jednokratno ili redovito</strong>, kako vama odgovara.
                     Prostor kao nov.
                   </p>
