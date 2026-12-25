@@ -15,6 +15,8 @@ const PARTNERS = [
   { name: "BMD", src: "/images/partners/bmd-red.png", w: 100, h: 48 },
   { name: "Domus upravljanje", src: "/images/partners/domus-upravljanje.png", w: 130, h: 48 },
   { name: "Kalea namještaj po mjeri", src: "/images/partners/kalea.png", w: 110, h: 48 },
+  { name: "ZF Group", src: "/images/partners/zf-group.png", w: 178, h: 48 },
+  { name: "Torte i to", src: "/images/partners/torte-i-to.png", w: 175, h: 48 },
 ];
 
 export function PartnersV3() {
