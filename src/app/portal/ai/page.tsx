@@ -56,6 +56,7 @@ const PRIMJERI: Primjer[] = [
 
 export default function AiPage() {
   const [upit, setUpit] = useState("");
+  const [pokusao, setPokusao] = useState(false);
 
   return (
     <div className="flex flex-col">
@@ -100,11 +101,15 @@ export default function AiPage() {
             placeholder="Reci ili napiši…"
             value={upit}
             onChange={(e) => setUpit(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") setPokusao(true);
+            }}
             className="h-12 min-w-0 flex-1 rounded-3xl border border-[var(--p-line)] bg-[var(--p-card)] px-4 text-base text-[var(--p-text)]"
           />
           <button
             type="button"
             aria-label="Govori"
+            onClick={() => setPokusao(true)}
             className="flex size-12 flex-none items-center justify-center rounded-full bg-[var(--p-action)]"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -113,6 +118,28 @@ export default function AiPage() {
             </svg>
           </button>
         </div>
+
+        {/*
+          Bez ovoga zaslon na enter samo sutne, pa izgleda pokvareno.
+          Nije pokvaren — nije jos spojen, i to treba pisati.
+        */}
+        {pokusao && (
+          <div className="flex flex-col gap-1.5 rounded-[16px] border border-[var(--p-line)] bg-[var(--p-mute)] px-4 py-3.5">
+            <span className="text-[15px] font-bold">Ovo još ne radi</span>
+            <span className="text-[14px] leading-[20px] text-[var(--p-sub)]">
+              Rečenica je dobra, ali nema je gdje spremiti ni tko bi je
+              razumio. Fale dvije stvari:
+            </span>
+            <span className="text-[14px] leading-[21px]">
+              <strong>1.</strong> baza podataka — da postoji gdje upisati
+              <br />
+              <strong>2.</strong> Claude — da razumije što si rekao
+            </span>
+            <span className="text-[14px] leading-[20px] text-[var(--p-sub)]">
+              Zaslon je zasad samo izgled, da se vidi kako će raditi.
+            </span>
+          </div>
+        )}
 
         <section className="flex flex-col gap-2">
           <h3 className="px-1 text-[13px] font-bold tracking-[0.5px] text-[var(--p-sub)]">
