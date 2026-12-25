@@ -261,3 +261,42 @@ create policy radnik_kvaci_stavke on stavke
 -- posao_financije, ponude, pisma, ideje i kontakt_zapisi namjerno nemaju
 -- nijedno pravilo za radnika. Bez pravila nema pristupa — to je i
 -- smisao: iznosi i promet ostaju vlasniku.
+
+
+-- ═══════════════════════════════════════════════════════════════════════
+-- Pristup kroz API
+--
+-- Pri stvaranju projekta "Grant API access to new tables automatically"
+-- je namjerno iskljucen, da tablica ne postane dostupna cim nastane.
+-- Zato se dozvola dodjeljuje ovdje, rucno.
+--
+-- Bez ovoga RLS pravila gore ne znace nista: Postgres odbije upit jos
+-- prije nego dode do njih, s "permission denied for table". Prvo mora
+-- postojati dozvola da rola smije pokusati, pa tek onda RLS odlucuje
+-- koje ce retke dobiti.
+--
+-- Dobiva je samo "authenticated" — prijavljeni korisnik. "anon", dakle
+-- bilo tko tko dode s javnim kljucem bez prijave, namjerno ne dobiva
+-- nista. Portal nema stranicu za neprijavljene.
+-- ═══════════════════════════════════════════════════════════════════════
+
+grant usage on schema public to authenticated;
+
+grant select, insert, update, delete
+  on all tables in schema public
+  to authenticated;
+
+-- Da i tablica koju dodamo sutra odmah radi, bez da se ovo zaboravi.
+alter default privileges in schema public
+  grant select, insert, update, delete on tables to authenticated;
+
+-- "service_role" je rola tajnog kljuca, kojim se radi s posluzitelja.
+-- Ona zaobilazi RLS, ali dozvolu na tablicu svejedno treba — zaobilazenje
+-- pravila ne znaci i pravo pristupa. Bez ovoga ni posluzitelj ne moze
+-- nista, pa ni upisati posao koji je AI razumio.
+grant usage on schema public to service_role;
+
+grant all on all tables in schema public to service_role;
+
+alter default privileges in schema public
+  grant all on tables to service_role;
