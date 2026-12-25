@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { dohvatiIdeje } from "@/lib/portal/podaci";
+
+export const dynamic = "force-dynamic";
 
 /**
  * Ideje — biljeznica koju ne vidi nitko osim vlasnika.
@@ -13,30 +16,9 @@ const OZNAKE = {
   marketing: { naziv: "Marketing", pozadina: "rgba(234,88,12,0.12)", boja: "#C2410C" },
 } as const;
 
-const IDEJE = [
-  {
-    naslov: "Widget za zgrade",
-    opis: "Koje zgrade su danas na redu za održavanje, bez otvaranja aplikacije.",
-    oznaka: "app",
-  },
-  {
-    naslov: "Referenca uz ponude",
-    opis: "Jednostranični PDF sa sličnim projektom, šalje se uz ponudu za zgrade.",
-    oznaka: "marketing",
-  },
-  {
-    naslov: "Drugi krug pisama za skladišta",
-    opis: "Nazvati one koji se nisu javili na pismo.",
-    oznaka: "marketing",
-  },
-  {
-    naslov: "Logaritam u RC Zone Samobor",
-    opis: "Dodati na listu skladišta kao S24 i poslati pismo.",
-    oznaka: "posao",
-  },
-] as const;
+export default async function IdejePage() {
+  const IDEJE = await dohvatiIdeje();
 
-export default function IdejePage() {
   return (
     <div
       className="flex flex-col gap-3 px-4"
@@ -63,10 +45,17 @@ export default function IdejePage() {
 
       <div className="flex flex-col gap-2.5">
         {IDEJE.map((i) => {
-          const o = OZNAKE[i.oznaka];
+          /*
+           * Oznaka je u bazi slobodan tekst, pa moze doci i nesto cega
+           * ovdje nema. Tad se pokaze sama oznaka, sivo, umjesto da
+           * zaslon pukne.
+           */
+          const o =
+            OZNAKE[i.oznaka as keyof typeof OZNAKE] ??
+            { naziv: i.oznaka, pozadina: "var(--p-mute)", boja: "var(--p-sub)" };
           return (
             <div
-              key={i.naslov}
+              key={i.id}
               className="flex flex-col gap-1.5 rounded-[18px] border border-[var(--p-line)] bg-[var(--p-card)] px-4 py-3.5"
             >
               <div className="flex items-center justify-between gap-2.5">

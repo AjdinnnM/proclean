@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Stavka } from "@/content/portal-demo";
+import type { Stavka } from "@/lib/portal/podaci";
 
 /**
  * "Za ovaj posao" — zadaci, materijal i troskovi.

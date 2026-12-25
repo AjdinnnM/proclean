@@ -1,11 +1,6 @@
 import Link from "next/link";
-import {
-  POSLOVI,
-  ZBROJ_DANAS,
-  BROJ_PODSJETNIKA,
-  type Posao,
-  type Stanje,
-} from "@/content/portal-demo";
+import { dohvatiPoslove, zbrojDanas, dohvatiPodsjetnike, type Posao } from "@/lib/portal/podaci";
+import type { Stanje } from "@/lib/portal/vrijeme";
 
 /**
  * Danas — prvi zaslon portala.
@@ -121,12 +116,14 @@ function Skupina({
   naslov,
   stanje,
   tocka,
+  svi,
 }: {
   naslov: string;
   stanje: Stanje;
   tocka?: boolean;
+  svi: Posao[];
 }) {
-  const poslovi = POSLOVI.filter((p) => p.stanje === stanje);
+  const poslovi = svi.filter((p) => p.stanje === stanje);
   if (poslovi.length === 0) return null;
 
   return (
@@ -152,7 +149,21 @@ function Skupina({
   );
 }
 
-export default function DanasPage() {
+export default async function DanasPage() {
+  /*
+   * Tri upita paralelno. Pravila u bazi vec filtriraju sto tko smije
+   * vidjeti, pa ovdje nema provjere uloge: radniku zbrojDanas vrati
+   * prazan string jer mu posao_financije nije dostupan.
+   */
+  const [poslovi, zbroj, podsjetnici] = await Promise.all([
+    dohvatiPoslove(),
+    zbrojDanas(),
+    dohvatiPodsjetnike(),
+  ]);
+
+  const brojPodsjetnika = podsjetnici.length;
+  const danasnjih = poslovi.filter((p) => p.stanje !== "uskoro").length;
+
   return (
     <div
       className="flex flex-col px-4"
@@ -169,7 +180,7 @@ export default function DanasPage() {
         <div className="mt-0.5 flex gap-2.5">
           <Link
             href="/portal/podsjetnici"
-            aria-label={`Podsjetnici, ${BROJ_PODSJETNIKA} neobavljenih`}
+            aria-label={`Podsjetnici, ${brojPodsjetnika} neobavljenih`}
             className="relative flex size-11 items-center justify-center rounded-full bg-[var(--p-soft)] text-[var(--p-blue)]"
           >
             <svg
@@ -186,7 +197,7 @@ export default function DanasPage() {
               <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" />
             </svg>
             <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--p-late)] px-1.5 text-xs font-extrabold text-white">
-              {BROJ_PODSJETNIKA}
+              {brojPodsjetnika}
             </span>
           </Link>
 
@@ -211,16 +222,16 @@ export default function DanasPage() {
 
       <div className="mt-2.5 flex items-baseline gap-2">
         <div className="text-[30px] font-extrabold tracking-[-0.8px] tabular-nums">
-          {ZBROJ_DANAS}
+          {zbroj}
         </div>
         <div className="text-[15px] text-[var(--p-sub)]">
-          za danas · {POSLOVI.filter((p) => p.stanje !== "uskoro").length} stavke
+          za danas · {danasnjih} stavke
         </div>
       </div>
 
-      <Skupina naslov="KASNI" stanje="kasni" tocka />
-      <Skupina naslov="DANAS" stanje="danas" />
-      <Skupina naslov="USKORO" stanje="uskoro" />
+      <Skupina naslov="KASNI" stanje="kasni" tocka svi={poslovi} />
+      <Skupina naslov="DANAS" stanje="danas" svi={poslovi} />
+      <Skupina naslov="USKORO" stanje="uskoro" svi={poslovi} />
     </div>
   );
 }

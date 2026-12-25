@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ZadaciLista } from "@/components/portal/ZadaciLista";
-import { DETALJI, nadiPosao, type Ponuda } from "@/content/portal-demo";
+import { dohvatiDetalj } from "@/lib/portal/podaci";
+
+export const dynamic = "force-dynamic";
+
+type Ponuda = "poslana" | "prihvacena" | "naplacena";
 
 /**
  * Detalji posla.
@@ -111,10 +115,10 @@ export default async function PosaoPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const posao = nadiPosao(id);
-  if (!posao) notFound();
+  const nadeno = await dohvatiDetalj(id);
+  if (!nadeno) notFound();
 
-  const d = DETALJI[id];
+  const { posao, detalj: d } = nadeno;
   const tvrtka = d?.tvrtka ?? posao.ime;
   const osoba = d?.osoba;
   const karte = d?.adresa

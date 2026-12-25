@@ -1,4 +1,6 @@
-import { TJEDAN, TJEDAN_RASPON, TJEDAN_ZBROJ } from "@/content/portal-demo";
+import { dohvatiTjedan } from "@/lib/portal/podaci";
+
+export const dynamic = "force-dynamic";
 
 /**
  * Tjedan — poslovi po danima.
@@ -7,8 +9,9 @@ import { TJEDAN, TJEDAN_RASPON, TJEDAN_ZBROJ } from "@/content/portal-demo";
  * nosi. Dani bez posla ostaju na popisu namjerno: prazan dan je takoder
  * podatak, i odmah se vidi gdje jos ima mjesta.
  */
-export default function TjedanPage() {
-  const sPoslom = TJEDAN.filter((d) => d.iznos).length;
+export default async function TjedanPage() {
+  const { dani, raspon, zbroj, broj } = await dohvatiTjedan();
+  const sPoslom = dani.filter((d) => d.poslovi !== "Slobodno").length;
 
   return (
     <div
@@ -19,34 +22,30 @@ export default function TjedanPage() {
         <h1 className="text-[34px] font-extrabold leading-[41px] tracking-[-0.6px]">
           Tjedan
         </h1>
-        <p className="text-[15px] text-[var(--p-sub)]">{TJEDAN_RASPON}</p>
+        <p className="text-[15px] text-[var(--p-sub)]">{raspon}</p>
       </div>
 
       <div className="flex items-end justify-between rounded-[20px] bg-[var(--p-action)] px-[18px] py-4 text-white">
         <div className="flex flex-col">
           <span className="text-sm font-semibold">Ukupno ovaj tjedan</span>
           <span className="text-[40px] font-extrabold leading-[46px] tracking-[-1px] tabular-nums">
-            {TJEDAN_ZBROJ}
+            {zbroj}
           </span>
         </div>
         <span className="pb-1.5 text-[15px] font-semibold">
-          {TJEDAN.reduce(
-            (zbroj, d) => zbroj + (d.danas ? 3 : d.iznos ? 1 : 0),
-            0,
-          )}{" "}
-          posla
+          {broj} posla
         </span>
       </div>
 
       <div className="flex flex-col overflow-hidden rounded-[20px] border border-[var(--p-line)] bg-[var(--p-card)]">
-        {TJEDAN.map((d, i) => (
+        {dani.map((d, i) => (
           <div
             key={d.broj}
             className="flex items-center gap-3.5 px-4 py-3"
             style={{
               background: d.danas ? "var(--p-soft)" : "transparent",
               borderBottom:
-                i === TJEDAN.length - 1
+                i === dani.length - 1
                   ? undefined
                   : "1px solid var(--p-line)",
             }}
@@ -81,7 +80,7 @@ export default function TjedanPage() {
       </div>
 
       <p className="px-1 text-sm text-[var(--p-sub)]">
-        {sPoslom} od {TJEDAN.length} dana ima posao.
+        {sPoslom} od {dani.length} dana ima posao.
       </p>
     </div>
   );

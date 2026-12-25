@@ -1,4 +1,6 @@
-import { EKIPA, type StanjeRadnika } from "@/content/portal-demo";
+import { dohvatiEkipu, type StanjeRadnika } from "@/lib/portal/podaci";
+
+export const dynamic = "force-dynamic";
 
 /**
  * Ekipa — tko je gdje danas.
@@ -19,7 +21,9 @@ const STANJA: Record<
 const SLUSALICA =
   "M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z";
 
-export default function EkipaPage() {
+export default async function EkipaPage() {
+  const ekipa = await dohvatiEkipu();
+
   return (
     <div
       className="flex flex-col gap-3.5 px-4"
@@ -33,7 +37,7 @@ export default function EkipaPage() {
       </div>
 
       <div className="flex flex-col gap-2.5">
-        {EKIPA.map((r) => {
+        {ekipa.map((r) => {
           const s = STANJA[r.stanje];
           return (
             <div
