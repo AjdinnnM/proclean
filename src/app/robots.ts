@@ -6,7 +6,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/radnici", "/radnici/"],
+      // Portal je interni alat. Stranice ispod njega nose i noindex,
+      // ali ovo trazilicu zaustavi prije nego uopce zatrazi stranicu.
+      disallow: ["/portal", "/portal/"],
     },
     sitemap: abs("/sitemap.xml"),
   };
