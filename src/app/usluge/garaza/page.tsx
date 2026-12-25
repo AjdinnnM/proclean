@@ -11,13 +11,13 @@ import { faqJsonLd } from "@/lib/schema";
 import { PODOVI } from "@/content/garaza-podovi";
 
 export const metadata: Metadata = {
-  title: "Čišćenje garaža Zagreb — Pro Clean | Strojno ribanje i metenje",
+  title: "Strojno pranje garaža Zagreb — Pro Clean | Čišćenje garaža",
   description:
-    "Profesionalno čišćenje garaža u Zagrebu — metenje, uklanjanje paučine, strojno ribanje i završno usisavanje. Popust za veće površine. Pozovite 099 484 0416.",
+    "Strojno pranje i ribanje garaža u Zagrebu — podzemne garaže, garažna mjesta, epoksi i betonski podovi. Popust za veće površine. Pozovite 099 484 0416.",
   keywords: ["čišćenje garaža Zagreb","pranje garaže Zagreb","čišćenje podzemne garaže","strojno ribanje garaže","Pro Clean garaža Zagreb"],
   alternates: { canonical: abs("/usluge/garaza") },
   openGraph: {
-    title: "Čišćenje garaža Zagreb — Pro Clean",
+    title: "Strojno pranje garaža Zagreb — Pro Clean",
     description: "Strojno ribanje i temeljito čišćenje garaža u Zagrebu. Cijena po dogovoru.",
     url: abs("/usluge/garaza"),
     siteName: "Pro Clean Zagreb",
@@ -48,7 +48,7 @@ const jsonLd = {
 const FAQ = [
   { q: "Koliko košta čišćenje garaže?", a: "Cijena se dogovara prema kvadraturi i stanju prostora. Pošaljite nam podatke i dobivate ponudu unutar 24h." },
   { q: "Treba li garaža biti prazna?", a: "Idealno da — za najefikasnije čišćenje. Za veće garaže možemo raditi sekcijama pa ostatak ostaje dostupan za parkiranje." },
-  { q: "Koliko traje čišćenje?", a: "Garaža od 500 m² traje prosječno 3–4 sata uz našu ekipu od 2 radnika. Manji prostori do 150 m² završavamo u 1,5–2 sata." },
+  { q: "Koliko traje čišćenje?", a: "Ovisi o kvadraturi i stanju poda — garaža koja se redovito pere gotova je puno brže od one koja se nije prala godinama. Kad nam opišete prostor ili pošaljete par fotografija, kažemo vam okvir prije dolaska." },
   { q: "Radite li visokotlačno pranje?", a: "Ne — koristimo stroj za ribanje podova koji ne oštećuje površine ni parkirne oznake." },
   { q: "Mogu li dobiti R1 račun?", a: "Da. Izdajemo R1 za tvrtke, stambene zajednice i upravitelje zgrada bez naknade." },
 ];
@@ -171,22 +171,22 @@ export default function GarazaPage() {
 
       <GarazaShowcaseProvider
         images={[
-          "/images/photos/garaza/garaza-epoksi-prije.jpg",
-          "/images/photos/garaza/garaza-epoksi-poslije.jpg",
-          "/images/photos/garaza/garaza-prije-7.jpg",
-          "/images/photos/garaza/garaza-poslije-7.jpg",
-          "/images/photos/garaza/garaza-prije.jpg",
-          "/images/photos/garaza/garaza-poslije.jpg",
-          "/images/photos/garaza/garaza-prije-6.jpg",
-          "/images/photos/garaza/garaza-poslije-6.jpg",
-          "/images/photos/garaza/garaza-prije-3.jpg",
-          "/images/photos/garaza/garaza-poslije-3.jpg",
-          "/images/photos/garaza/garaza-prije-5.jpg",
-          "/images/photos/garaza/garaza-poslije-5.jpg",
-          "/images/photos/garaza/garaza-rad-1.jpg",
-          "/images/photos/garaza/garaza-rad-2.jpg",
-          "/images/photos/garaza/garaza-rad-3.jpg",
-          "/images/photos/garaza/garaza-rad-4.jpg",
+          "/images/photos/garaza/ciscenje-epoksi-poda-garaze-zagreb-prije.jpg",
+          "/images/photos/garaza/ciscenje-epoksi-poda-garaze-zagreb-poslije.jpg",
+          "/images/photos/garaza/ciscenje-privatne-garaze-zagreb-prije.jpg",
+          "/images/photos/garaza/ciscenje-privatne-garaze-zagreb-poslije.jpg",
+          "/images/photos/garaza/strojno-pranje-podzemne-garaze-zagreb-prije.jpg",
+          "/images/photos/garaza/strojno-pranje-podzemne-garaze-zagreb-poslije.jpg",
+          "/images/photos/garaza/ciscenje-garaznog-mjesta-zagreb-prije.jpg",
+          "/images/photos/garaza/ciscenje-garaznog-mjesta-zagreb-poslije.jpg",
+          "/images/photos/garaza/ciscenje-keramickih-ploca-u-garazi-zagreb-prije.jpg",
+          "/images/photos/garaza/ciscenje-keramickih-ploca-u-garazi-zagreb-poslije.jpg",
+          "/images/photos/garaza/strojno-pranje-epoksi-poda-garaze-zagreb-prije.jpg",
+          "/images/photos/garaza/strojno-pranje-epoksi-poda-garaze-zagreb-poslije.jpg",
+          "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-1.jpg",
+          "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-2.jpg",
+          "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-3.jpg",
+          "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-4.jpg",
         ]}
       >
       {/* ── PRIJE / POSLIJE ── */}
@@ -195,20 +195,20 @@ export default function GarazaPage() {
           <Reveal className="text-center mb-10 max-w-xl mx-auto">
             <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-3">Rezultati</p>
             <h2 className="font-semibold text-[#0A0A0A] text-[28px] lg:text-[40px] leading-[1.05] tracking-[-0.02em]" style={{ fontFamily: "var(--font-v3-display)" }}>
-              Transformacija koja<br />
-              <span className="italic font-normal text-[#3B82F6]">govori sama.</span>
+              Strojno pranje garaže —<br />
+              <span className="italic font-normal text-[#3B82F6]">prije i poslije.</span>
             </h2>
           </Reveal>
           <Reveal variant="up" delay={100}>
             <BeforeAfterGrid
               startIndex={0}
               pairs={[
-                { before: "/images/photos/garaza/garaza-epoksi-prije.jpg", after: "/images/photos/garaza/garaza-epoksi-poslije.jpg", opis: "Epoksi pod podzemne garaže" },
-                { before: "/images/photos/garaza/garaza-prije-7.jpg", after: "/images/photos/garaza/garaza-poslije-7.jpg", opis: "Privatna garaža u stambenoj zgradi" },
-                { before: "/images/photos/garaza/garaza-prije.jpg", after: "/images/photos/garaza/garaza-poslije.jpg", opis: "Podzemna garaža stambene zgrade u Zagrebu" },
-                { before: "/images/photos/garaza/garaza-prije-6.jpg", after: "/images/photos/garaza/garaza-poslije-6.jpg", opis: "Garažno mjesto s motociklima" },
-                { before: "/images/photos/garaza/garaza-prije-3.jpg", after: "/images/photos/garaza/garaza-poslije-3.jpg", opis: "Prilaz i rampa podzemne garaže" },
-                { before: "/images/photos/garaza/garaza-prije-5.jpg", after: "/images/photos/garaza/garaza-poslije-5.jpg", opis: "Garažni hodnik sa zaštitnim rubnjacima" },
+                { before: "/images/photos/garaza/ciscenje-epoksi-poda-garaze-zagreb-prije.jpg", after: "/images/photos/garaza/ciscenje-epoksi-poda-garaze-zagreb-poslije.jpg", opis: "Epoksi pod podzemne garaže" },
+                { before: "/images/photos/garaza/ciscenje-privatne-garaze-zagreb-prije.jpg", after: "/images/photos/garaza/ciscenje-privatne-garaze-zagreb-poslije.jpg", opis: "Privatna garaža u stambenoj zgradi" },
+                { before: "/images/photos/garaza/strojno-pranje-podzemne-garaze-zagreb-prije.jpg", after: "/images/photos/garaza/strojno-pranje-podzemne-garaze-zagreb-poslije.jpg", opis: "Podzemna garaža stambene zgrade u Zagrebu" },
+                { before: "/images/photos/garaza/ciscenje-garaznog-mjesta-zagreb-prije.jpg", after: "/images/photos/garaza/ciscenje-garaznog-mjesta-zagreb-poslije.jpg", opis: "Garažno mjesto s motociklima" },
+                { before: "/images/photos/garaza/ciscenje-keramickih-ploca-u-garazi-zagreb-prije.jpg", after: "/images/photos/garaza/ciscenje-keramickih-ploca-u-garazi-zagreb-poslije.jpg", opis: "Prilaz i rampa podzemne garaže" },
+                { before: "/images/photos/garaza/strojno-pranje-epoksi-poda-garaze-zagreb-prije.jpg", after: "/images/photos/garaza/strojno-pranje-epoksi-poda-garaze-zagreb-poslije.jpg", opis: "Garažni hodnik sa zaštitnim rubnjacima" },
               ]}
             />
           </Reveal>
@@ -263,17 +263,17 @@ export default function GarazaPage() {
           <Reveal className="text-center mb-10 max-w-xl mx-auto">
             <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-3">Galerija</p>
             <h2 className="font-semibold text-[#0A0A0A] text-[28px] lg:text-[40px] leading-[1.05] tracking-[-0.02em]" style={{ fontFamily: "var(--font-v3-display)" }}>
-              Naš rad u <span className="italic font-normal text-[#3B82F6]">garažama.</span>
+              Strojno pranje garaža <span className="italic font-normal text-[#3B82F6]">u Zagrebu.</span>
             </h2>
           </Reveal>
           <Reveal variant="up" delay={100}>
             <WorkGallery
               startIndex={12}
               images={[
-                { src: "/images/photos/garaza/garaza-rad-1.jpg", alt: "Kärcher stroj za strojno ribanje poda garaže — Pro Clean Zagreb" },
-                { src: "/images/photos/garaza/garaza-rad-2.jpg", alt: "Strojno pranje poda garaže s pjenom — Pro Clean Zagreb" },
-                { src: "/images/photos/garaza/garaza-rad-3.jpg", alt: "Čišćenje garaže profesionalnim strojem — Pro Clean Zagreb" },
-                { src: "/images/photos/garaza/garaza-rad-4.jpg", alt: "Pod garaže prije i poslije ribanja — Pro Clean Zagreb" },
+                { src: "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-1.jpg", alt: "Kärcher stroj za strojno ribanje poda garaže — Pro Clean Zagreb" },
+                { src: "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-2.jpg", alt: "Strojno pranje poda garaže s pjenom — Pro Clean Zagreb" },
+                { src: "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-3.jpg", alt: "Čišćenje garaže profesionalnim strojem — Pro Clean Zagreb" },
+                { src: "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-4.jpg", alt: "Pod garaže prije i poslije ribanja — Pro Clean Zagreb" },
               ]}
             />
           </Reveal>

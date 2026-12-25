@@ -30,7 +30,7 @@ export const PODOVI: PodTip[] = [
     naziv: "Epoksi pod",
     oznaka: "Premazani pod",
     kratko: "Zatvorena, sjajna površina. Prljavština ostaje na vrhu — ali tragovi guma se zalijepe.",
-    slika: "/images/photos/garaza/garaza-poslije-3.jpg",
+    slika: "/images/photos/garaza/strojno-pranje-epoksi-poda-garaze-zagreb-poslije.jpg",
     slikaAlt: "Epoksi pod u podzemnoj garaži nakon strojnog pranja — Pro Clean Zagreb",
     uvod: [
       "Epoksi je smolasti premaz koji zatvara beton i pravi jednu neprekinutu površinu bez fuga. Najčešće ga nalazimo u novijim podzemnim garažama, servisima i halama — tamo gdje se tražila površina koja se lako pere i ne praši.",
@@ -105,7 +105,7 @@ export const PODOVI: PodTip[] = [
     naziv: "Keramika i ploče",
     oznaka: "Ulazi i hodnici",
     kratko: "Sama pločica se opere lako. Posao je u fugama.",
-    slika: "/images/photos/garaza/garaza-poslije-5.jpg",
+    slika: "/images/photos/garaza/ciscenje-keramickih-ploca-u-garazi-zagreb-poslije.jpg",
     slikaAlt: "Očišćene pločice i fuge u ulazu garaže — Pro Clean Zagreb",
     uvod: [
       "Keramičke i granitne ploče rijetko pokrivaju cijelu garažu — najčešće su na ulazima, u prostoru oko lifta i u hodnicima koji vode do stanova. To su mjesta koja stanari zapravo gledaju svaki dan.",
