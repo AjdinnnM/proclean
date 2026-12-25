@@ -280,27 +280,6 @@ export default function GarazaPage() {
       </section>
       </GarazaShowcaseProvider>
 
-      {/* ── PODOVI — kratak odlomak; kartice i podstranice maknute na zahtjev ── */}
-      <section className="bg-white py-16 lg:py-20">
-        <div className="max-w-6xl mx-auto px-5">
-          <Reveal className="max-w-2xl">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-4">Podovi</p>
-            <h2
-              className="font-semibold text-[#0A0A0A] text-[32px] lg:text-[44px] leading-[1.05] tracking-[-0.02em] mb-5"
-              style={{ fontFamily: "var(--font-v3-display)" }}
-            >
-              Nije svaki pod<br />
-              <span className="italic font-normal text-[#3B82F6]">isti posao.</span>
-            </h2>
-            <p className="text-[15px] lg:text-[16px] text-[#3F3F3F] leading-[1.7]">
-              Epoksi se muti od prejakog sredstva. Stari beton upija ulje u pore. Keramika se opere, ali fuge ne.
-              Zato nas prije dolaska zanima na čemu radimo — o tome ovisi i sredstvo i stroj i što vam
-              realno možemo obećati.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
       {/* ── FULL CTA ── */}
       <section className="py-20 bg-[#FAFAF7]">
         <div className="max-w-[920px] mx-auto px-6 lg:px-10 text-center">
