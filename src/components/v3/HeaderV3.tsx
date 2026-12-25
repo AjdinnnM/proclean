@@ -49,15 +49,6 @@ const SERVICES = [
     ),
   },
   {
-    title: "Generalno čišćenje stanova",
-    desc: "Jednokratno dubinsko — stanovi i kuće",
-    href: "/usluge/generalke",
-    image: "/images/services/apartment.jpg",
-    icon: (
-      <ServiceIcon slug="generalke" />
-    ),
-  },
-  {
     title: "Pranje prozora",
     desc: "Iznutra, izvana i na visini",
     href: "/usluge/prozori",
@@ -68,11 +59,34 @@ const SERVICES = [
   },
 ];
 
+const OSTALE = [
+  {
+    title: "Generalno čišćenje stanova",
+    desc: "Jednokratno dubinsko — stanovi i kuće",
+    href: "/usluge/generalke",
+    icon: <ServiceIcon slug="generalke" />,
+  },
+  {
+    title: "Strojno pranje podova",
+    desc: "Beton, epoksi, pločice — strojem",
+    href: "/usluge/strojno",
+    icon: <ServiceIcon slug="strojno" />,
+  },
+  {
+    title: "Održavanje ureda",
+    desc: "Redovito, izvan radnog vremena",
+    href: "/usluge/poslovni-prostori",
+    icon: <ServiceIcon slug="poslovni-prostori" />,
+  },
+];
+
 export function HeaderV3() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [deskServices, setDeskServices] = useState(false);
+  const [deskOstale, setDeskOstale] = useState(false);
+  const [mobOstale, setMobOstale] = useState(false);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 8);
@@ -86,7 +100,7 @@ export function HeaderV3() {
     window.dispatchEvent(new CustomEvent("mobilemenu", { detail: { open } }));
   }, [open]);
 
-  const close = () => { setOpen(false); setServicesOpen(false); };
+  const close = () => { setOpen(false); setServicesOpen(false); setMobOstale(false); };
 
   return (
     <>
@@ -132,7 +146,7 @@ export function HeaderV3() {
             <div
               className="relative"
               onMouseEnter={() => setDeskServices(true)}
-              onMouseLeave={() => setDeskServices(false)}
+              onMouseLeave={() => { setDeskServices(false); setDeskOstale(false); }}
             >
               <button
                 type="button"
@@ -183,6 +197,69 @@ export function HeaderV3() {
                     ))}
                   </div>
 
+                  {/* Rjeđe tražene usluge stoje sklopljene, da panel ostane
+                      kratak i da se šest glavnih i dalje vide odjednom. */}
+                  <div className="mt-1 border-t border-black/5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setDeskOstale((v) => !v)}
+                      aria-expanded={deskOstale}
+                      className="flex w-full items-center justify-between rounded-[14px] px-3 py-2.5 text-[12.5px] font-semibold text-[#0A0A0A] transition-colors hover:bg-[#F2F6FF]"
+                    >
+                      Ostale usluge
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        style={{
+                          transition: "transform 250ms ease",
+                          transform: deskOstale ? "rotate(180deg)" : "rotate(0deg)",
+                        }}
+                      >
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </button>
+
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateRows: deskOstale ? "1fr" : "0fr",
+                        transition:
+                          "grid-template-rows 280ms cubic-bezier(0.4,0,0.2,1), opacity 220ms ease",
+                        opacity: deskOstale ? 1 : 0,
+                      }}
+                    >
+                      <div style={{ overflow: "hidden" }}>
+                        <div className="grid grid-cols-2 gap-1 pt-1">
+                          {OSTALE.map((srv) => (
+                            <Link
+                              key={srv.href}
+                              href={srv.href}
+                              onClick={() => { setDeskServices(false); setDeskOstale(false); }}
+                              className="group flex items-start gap-3 rounded-[14px] px-3 py-3 transition-colors hover:bg-[#F2F6FF]"
+                            >
+                              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-[#EFF6FF] text-[#3B82F6] transition-all duration-300 group-hover:bg-[#3B82F6] group-hover:text-white">
+                                {srv.icon}
+                              </span>
+                              <span className="min-w-0">
+                                <span className="block text-[13.5px] font-semibold leading-tight text-[#0A0A0A]">
+                                  {srv.title}
+                                </span>
+                                <span className="mt-0.5 block text-[11.5px] leading-snug text-[#6B7280]">
+                                  {srv.desc}
+                                </span>
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
                   <a
                     href="/#usluge"
                     onClick={() => setDeskServices(false)}
@@ -224,7 +301,7 @@ export function HeaderV3() {
             {/* Hamburger / X */}
             <button
               aria-label={open ? "Zatvori izbornik" : "Otvori izbornik"}
-              onClick={() => { setOpen((v) => !v); if (open) setServicesOpen(false); }}
+              onClick={() => { setOpen((v) => !v); if (open) { setServicesOpen(false); setMobOstale(false); } }}
               style={{ touchAction: "manipulation" }}
               className="lg:hidden relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-[#0A0A0A] active:scale-95 transition-transform duration-150"
             >
@@ -266,7 +343,7 @@ export function HeaderV3() {
 
               {/* Usluge — expandable */}
               <button
-                onClick={() => setServicesOpen((v) => !v)}
+                onClick={() => { setServicesOpen((v) => !v); if (servicesOpen) setMobOstale(false); }}
                 style={{ touchAction: "manipulation" }}
                 className="flex items-center justify-between px-3 py-3.5 text-[15px] font-medium text-[#0A0A0A] hover:bg-black/5 rounded-xl w-full text-left transition-colors"
               >
@@ -317,6 +394,87 @@ export function HeaderV3() {
                         </svg>
                       </Link>
                     ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Ista skupina kao na širem ekranu. Stoji unutar "Usluge", pa
+                  se otvara tek kad je taj izbornik već otvoren. */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateRows: servicesOpen ? "1fr" : "0fr",
+                  transition:
+                    "grid-template-rows 280ms cubic-bezier(0.4,0,0.2,1), opacity 220ms ease",
+                  opacity: servicesOpen ? 1 : 0,
+                }}
+              >
+                <div style={{ overflow: "hidden" }}>
+                  <button
+                    type="button"
+                    onClick={() => setMobOstale((v) => !v)}
+                    aria-expanded={mobOstale}
+                    style={{ touchAction: "manipulation" }}
+                    className="mb-1 flex w-full items-center justify-between rounded-xl border-t border-black/5 px-4 py-3 text-left text-[14px] font-semibold text-[#0A0A0A] transition-colors hover:bg-black/5"
+                  >
+                    Ostale usluge
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      style={{
+                        transition: "transform 250ms ease",
+                        transform: mobOstale ? "rotate(180deg)" : "rotate(0deg)",
+                      }}
+                    >
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </button>
+
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateRows: mobOstale ? "1fr" : "0fr",
+                      transition:
+                        "grid-template-rows 280ms cubic-bezier(0.4,0,0.2,1), opacity 220ms ease",
+                      opacity: mobOstale ? 1 : 0,
+                    }}
+                  >
+                    <div style={{ overflow: "hidden" }}>
+                      <div className="flex flex-col gap-1 px-1 pb-3">
+                        {OSTALE.map((srv) => (
+                          <Link
+                            key={srv.href}
+                            href={srv.href}
+                            onClick={() => { close(); setMobOstale(false); }}
+                            className="group flex items-center gap-3 rounded-[14px] px-3 py-3 transition-all hover:bg-[#F2F6FF] active:scale-[0.98]"
+                          >
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#EFF6FF] text-[#3B82F6] transition-colors duration-300 group-active:bg-[#3B82F6] group-active:text-white">
+                              {srv.icon}
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block text-[14px] font-semibold leading-tight text-[#0A0A0A]">
+                                {srv.title}
+                              </span>
+                              <span className="mt-0.5 block text-[11.5px] leading-snug text-[#6B7280]">
+                                {srv.desc}
+                              </span>
+                            </span>
+                            <svg
+                              width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                              strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"
+                              className="ml-auto shrink-0 text-[#D1D5DB]"
+                            >
+                              <path d="M9 18l6-6-6-6" />
+                            </svg>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

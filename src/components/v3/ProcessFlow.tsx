@@ -11,7 +11,7 @@ export type Korak = {
 
 const IZLAZ = "cubic-bezier(0.22, 1, 0.36, 1)";
 /** Razmak između koraka. Dovoljno da se čita kao tijek, a ne kao uskakanje. */
-const RAZMAK_MS = 130;
+const RAZMAK_MS = 160;
 
 /**
  * Četiri koraka s tračnicom koja se povlači slijeva nadesno.
@@ -60,7 +60,7 @@ export function ProcessFlow({ koraci }: { koraci: Korak[] }) {
           }
         });
       },
-      { threshold: 0.2, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.01, rootMargin: "0px 0px -40px 0px" },
     );
     promatrac.observe(el);
 
@@ -72,9 +72,11 @@ export function ProcessFlow({ koraci }: { koraci: Korak[] }) {
     hidratirano
       ? {
           opacity: vidljivo ? 1 : 0,
-          transform: vidljivo ? "translate3d(0,0,0)" : "translate3d(0,14px,0)",
+          transform: vidljivo
+            ? "translate3d(0,0,0) scale(1)"
+            : "translate3d(0,26px,0) scale(0.97)",
           transitionProperty: "opacity, transform",
-          transitionDuration: "620ms",
+          transitionDuration: "700ms",
           transitionTimingFunction: IZLAZ,
           transitionDelay: `${i * RAZMAK_MS}ms`,
         }
@@ -83,11 +85,11 @@ export function ProcessFlow({ koraci }: { koraci: Korak[] }) {
   const krug = (i: number): CSSProperties =>
     hidratirano
       ? {
-          transform: vidljivo ? "scale(1)" : "scale(0.9)",
+          transform: vidljivo ? "scale(1)" : "scale(0.75)",
           transitionProperty: "transform",
-          transitionDuration: "620ms",
+          transitionDuration: "700ms",
           transitionTimingFunction: IZLAZ,
-          transitionDelay: `${i * RAZMAK_MS + 90}ms`,
+          transitionDelay: `${i * RAZMAK_MS + 110}ms`,
         }
       : {};
 
