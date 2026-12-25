@@ -106,7 +106,7 @@ export function ProcessFlow({ koraci }: { koraci: Korak[] }) {
           stoje u jednom redu. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute left-0 top-[62px] hidden h-px w-full origin-left bg-gradient-to-r from-[#BFDBFE] via-[#3B82F6]/45 to-[#BFDBFE] lg:block"
+        className="pointer-events-none absolute left-0 top-[50px] hidden h-px w-full origin-left bg-gradient-to-r from-[#BFDBFE] via-[#3B82F6]/45 to-[#BFDBFE] lg:block"
         style={tracnica}
       />
 
@@ -136,6 +136,38 @@ export function ProcessFlow({ koraci }: { koraci: Korak[] }) {
               {k.title}
             </h3>
           </div>
+        ))}
+
+        {/* Strelice stoje u razmacima između stupaca, a ne u pločicama —
+            pločice imaju skriveni preljev zbog broja u pozadini, pa bi ih
+            odrezale. Kod četiri stupca granice padaju na 25 %, 50 % i 75 %.
+            Svaka stigne malo nakon koraka koji slijedi, pa se čita kao tijek.
+            Nema ih dok su koraci u dva reda. */}
+        {koraci.slice(0, -1).map((k, i) => (
+          <span
+            key={`strelica-${k.n}`}
+            aria-hidden
+            className="pointer-events-none absolute top-[42px] z-10 hidden -translate-x-1/2 text-[#3B82F6] lg:block"
+            style={{
+              left: `${((i + 1) / koraci.length) * 100}%`,
+              opacity: vidljivo ? 1 : 0,
+              transform: vidljivo
+                ? "translate3d(-50%,0,0)"
+                : "translate3d(calc(-50% - 6px),0,0)",
+              ...(hidratirano
+                ? {
+                    transitionProperty: "opacity, transform",
+                    transitionDuration: "520ms",
+                    transitionTimingFunction: IZLAZ,
+                    transitionDelay: `${i * RAZMAK_MS + 260}ms`,
+                  }
+                : {}),
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+          </span>
         ))}
       </div>
     </div>
