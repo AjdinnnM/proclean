@@ -300,3 +300,42 @@ grant all on all tables in schema public to service_role;
 
 alter default privileges in schema public
   grant all on tables to service_role;
+
+
+-- ═══════════════════════════════════════════════════════════════════════
+-- Profil za svaki novi racun
+--
+-- Supabase racune drzi u auth.users, a nasa tablica profili dodaje ime
+-- i ulogu. Bez ovoga bi se profil morao raditi rucno pri svakom novom
+-- radniku, i prvi put kad se zaboravi, covjek bi se uspjesno prijavio
+-- a aplikacija ne bi znala tko je ni sto smije.
+--
+-- Uloga je uvijek 'radnik'. Vlasnika se postavlja namjerno, rukom.
+-- ═══════════════════════════════════════════════════════════════════════
+
+create or replace function novi_profil()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into profili (id, ime)
+  values (
+    new.id,
+    -- Ako ime nije poslano, uzmi dio maila prije @ da nesto pise.
+    coalesce(
+      nullif(new.raw_user_meta_data->>'ime', ''),
+      split_part(new.email, '@', 1)
+    )
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists na_novog_korisnika on auth.users;
+
+create trigger na_novog_korisnika
+  after insert on auth.users
+  for each row execute function novi_profil();

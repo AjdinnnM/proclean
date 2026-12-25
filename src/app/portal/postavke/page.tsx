@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Odjava } from "@/components/portal/Odjava";
 
 /**
  * Postavke — veze s iPhoneom.
@@ -97,12 +98,7 @@ export default function PostavkePage() {
         })}
       </div>
 
-      <Link
-        href="/portal/prijava"
-        className="mt-2 flex h-14 items-center justify-center rounded-[18px] bg-[var(--p-mute)] text-[17px] font-bold text-[var(--p-text)]"
-      >
-        Odjava
-      </Link>
+      <Odjava />
     </div>
   );
 }

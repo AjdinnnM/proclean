@@ -1,12 +1,123 @@
-import Link from "next/link";
+"use client";
+
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { bazaUPregledniku } from "@/lib/supabase/klijent";
 
 /**
- * Prijava.
+ * Prijava u portal.
  *
- * Zasad samo izgled — prava prijava dolazi s bazom, gdje svaki radnik
- * dobiva svoj racun. Vazno je da zamijeni sadasnju stranicu /radnici,
- * koja ima jednu lozinku zapisanu u kodu, istu za sve.
+ * Zamjenjuje staru stranicu /radnici, koja je imala jednu lozinku
+ * zapisanu u kodu, istu za sve. Sad svatko ima svoj racun, pa se u
+ * bazi zna tko je sto napravio i tko sto smije vidjeti.
+ *
+ * U dizajnu je Face ID glavni nacin prijave. Face ID na webu znaci
+ * WebAuthn i zasebne kljuceve po uredaju — to dolazi kasnije. Dotad
+ * ima nesto gotovo jednako dobro: kad se lozinka spremi u iCloud
+ * Keychain, iPhone je sam nudi i otkljuca Face IDom. Radnik je upise
+ * jednom.
  */
+
+function Obrazac() {
+  const router = useRouter();
+  const parametri = useSearchParams();
+  const [email, setEmail] = useState("");
+  const [lozinka, setLozinka] = useState("");
+  const [greska, setGreska] = useState<string | null>(null);
+  const [radi, setRadi] = useState(false);
+
+  async function posalji(e: React.FormEvent) {
+    e.preventDefault();
+    setGreska(null);
+    setRadi(true);
+
+    const { error } = await bazaUPregledniku().auth.signInWithPassword({
+      email: email.trim(),
+      password: lozinka,
+    });
+
+    if (error) {
+      /*
+       * Supabase vraca "Invalid login credentials" i za krivi mail i za
+       * krivu lozinku, namjerno — da se ne moze ispitivati koji mailovi
+       * postoje. Prevodimo, ali ne otkrivamo vise nego original.
+       */
+      setGreska(
+        error.message === "Invalid login credentials"
+          ? "Pogrešan e-mail ili lozinka."
+          : "Prijava nije uspjela. Provjeri vezu pa pokušaj ponovno.",
+      );
+      setRadi(false);
+      return;
+    }
+
+    // Natrag tamo gdje je krenuo, ako je proxy to zapamtio.
+    const dalje = parametri.get("dalje");
+    router.push(dalje?.startsWith("/portal") ? dalje : "/portal");
+    router.refresh();
+  }
+
+  return (
+    <form onSubmit={posalji} className="mt-auto flex w-full flex-col gap-2.5">
+      <label htmlFor="email" className="text-sm font-semibold text-[var(--p-sub)]">
+        E-mail
+      </label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autoComplete="username"
+        required
+        placeholder="ime@proclean.hr"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        className="h-[52px] rounded-[14px] border border-[var(--p-line)] bg-[var(--p-card)] px-4 text-[17px] text-[var(--p-text)]"
+      />
+
+      <label htmlFor="lozinka" className="mt-1 text-sm font-semibold text-[var(--p-sub)]">
+        Lozinka
+      </label>
+      <input
+        id="lozinka"
+        name="lozinka"
+        type="password"
+        /*
+         * current-password je ono sto iPhoneu kaze da ponudi spremljenu
+         * lozinku i Face ID. Bez toga tipkovnica to ne nudi.
+         */
+        autoComplete="current-password"
+        required
+        value={lozinka}
+        onChange={(e) => setLozinka(e.target.value)}
+        className="h-[52px] rounded-[14px] border border-[var(--p-line)] bg-[var(--p-card)] px-4 text-[17px] text-[var(--p-text)]"
+      />
+
+      {greska && (
+        <p
+          role="alert"
+          className="rounded-[12px] bg-[var(--p-late-soft)] px-3.5 py-2.5 text-[15px] font-medium text-[var(--p-late-text)]"
+        >
+          {greska}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={radi}
+        className="mt-1 flex h-[54px] items-center justify-center rounded-2xl bg-[var(--p-action)] text-[17px] font-bold text-white disabled:opacity-60"
+      >
+        {radi ? "Prijavljujem…" : "Prijavi se"}
+      </button>
+
+      <p className="text-center text-sm leading-5 text-[var(--p-sub)]">
+        Svaki radnik ima svoj račun.
+        <br />
+        Račune otvara vlasnik.
+      </p>
+    </form>
+  );
+}
+
 export default function PrijavaPage() {
   return (
     <div className="flex min-h-screen flex-col items-center gap-3.5 px-6 pb-10 pt-[120px]">
@@ -20,43 +131,10 @@ export default function PrijavaPage() {
         Interni alat za ekipu
       </p>
 
-      <Link
-        href="/portal"
-        aria-label="Prijava s Face ID"
-        className="mt-[60px] flex size-[132px] items-center justify-center rounded-[36px] border border-[var(--p-line)] bg-[var(--p-card)]"
-        style={{ boxShadow: "var(--p-shadow)" }}
-      >
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--p-action)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M3 8V6a3 3 0 0 1 3-3h2M16 3h2a3 3 0 0 1 3 3v2M21 16v2a3 3 0 0 1-3 3h-2M8 21H6a3 3 0 0 1-3-3v-2M9 9v1.5M15 9v1.5M12 9v4.5h-1M9 16c1.7 1.3 4.3 1.3 6 0" />
-        </svg>
-      </Link>
-      <div className="text-[17px] font-bold">Prijava s Face ID</div>
-
-      <div className="mt-auto flex w-full flex-col gap-2.5">
-        <label
-          htmlFor="email"
-          className="text-sm font-semibold text-[var(--p-sub)]"
-        >
-          Ili e-mailom i lozinkom
-        </label>
-        <input
-          id="email"
-          type="email"
-          placeholder="ime@proclean.hr"
-          className="h-[52px] rounded-[14px] border border-[var(--p-line)] bg-[var(--p-card)] px-4 text-[17px] text-[var(--p-text)]"
-        />
-        <Link
-          href="/portal"
-          className="flex h-[54px] items-center justify-center rounded-2xl bg-[var(--p-action)] text-[17px] font-bold text-white"
-        >
-          Nastavi
-        </Link>
-        <p className="text-center text-sm leading-5 text-[var(--p-sub)]">
-          Svaki radnik ima svoj račun.
-          <br />
-          Lozinku postavlja vlasnik u odjeljku Ekipa.
-        </p>
-      </div>
+      {/* useSearchParams trazi Suspense, inace build pukne na prerenderu. */}
+      <Suspense fallback={<div className="mt-auto h-[300px]" />}>
+        <Obrazac />
+      </Suspense>
     </div>
   );
 }
