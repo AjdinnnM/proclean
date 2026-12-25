@@ -38,10 +38,6 @@ const IMAGES: Record<string, string[]> = {
     "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-3.jpg",
     "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-4.jpg",
   ],
-  "/usluge/garaza/podovi/epoksi-pod": ["/images/photos/garaza/strojno-pranje-epoksi-poda-garaze-zagreb-poslije.jpg"],
-  "/usluge/garaza/podovi/glatki-beton": ["/images/photos/garaza/strojno-pranje-poda-garaze.jpg"],
-  "/usluge/garaza/podovi/neobradeni-beton": ["/images/photos/garaza/ciscenje-garaze-zagreb-nakon-ribanja.jpg"],
-  "/usluge/garaza/podovi/keramika-i-ploce": ["/images/photos/garaza/ciscenje-keramickih-ploca-u-garazi-zagreb-poslije.jpg"],
   "/usluge/izgradnja": [
     "/images/services/izgradnja-popup.jpg",
     "/images/photos/izgradnja/ciscenje-nakon-izgradnje-zagreb-1.jpg",

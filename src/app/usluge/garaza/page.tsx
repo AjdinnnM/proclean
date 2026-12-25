@@ -8,7 +8,6 @@ import { InvesticijaCallout } from "@/components/v3/InvesticijaCallout";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { SITE_URL, abs } from "@/lib/site-url";
 import { faqJsonLd } from "@/lib/schema";
-import { PODOVI } from "@/content/garaza-podovi";
 
 export const metadata: Metadata = {
   title: "Strojno pranje garaža Zagreb — Pro Clean | Čišćenje garaža",
@@ -281,10 +280,10 @@ export default function GarazaPage() {
       </section>
       </GarazaShowcaseProvider>
 
-      {/* ── PODOVI — kartice koje vode na podstranice ── */}
-      <section className="bg-white py-20 lg:py-24">
+      {/* ── PODOVI — kratak odlomak; kartice i podstranice maknute na zahtjev ── */}
+      <section className="bg-white py-16 lg:py-20">
         <div className="max-w-6xl mx-auto px-5">
-          <Reveal className="max-w-2xl mb-12">
+          <Reveal className="max-w-2xl">
             <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-4">Podovi</p>
             <h2
               className="font-semibold text-[#0A0A0A] text-[32px] lg:text-[44px] leading-[1.05] tracking-[-0.02em] mb-5"
@@ -295,49 +294,10 @@ export default function GarazaPage() {
             </h2>
             <p className="text-[15px] lg:text-[16px] text-[#3F3F3F] leading-[1.7]">
               Epoksi se muti od prejakog sredstva. Stari beton upija ulje u pore. Keramika se opere, ali fuge ne.
-              Prije dolaska nas zanima na čemu radimo — niže piše kako pristupamo svakom podu i što se na njemu
-              realno može postići.
+              Zato nas prije dolaska zanima na čemu radimo — o tome ovisi i sredstvo i stroj i što vam
+              realno možemo obećati.
             </p>
           </Reveal>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
-            {PODOVI.map((pod, i) => (
-              <Reveal key={pod.slug} delay={i * 80} variant="up" className="h-full">
-                <Link
-                  href={`/usluge/garaza/podovi/${pod.slug}`}
-                  className="group flex h-full flex-col rounded-[20px] overflow-hidden border border-black/5 bg-white hover:border-[#BFDBFE] hover:shadow-[0_20px_40px_-15px_rgba(59,130,246,0.2)] hover:-translate-y-1 transition-all duration-300"
-                >
-                  <div className="relative aspect-[3/2] overflow-hidden">
-                    <Image
-                      src={pod.slika}
-                      alt={pod.slikaAlt}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      sizes="(min-width:1024px) 280px, (min-width:640px) 50vw, 100vw"
-                    />
-                    <span className="absolute top-2 left-2 lg:top-3 lg:left-3 bg-white/95 backdrop-blur text-[#0A0A0A] text-[9px] lg:text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-full">
-                      {pod.oznaka}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-3.5 lg:p-5">
-                    <h3
-                      className="font-semibold text-[#0A0A0A] text-[14.5px] lg:text-[17px] tracking-tight mb-1.5 lg:mb-2"
-                      style={{ fontFamily: "var(--font-v3-display)" }}
-                    >
-                      {pod.naziv}
-                    </h3>
-                    <p className="text-[12px] lg:text-[13.5px] text-[#6B7280] leading-[1.55] flex-1">{pod.kratko}</p>
-                    <span className="mt-3 lg:mt-4 inline-flex items-center gap-1.5 text-[12px] lg:text-[13px] font-semibold text-[#3B82F6]">
-                      <span className="lg:hidden">Više</span><span className="hidden lg:inline">Više o ovom podu</span>
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="group-hover:translate-x-0.5 transition-transform">
-                        <path d="M5 12h14M12 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
