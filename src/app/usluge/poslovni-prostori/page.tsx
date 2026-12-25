@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { ProcessFlow } from "@/components/v3/ProcessFlow";
 import { TypewriterText } from "@/components/v3/TypewriterText";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { SITE_URL, abs } from "@/lib/site-url";
@@ -63,46 +64,47 @@ const jsonLd = {
 
 const STEPS = [
   {
-    n: "01",
-    title: "Pregled prostora",
+    n: "1",
+    title: "Zatražite pregled",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m21 21-4.3-4.3" /><circle cx="11" cy="11" r="8" /><path d="m8.5 11.5 2 2 3.5-3.5" />
+        <path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z" />
+        <path d="M8 9h8" /><path d="M8 13h5" />
       </svg>
     ),
-    desc: "Dolazimo na lokaciju, procjenjujemo prostor i dogovaramo termin koji ne ometa vaš rad — radimo i noću, vikendom i po fazama.",
   },
   {
-    n: "02",
-    title: "Generalno čišćenje",
+    n: "2",
+    title: "Dolazimo na procjenu",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 3h3v6H3z" /><path d="M6 6h4a2 2 0 0 1 2 2v2" /><rect x="8" y="12" width="9" height="9" rx="2" /><path d="M12 16v1" /><path d="M20 4h.01" /><path d="M20 8h.01" /><path d="M17 6h.01" />
+        <circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" />
+        <path d="m8.4 11.3 1.9 1.9 3.3-3.4" />
       </svg>
     ),
-    desc: "Dubinsko peremo podove, sanitarije, stolariju, stakla, opremu i sve radne površine. Posebnu pažnju posvećujemo prostorima koje vide gosti.",
   },
   {
-    n: "03",
-    title: "Detalji i kutevi",
+    n: "3",
+    title: "Dobivate ponudu",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="4" y="3" width="13" height="18" rx="2" /><path d="m8 9 2 2 4-4" /><path d="M8 16h6" />
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+        <path d="M14 3v5h5" /><path d="M9 13h6" /><path d="M9 17h4" />
       </svg>
     ),
-    desc: "Brišemo prašinu na svim razinama, masnoće u kuhinjama, ostatke u kutevima i ispod opreme — sve što redovito čišćenje preskoči.",
   },
   {
-    n: "04",
-    title: "Predaja prostora",
+    n: "4",
+    title: "Krećemo s čišćenjem",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z" /><path d="M18 16v4" /><path d="M16 18h4" /><path d="M5 15v3" /><path d="M3.5 16.5h3" />
+        <path d="m11 3 1.7 4.6L17 9l-4.3 1.4L11 15l-1.7-4.6L5 9l4.3-1.4z" />
+        <path d="M18 14v4" /><path d="M16 16h4" /><path d="M6 17v3" /><path d="M4.5 18.5h3" />
       </svg>
     ),
-    desc: "Prolazimo zajedno kroz prostor, otklanjamo eventualne primjedbe i izdajemo R1 račun. Prostor spreman za otvaranje sljedeći dan.",
   },
 ];
+
 
 const TIPOVI = [
   {
@@ -500,27 +502,7 @@ export default function PoslovniProstoriPage() {
             </h2>
           </Reveal>
 
-          <div className="relative grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {STEPS.map((s, i) => (
-              <Reveal key={s.n} delay={i * 110} variant="up">
-                <div className="group relative h-full overflow-hidden rounded-[18px] bg-[#FAFAF7] px-4 py-6 sm:px-5 sm:py-7 hover:bg-white hover:shadow-[0_14px_34px_-16px_rgba(59,130,246,0.3)] transition-all duration-300">
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute -bottom-3 right-1 select-none font-bold leading-none text-[64px] sm:text-[78px] text-[#3B82F6]/[0.07] group-hover:text-[#3B82F6]/[0.13] transition-colors duration-300"
-                    style={{ fontFamily: "var(--font-v3-display)" }}
-                  >
-                    {s.n.replace(/^0/, "")}
-                  </span>
-                  <span className="relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#3B82F6] shadow-sm ring-1 ring-black/5 group-hover:bg-[#3B82F6] group-hover:text-white transition-colors duration-300">
-                    {s.icon}
-                  </span>
-                  <h3 className="relative mt-4 font-semibold text-[#0A0A0A] text-[14px] sm:text-[15.5px] leading-snug">
-                    {s.title}
-                  </h3>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <ProcessFlow koraci={STEPS} />
         </div>
       </section>
 
