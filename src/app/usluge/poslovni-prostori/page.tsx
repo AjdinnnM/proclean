@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { TypewriterText } from "@/components/v3/TypewriterText";
-import { AnimatedChecklist } from "@/components/v3/AnimatedChecklist";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { SITE_URL, abs } from "@/lib/site-url";
 import { faqJsonLd } from "@/lib/schema";
@@ -181,18 +180,6 @@ const TIPOVI = [
   },
 ];
 
-const CHECKLIST = [
-  "Dubinsko pranje podova — pločice, parket, vinil, beton",
-  "Čišćenje šanka, radnih površina i opreme",
-  "Pranje izloga, stakala i unutarnjih ostakljenja",
-  "Detaljno čišćenje sanitarija i kupaonica",
-  "Brisanje prašine sa svih razina — police, lampi, ventilacije",
-  "Pranje stolarije, vrata i okvira prozora",
-  "Usisavanje tepiha i tapeciranog namještaja",
-  "Uklanjanje masnoća i tvrdokornih mrlja",
-  "Vanjski ulaz, ulazni prostor i reklamne table",
-  "Iznošenje otpada i završna provjera",
-];
 
 const WHY = [
   { title: "Radimo van radnog vremena", desc: "Nakon zatvaranja, noću, vikendom ili praznicima — bez ometanja vašeg poslovanja." },
@@ -520,7 +507,12 @@ export default function PoslovniProstoriPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
             {STEPS.map((s, i) => (
               <Reveal key={s.n} delay={i * 80} variant="up">
-                <div className="border-t border-black/10 pt-4">
+                <div className="relative border-t border-black/10 pt-4">
+                  <span
+                    aria-hidden
+                    className="absolute -top-px left-0 h-[2px] w-full bg-[#3B82F6] origin-left"
+                    style={{ animation: "pp-line-grow 700ms cubic-bezier(0.16,1,0.3,1) backwards", animationDelay: `${i * 110}ms` }}
+                  />
                   <div className="text-[13px] font-semibold text-[#3B82F6] mb-2 tabular-nums">{s.n}</div>
                   <h3 className="font-semibold text-[#0A0A0A] text-[15px] leading-snug mb-1.5">{s.title}</h3>
                   <p className="text-[13.5px] text-[#6B7280] leading-[1.6]">{s.desc}</p>
@@ -528,26 +520,7 @@ export default function PoslovniProstoriPage() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── ŠTO JE UKLJUČENO ── */}
-      <section className="bg-[#FAFAF7] py-20 lg:py-28 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-5">
-          <Reveal className="text-center max-w-2xl mx-auto mb-12 lg:mb-16">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-4">Što je uključeno</p>
-            <h2 className="font-semibold text-[#0A0A0A] text-[32px] lg:text-[44px] leading-[1.05] tracking-[-0.02em]" style={{ fontFamily: "var(--font-v3-display)" }}>
-              Svaki kvadrat —<br />
-              <span className="italic font-normal text-[#3B82F6]">bez improvizacije.</span>
-            </h2>
-            <p className="mt-5 text-[15px] text-[#3F3F3F] leading-[1.6]">
-              Radimo po checklistama prilagođenima vašoj vrsti prostora. Bez univerzalnih recepata.
-            </p>
-          </Reveal>
-
-          <div className="max-w-3xl mx-auto">
-            <AnimatedChecklist items={CHECKLIST} />
-          </div>
+          <style>{`@keyframes pp-line-grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }`}</style>
         </div>
       </section>
 
