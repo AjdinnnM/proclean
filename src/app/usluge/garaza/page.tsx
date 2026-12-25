@@ -203,12 +203,12 @@ export default function GarazaPage() {
             <BeforeAfterGrid
               startIndex={0}
               pairs={[
-                { before: "/images/photos/garaza/garaza-epoksi-prije.jpg", after: "/images/photos/garaza/garaza-epoksi-poslije.jpg" },
-                { before: "/images/photos/garaza/garaza-prije-7.jpg", after: "/images/photos/garaza/garaza-poslije-7.jpg" },
-                { before: "/images/photos/garaza/garaza-prije.jpg", after: "/images/photos/garaza/garaza-poslije.jpg" },
-                { before: "/images/photos/garaza/garaza-prije-6.jpg", after: "/images/photos/garaza/garaza-poslije-6.jpg" },
-                { before: "/images/photos/garaza/garaza-prije-3.jpg", after: "/images/photos/garaza/garaza-poslije-3.jpg" },
-                { before: "/images/photos/garaza/garaza-prije-5.jpg", after: "/images/photos/garaza/garaza-poslije-5.jpg" },
+                { before: "/images/photos/garaza/garaza-epoksi-prije.jpg", after: "/images/photos/garaza/garaza-epoksi-poslije.jpg", opis: "Epoksi pod podzemne garaže" },
+                { before: "/images/photos/garaza/garaza-prije-7.jpg", after: "/images/photos/garaza/garaza-poslije-7.jpg", opis: "Privatna garaža u stambenoj zgradi" },
+                { before: "/images/photos/garaza/garaza-prije.jpg", after: "/images/photos/garaza/garaza-poslije.jpg", opis: "Podzemna garaža stambene zgrade u Zagrebu" },
+                { before: "/images/photos/garaza/garaza-prije-6.jpg", after: "/images/photos/garaza/garaza-poslije-6.jpg", opis: "Garažno mjesto s motociklima" },
+                { before: "/images/photos/garaza/garaza-prije-3.jpg", after: "/images/photos/garaza/garaza-poslije-3.jpg", opis: "Prilaz i rampa podzemne garaže" },
+                { before: "/images/photos/garaza/garaza-prije-5.jpg", after: "/images/photos/garaza/garaza-poslije-5.jpg", opis: "Garažni hodnik sa zaštitnim rubnjacima" },
               ]}
             />
           </Reveal>

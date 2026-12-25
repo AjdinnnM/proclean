@@ -139,7 +139,8 @@ export function BeforeAfterGrid({
   pairs,
   startIndex = 0,
 }: {
-  pairs: { before: string; after: string }[];
+  /** `opis` ulazi u alt tekst — bez njega sve fotke dijele isti, sto trazilice ne mogu razlikovati. */
+  pairs: { before: string; after: string; opis?: string }[];
   startIndex?: number;
 }) {
   const { open } = useLightbox();
@@ -162,7 +163,7 @@ export function BeforeAfterGrid({
             >
               <Image
                 src={pair.before}
-                alt="Garaža prije čišćenja — Pro Clean Zagreb"
+                alt={pair.opis ? `${pair.opis} — prije čišćenja, Pro Clean Zagreb` : "Garaža prije čišćenja — Pro Clean Zagreb"}
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 sizes="(min-width:640px) 50vw, 50vw"
@@ -180,7 +181,7 @@ export function BeforeAfterGrid({
             >
               <Image
                 src={pair.after}
-                alt="Garaža poslije čišćenja — Pro Clean Zagreb"
+                alt={pair.opis ? `${pair.opis} — poslije strojnog pranja, Pro Clean Zagreb` : "Garaža poslije čišćenja — Pro Clean Zagreb"}
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 sizes="(min-width:640px) 50vw, 50vw"
