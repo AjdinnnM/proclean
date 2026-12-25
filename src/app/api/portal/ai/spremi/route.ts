@@ -151,9 +151,20 @@ export async function POST(request: Request) {
       }
 
       case "podsjetnik": {
+        /*
+         * Podsjetnik nema svoje stavke u bazi, a AI ih zna izvuci:
+         * "treba sredstvo za odmascivanje, stroj i dogovoriti rampu" je
+         * podsjetnik s tri stavke. Bez ovoga bi se tiho izgubile, pa se
+         * dopisuju u tekst.
+         */
+        const popis = r.stavke.map((s) => `· ${s.naziv}`).join("\n");
+        const tekst = [r.biljeska ?? r.sazetak, popis]
+          .filter(Boolean)
+          .join("\n");
+
         const { error } = await baza.from("podsjetnici").insert({
           klijent_id: klijentId,
-          tekst: r.biljeska ?? r.sazetak,
+          tekst,
           // Bez izgovorenog vremena, podsjetnik ide na sada — da ne nestane.
           kada: r.termin ?? new Date().toISOString(),
         });
