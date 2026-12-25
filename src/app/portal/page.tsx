@@ -190,22 +190,20 @@ export default function DanasPage() {
             </span>
           </Link>
 
+          {/*
+            Ovdje je u dizajnu stajao plus koji vodi na obrazac u tri
+            koraka. Vodi na AI jer je brze reci jednom recenicom nego
+            proci tri koraka u autu — a AI svejedno zna dodati i posao
+            i klijenta i ponudu i podsjetnik. Rucni unos je i dalje tu,
+            poveznicom unutar AI zaslona.
+          */}
           <Link
-            href="/portal/novi"
-            aria-label="Novi posao"
+            href="/portal/ai"
+            aria-label="AI pomoćnik — dodaj posao, klijenta, ponudu ili podsjetnik"
             className="flex size-11 items-center justify-center rounded-full bg-[var(--p-action)]"
           >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="2.6"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="M12 5v14M5 12h14" />
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+              <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" />
             </svg>
           </Link>
         </div>

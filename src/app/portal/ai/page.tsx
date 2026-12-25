@@ -1,25 +1,62 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 
 /**
- * AI pomocnik — posao, ponuda, klijent ili ideja iz jedne recenice.
+ * AI pomocnik — jedini ulaz za unos.
  *
- * Prikazan je primjer razgovora iz dizajna. Mikrofon i unos jos ne
- * rade: za to treba posluzitelj koji pretvori govor u tekst i Claude
- * koji iz njega izvuce klijenta, termin, iznos i podsjetnik.
+ * S pocetne se dolazi ovamo umjesto na obrazac u tri koraka. Razlog je
+ * iz prakse: u autu je brze izgovoriti recenicu nego proci tri koraka,
+ * a ista recenica moze napraviti posao, klijenta, ponudu, podsjetnik
+ * ili popis materijala — bez biranja kategorije unaprijed.
  *
- * Kartica s rezultatom stoji ovdje namjerno. Hrvatski se prepoznaje
- * dobro, ali imena i brojke zna promasiti, a kriva cijena u ponudi je
- * skup problem — zato se prvo pokaze sto je razumio, pa se sprema.
+ * Primjeri nisu ukras. Dok mikrofon jos ne radi, oni pokazuju sto se
+ * sve moze reci; kad proradi, ostaju kao precica.
  */
 
-const PRIMJER =
-  "Dodaj posao Jolly AUTOline sutra u 9, traje 4 dana, 2000 eura. Izlog iznutra i izvana, treba platforma. Nabaviti sredstvo za staklo i najam platforme.";
+type Primjer = { sto: string; recenica: string };
 
-const NABAVITI = ["Sredstvo za staklo", "Najam platforme"];
-
-const PRECICE = ["+ Posao", "+ Klijent", "+ Ideja", "+ Ponuda"];
+const PRIMJERI: Primjer[] = [
+  {
+    sto: "Novi posao",
+    recenica:
+      "Dodaj posao Jolly AUTOline sutra u 9, traje 4 dana, 2000 eura, izlog iznutra i izvana",
+  },
+  {
+    sto: "Novi klijent",
+    recenica: "Novi klijent Marko Horvat, 099 123 4567, Ilica 25, zgrada 40 stanova",
+  },
+  {
+    sto: "Ponuda",
+    recenica: "Napravi ponudu za garažu 1100 m², strojno pranje podova, 750 eura",
+  },
+  {
+    sto: "Podsjetnik",
+    recenica: "Podsjeti me da nazovem Sinišu Dadića u ponedjeljak ujutro",
+  },
+  {
+    sto: "Materijal i zadaci",
+    recenica:
+      "Za posao u Trnju treba sredstvo za odmašćivanje, stroj za podove i dogovoriti rampu",
+  },
+  {
+    sto: "Pomakni termin",
+    recenica: "Pomakni Gregorić sa 17 sati na sutra u 10",
+  },
+  {
+    sto: "Bilješka o klijentu",
+    recenica: "Armus je jako bitan klijent, dobar odnos, uvijek plaća na vrijeme",
+  },
+  {
+    sto: "Ideja",
+    recenica: "Zapiši ideju: widget koji pokazuje koje zgrade su danas na redu",
+  },
+];
 
 export default function AiPage() {
+  const [upit, setUpit] = useState("");
+
   return (
     <div className="flex flex-col">
       <header
@@ -39,23 +76,75 @@ export default function AiPage() {
         <div className="flex flex-col items-center">
           <h1 className="text-[17px] font-bold">AI pomoćnik</h1>
           <span className="text-xs text-[var(--p-sub)]">
-            poslovi · ponude · klijenti · ideje
+            poslovi · klijenti · ponude · podsjetnici
           </span>
         </div>
 
         <span className="w-[70px]" />
       </header>
 
-      <div className="flex flex-col gap-3 px-4 pt-3.5">
-        <div className="flex flex-col items-end gap-1 self-end">
-          <p className="max-w-[310px] rounded-[20px] rounded-br-md bg-[var(--p-action)] px-3.5 py-2.5 text-base leading-[22px] text-white">
-            {PRIMJER}
+      <div className="flex flex-col gap-4 px-4 pt-5">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-2xl font-extrabold leading-[29px] tracking-[-0.3px]">
+            Što trebaš?
+          </h2>
+          <p className="text-[15px] leading-[21px] text-[var(--p-sub)]">
+            Reci jednom rečenicom. Ne moraš birati kategoriju — razumije
+            iz onoga što kažeš.
           </p>
-          <span className="text-xs text-[var(--p-sub)]">izgovoreno</span>
         </div>
 
-        <div className="flex w-full max-w-[330px] flex-col gap-2 self-start">
-          <p className="text-base leading-[22px]">Dodano u Tjedan i u Kalendar.</p>
+        <div className="flex items-center gap-2">
+          <input
+            aria-label="Reci ili napiši AI-ju"
+            placeholder="Reci ili napiši…"
+            value={upit}
+            onChange={(e) => setUpit(e.target.value)}
+            className="h-12 min-w-0 flex-1 rounded-3xl border border-[var(--p-line)] bg-[var(--p-card)] px-4 text-base text-[var(--p-text)]"
+          />
+          <button
+            type="button"
+            aria-label="Govori"
+            className="flex size-12 flex-none items-center justify-center rounded-full bg-[var(--p-action)]"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+            </svg>
+          </button>
+        </div>
+
+        <section className="flex flex-col gap-2">
+          <h3 className="px-1 text-[13px] font-bold tracking-[0.5px] text-[var(--p-sub)]">
+            ŠTO SVE MOŽEŠ REĆI
+          </h3>
+
+          {PRIMJERI.map((p) => (
+            <button
+              key={p.sto}
+              type="button"
+              onClick={() => setUpit(p.recenica)}
+              className="flex items-center gap-3 rounded-[16px] border border-[var(--p-line)] bg-[var(--p-card)] px-3.5 py-3 text-left"
+            >
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="text-[13px] font-bold text-[var(--p-blue)]">
+                  {p.sto}
+                </span>
+                <span className="text-[15px] leading-[20px]">
+                  „{p.recenica}&ldquo;
+                </span>
+              </span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--p-sub)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="flex-none">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+          ))}
+        </section>
+
+        <section className="flex flex-col gap-2">
+          <h3 className="px-1 text-[13px] font-bold tracking-[0.5px] text-[var(--p-sub)]">
+            OVAKO IZGLEDA KAD TO NAPRAVI
+          </h3>
 
           <div
             className="overflow-hidden rounded-[18px] border border-[var(--p-line)] bg-[var(--p-card)]"
@@ -84,7 +173,7 @@ export default function AiPage() {
               <span className="mt-1 text-[13px] font-bold text-[var(--p-sub)]">
                 ZA NABAVITI
               </span>
-              {NABAVITI.map((stavka) => (
+              {["Sredstvo za staklo", "Najam platforme"].map((stavka) => (
                 <div key={stavka} className="flex items-center gap-2.5 text-[15px]">
                   <span
                     aria-hidden="true"
@@ -100,55 +189,32 @@ export default function AiPage() {
             </div>
 
             <div className="grid grid-cols-2 border-t border-[var(--p-line)]">
-              <Link
-                href="/portal/posao/jolly-autoline"
-                className="flex h-[46px] items-center justify-center border-r border-[var(--p-line)] text-[15px] font-bold text-[var(--p-blue)]"
-              >
-                Otvori posao
-              </Link>
-              <button
-                type="button"
-                className="h-[46px] bg-transparent text-[15px] font-bold text-[var(--p-blue)]"
-              >
+              <span className="flex h-[46px] items-center justify-center border-r border-[var(--p-line)] text-[15px] font-bold text-[var(--p-blue)]">
+                Spremi
+              </span>
+              <span className="flex h-[46px] items-center justify-center text-[15px] font-bold text-[var(--p-blue)]">
                 Ispravi
-              </button>
+              </span>
             </div>
           </div>
-        </div>
 
-        <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
-          {PRECICE.map((p) => (
-            <button
-              key={p}
-              type="button"
-              className="h-[34px] flex-none whitespace-nowrap rounded-[17px] bg-[var(--p-mute)] px-3 text-sm font-semibold text-[var(--p-text)]"
-            >
-              {p}
-            </button>
-          ))}
-        </div>
+          <p className="px-1 text-[13px] leading-relaxed text-[var(--p-sub)]">
+            Uvijek prvo pokaže što je razumio, pa tek onda sprema.
+            Hrvatski se prepoznaje dobro, ali imena i brojke zna
+            promašiti — a kriva cijena u ponudi je skup problem.
+          </p>
+        </section>
 
-        <div className="mt-1 flex items-center gap-2">
-          <input
-            aria-label="Reci ili napiši AI-ju"
-            placeholder="Reci ili napiši…"
-            className="h-12 min-w-0 flex-1 rounded-3xl border border-[var(--p-line)] bg-[var(--p-card)] px-3.5 text-base text-[var(--p-text)]"
-          />
-          <button
-            type="button"
-            aria-label="Govori"
-            className="flex size-12 flex-none items-center justify-center rounded-full bg-[var(--p-action)]"
-          >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="9" y="3" width="6" height="11" rx="3" />
-              <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-            </svg>
-          </button>
-        </div>
+        <Link
+          href="/portal/novi"
+          className="flex items-center justify-center gap-2 rounded-[16px] border-[1.5px] border-dashed border-[var(--p-sub)] px-4 py-3.5 text-[15px] font-bold text-[var(--p-sub)]"
+        >
+          Ili unesi ručno, u tri koraka
+        </Link>
 
-        <p className="px-1 text-[13px] leading-relaxed text-[var(--p-sub)]">
-          Ovo je zasad samo izgled. Mikrofon proradi kad se spoji
-          pretvaranje govora u tekst i baza u koju se posao sprema.
+        <p className="px-1 pb-2 text-[13px] leading-relaxed text-[var(--p-sub)]">
+          Mikrofon i spremanje još ne rade. Trebaju baza, da se ima gdje
+          upisati, i Claude, da razumije rečenicu.
         </p>
       </div>
     </div>
