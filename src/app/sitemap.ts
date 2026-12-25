@@ -59,10 +59,6 @@ const IMAGES: Record<string, string[]> = {
   ],
   "/usluge/poslovni-prostori": ["/images/photos/cvjecarnica-skrinjaric.jpg"],
   "/usluge/generalke": ["/images/services/office.jpg"],
-  "/usluge/uredi": [
-    "/images/photos/vukovarska/vukovarska-usisavanje.jpg",
-    "/images/photos/vukovarska/vukovarska-nocu.jpg",
-  ],
   "/usluge/strojno": [
     "/images/photos/vukovarska/vukovarska-strojno-pranje.jpg",
     "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-4.jpg",
@@ -125,7 +121,6 @@ const PRIORITY: Record<string, number> = {
   "/usluge/prozori": 0.9,
   "/usluge/poslovni-prostori": 0.8,
   "/usluge/strojno": 0.8,
-  "/usluge/uredi": 0.8,
   "/usluge/generalke": 0.8,
   "/reference/vukovarska-56": 0.8,
   "/reference/kalea-family-mall": 0.8,

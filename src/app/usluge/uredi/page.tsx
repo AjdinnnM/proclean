@@ -22,6 +22,9 @@ export const metadata: Metadata = {
     "čišćenje ureda izvan radnog vremena",
     "Pro Clean Zagreb",
   ],
+  // Stranica je napravljena, ali jos nije za objavu. Bez ovoga bi je
+  // trazilice nasle i prije nego sto na nju itko uputi poveznicu.
+  robots: { index: false, follow: false },
   alternates: { canonical: abs("/usluge/uredi") },
   openGraph: {
     title: "Održavanje ureda Zagreb — Pro Clean",

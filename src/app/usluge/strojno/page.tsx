@@ -502,7 +502,7 @@ export default function StrojnoPage() {
           <div className="grid gap-4 sm:grid-cols-3">
             {[
               { href: "/usluge/garaza", title: "Čišćenje garaža", sub: "Strojno ribanje i pranje podova", icon: <ServiceIcon slug="garaza" /> },
-              { href: "/usluge/uredi", title: "Održavanje ureda", sub: "Redovito · izvan radnog vremena", icon: <ServiceIcon slug="poslovni-prostori" /> },
+              { href: "/usluge/poslovni-prostori", title: "Generalno čišćenje", sub: "Poslovni prostori i stanovi", icon: <ServiceIcon slug="poslovni-prostori" /> },
               { href: "/usluge/izgradnja", title: "Čišćenje nakon izgradnje", sub: "Novogradnja i renovacije", icon: <ServiceIcon slug="izgradnja" /> },
             ].map((s, i) => (
               <Reveal key={s.title} delay={i * 70} variant={i % 2 === 0 ? "left" : "right"}>
