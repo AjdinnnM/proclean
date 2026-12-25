@@ -57,9 +57,9 @@ const USLUGE: { naziv: string; putanja: string }[] = [
   { naziv: "Čišćenje stubišta", putanja: "/usluge/stubiste" },
   { naziv: "Čišćenje garaža", putanja: "/usluge/garaza" },
   { naziv: "Čišćenje nakon izgradnje", putanja: "/usluge/izgradnja" },
-  { naziv: "Pranje prozora", putanja: "/usluge/prozori" },
   { naziv: "Generalno čišćenje poslovnih prostora", putanja: "/usluge/poslovni-prostori" },
   { naziv: "Generalno čišćenje stanova", putanja: "/usluge/generalke" },
+  { naziv: "Pranje prozora", putanja: "/usluge/prozori" },
 ];
 
 /** Strukturirani podaci naslovnice. */

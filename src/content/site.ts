@@ -411,8 +411,8 @@ export const site: SiteContent = {
           { label: "Čišćenje stubišta", href: "/usluge/stubiste" },
           { label: "Čišćenje garaža", href: "/usluge/garaza" },
           { label: "Čišćenje nakon izgradnje", href: "/usluge/izgradnja" },
-          { label: "Pranje prozora", href: "/usluge/prozori" },
           { label: "Generalno čišćenje stanova", href: "/usluge/generalke" },
+          { label: "Pranje prozora", href: "/usluge/prozori" },
         ],
       },
       {
