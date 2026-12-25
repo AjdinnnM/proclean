@@ -168,16 +168,6 @@ const TIPOVI = [
       </svg>
     ),
   },
-  {
-    title: "Generalno čišćenje",
-    desc: "Jednokratan temeljit zahvat kad prostor treba više od redovitog održavanja — pred otvaranje, nakon evenata, prije sezone ili nakon adaptacije.",
-    icon: (
-      // Zvjezdica — označava "sve odjednom, do detalja".
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m12 3 2.6 5.8 6.4.7-4.8 4.3 1.3 6.2L12 17l-5.5 3 1.3-6.2L3 9.5l6.4-.7Z" />
-      </svg>
-    ),
-  },
 ];
 
 
@@ -454,9 +444,9 @@ export default function PoslovniProstoriPage() {
       </section>
 
       {/* ── TIPOVI PROSTORA ── */}
-      <section className="bg-[#FAFAF7] py-20 lg:py-28">
+      <section className="bg-[#FAFAF7] py-14 lg:py-18">
         <div className="max-w-6xl mx-auto px-5">
-          <Reveal className="text-center mb-12 max-w-2xl mx-auto">
+          <Reveal className="text-center mb-9 max-w-2xl mx-auto">
             <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-3">Što čistimo</p>
             <h2 className="font-semibold text-[#0A0A0A] text-[32px] lg:text-[44px] leading-[1.05] tracking-[-0.02em]" style={{ fontFamily: "var(--font-v3-display)" }}>
               Devet tipova prostora —<br />
@@ -464,32 +454,18 @@ export default function PoslovniProstoriPage() {
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-3xl mx-auto">
             {TIPOVI.map((t, i) => (
-              <Reveal key={t.title} delay={i * 80} variant="up">
-                <div className="group bg-white rounded-[20px] p-7 border border-gray-100 hover:-translate-y-1.5 hover:shadow-xl hover:border-[#BFDBFE]/60 transition-all duration-300 h-full cursor-default relative overflow-hidden">
-                  {/* Shine on hover */}
-                  <span
-                    aria-hidden
-                    className="absolute -inset-y-8 -left-1/4 w-1/3 pointer-events-none opacity-0 group-hover:opacity-100 z-0"
-                    style={{
-                      background: "linear-gradient(105deg, transparent 30%, rgba(59,130,246,0.08) 50%, transparent 70%)",
-                      transform: "skewX(-12deg) translateX(-100%)",
-                      animation: "pp-card-shine 1.2s cubic-bezier(0.65,0,0.35,1)",
-                    }}
-                  />
-                  <div className="relative">
-                    <span className="inline-flex items-center justify-center h-12 w-12 rounded-[14px] bg-[#EFF6FF] text-[#3B82F6] mb-5 group-hover:bg-[#3B82F6] group-hover:text-white transition-colors duration-300">
-                      {t.icon}
-                    </span>
-                    <h3 className="font-semibold text-[#0A0A0A] text-[18px] leading-snug mb-2" style={{ fontFamily: "var(--font-v3-display)" }}>{t.title}</h3>
-                    <p className="text-sm text-gray-500 leading-relaxed">{t.desc}</p>
-                  </div>
+              <Reveal key={t.title} delay={i * 60} variant="up">
+                <div className="group flex h-full flex-col items-center justify-center gap-2.5 rounded-[16px] bg-white border border-gray-100 px-2 py-5 sm:px-3 sm:py-7 text-center hover:border-[#BFDBFE] hover:shadow-[0_12px_28px_-12px_rgba(59,130,246,0.25)] transition-all duration-300 cursor-default">
+                  <span className="text-[#3B82F6] group-hover:scale-110 transition-transform duration-300">
+                    {t.icon}
+                  </span>
+                  <h3 className="font-medium text-[#0A0A0A] text-[11.5px] sm:text-[13.5px] leading-tight">{t.title}</h3>
                 </div>
               </Reveal>
             ))}
           </div>
-          <style>{`@keyframes pp-card-shine { 0% { transform: skewX(-12deg) translateX(-100%) } 100% { transform: skewX(-12deg) translateX(700%) } }`}</style>
         </div>
       </section>
 
