@@ -68,15 +68,6 @@ export function ProcessFlow({ koraci }: { koraci: Korak[] }) {
   }, []);
 
   /** Bez hidracije nema ni skrivanja ni prijelaza — sve je odmah na mjestu. */
-  const tracnica: CSSProperties = hidratirano
-    ? {
-        transform: vidljivo ? "scaleX(1)" : "scaleX(0)",
-        transitionProperty: "transform",
-        transitionDuration: "1100ms",
-        transitionTimingFunction: IZLAZ,
-      }
-    : {};
-
   const plocica = (i: number): CSSProperties =>
     hidratirano
       ? {
@@ -102,14 +93,6 @@ export function ProcessFlow({ koraci }: { koraci: Korak[] }) {
 
   return (
     <div ref={ref} className="relative">
-      {/* Kroz sredinu ikona, iza pločica. Samo na širem ekranu, gdje koraci
-          stoje u jednom redu. */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute left-0 top-[48px] hidden h-px w-full origin-left bg-gradient-to-r from-[#BFDBFE] via-[#3B82F6]/45 to-[#BFDBFE] lg:block"
-        style={tracnica}
-      />
-
       <div className="relative grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {koraci.map((k, i) => (
           <div
@@ -140,22 +123,22 @@ export function ProcessFlow({ koraci }: { koraci: Korak[] }) {
           </div>
         ))}
 
-        {/* Strelice stoje u razmacima između stupaca, a ne u pločicama —
-            pločice imaju skriveni preljev zbog broja u pozadini, pa bi ih
-            odrezale. Kod četiri stupca granice padaju na 25 %, 50 % i 75 %.
-            Svaka stigne malo nakon koraka koji slijedi, pa se čita kao tijek.
-            Nema ih dok su koraci u dva reda. */}
+        {/* Velike strelice prelaze preko pločica, pola na jednoj pola na
+            sljedećoj. Stoje u mreži, a ne u pločici: pločica ima skriveni
+            preljev zbog broja, pa bi ih odrezala. Kod četiri stupca granice
+            padaju na 25 %, 50 % i 75 %. Svaka stigne nakon koraka koji
+            slijedi, pa se čita kao tijek. Nema ih dok su koraci u dva reda. */}
         {koraci.slice(0, -1).map((k, i) => (
           <span
             key={`strelica-${k.n}`}
             aria-hidden
-            className="pointer-events-none absolute top-[36px] z-10 hidden -translate-x-1/2 text-[#3B82F6]/70 lg:block"
+            className="pointer-events-none absolute top-1/2 z-20 hidden text-[#93C5FD] lg:block"
             style={{
               left: `${((i + 1) / koraci.length) * 100}%`,
               opacity: vidljivo ? 1 : 0,
               transform: vidljivo
-                ? "translate3d(-50%,0,0)"
-                : "translate3d(calc(-50% - 6px),0,0)",
+                ? "translate3d(-50%,-50%,0)"
+                : "translate3d(calc(-50% - 16px),-50%,0)",
               ...(hidratirano
                 ? {
                     transitionProperty: "opacity, transform",
@@ -166,8 +149,8 @@ export function ProcessFlow({ koraci }: { koraci: Korak[] }) {
                 : {}),
             }}
           >
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m9 6 6 6-6 6" />
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m9 5 7 7-7 7" />
             </svg>
           </span>
         ))}
