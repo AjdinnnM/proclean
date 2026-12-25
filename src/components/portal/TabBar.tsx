@@ -37,6 +37,15 @@ const TABOVI = [
 export function TabBar() {
   const putanja = usePathname();
 
+  /**
+   * Zasloni koji se ponasaju kao poseban korak, a ne kao odrediste.
+   *
+   * Prijava jos nema kamo voditi, a unos posla ima svoj "Odustani" i
+   * gumb "Dalje" prilijepljen na dno — navigacija bi ga prekrila.
+   */
+  const bezNavigacije = ["/portal/prijava", "/portal/novi"];
+  if (bezNavigacije.includes(putanja)) return null;
+
   return (
     <nav
       aria-label="Glavna navigacija"
