@@ -65,21 +65,41 @@ const STEPS = [
   {
     n: "01",
     title: "Pregled prostora",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m21 21-4.3-4.3" /><circle cx="11" cy="11" r="8" /><path d="m8.5 11.5 2 2 3.5-3.5" />
+      </svg>
+    ),
     desc: "Dolazimo na lokaciju, procjenjujemo prostor i dogovaramo termin koji ne ometa vaš rad — radimo i noću, vikendom i po fazama.",
   },
   {
     n: "02",
     title: "Generalno čišćenje",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 3h3v6H3z" /><path d="M6 6h4a2 2 0 0 1 2 2v2" /><rect x="8" y="12" width="9" height="9" rx="2" /><path d="M12 16v1" /><path d="M20 4h.01" /><path d="M20 8h.01" /><path d="M17 6h.01" />
+      </svg>
+    ),
     desc: "Dubinsko peremo podove, sanitarije, stolariju, stakla, opremu i sve radne površine. Posebnu pažnju posvećujemo prostorima koje vide gosti.",
   },
   {
     n: "03",
     title: "Detalji i kutevi",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="4" y="3" width="13" height="18" rx="2" /><path d="m8 9 2 2 4-4" /><path d="M8 16h6" />
+      </svg>
+    ),
     desc: "Brišemo prašinu na svim razinama, masnoće u kuhinjama, ostatke u kutevima i ispod opreme — sve što redovito čišćenje preskoči.",
   },
   {
     n: "04",
     title: "Predaja prostora",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z" /><path d="M18 16v4" /><path d="M16 18h4" /><path d="M5 15v3" /><path d="M3.5 16.5h3" />
+      </svg>
+    ),
     desc: "Prolazimo zajedno kroz prostor, otklanjamo eventualne primjedbe i izdajemo R1 račun. Prostor spreman za otvaranje sljedeći dan.",
   },
 ];
@@ -480,23 +500,27 @@ export default function PoslovniProstoriPage() {
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
+          <div className="relative grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {STEPS.map((s, i) => (
-              <Reveal key={s.n} delay={i * 80} variant="up">
-                <div className="relative border-t border-black/10 pt-4">
+              <Reveal key={s.n} delay={i * 110} variant="up">
+                <div className="group relative h-full overflow-hidden rounded-[18px] bg-[#FAFAF7] px-4 py-6 sm:px-5 sm:py-7 hover:bg-white hover:shadow-[0_14px_34px_-16px_rgba(59,130,246,0.3)] transition-all duration-300">
                   <span
                     aria-hidden
-                    className="absolute -top-px left-0 h-[2px] w-full bg-[#3B82F6] origin-left"
-                    style={{ animation: "pp-line-grow 700ms cubic-bezier(0.16,1,0.3,1) backwards", animationDelay: `${i * 110}ms` }}
-                  />
-                  <div className="text-[13px] font-semibold text-[#3B82F6] mb-2 tabular-nums">{s.n}</div>
-                  <h3 className="font-semibold text-[#0A0A0A] text-[15px] leading-snug mb-1.5">{s.title}</h3>
-                  <p className="text-[13.5px] text-[#6B7280] leading-[1.6]">{s.desc}</p>
+                    className="pointer-events-none absolute -bottom-3 right-1 select-none font-bold leading-none text-[64px] sm:text-[78px] text-[#3B82F6]/[0.07] group-hover:text-[#3B82F6]/[0.13] transition-colors duration-300"
+                    style={{ fontFamily: "var(--font-v3-display)" }}
+                  >
+                    {s.n.replace(/^0/, "")}
+                  </span>
+                  <span className="relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#3B82F6] shadow-sm ring-1 ring-black/5 group-hover:bg-[#3B82F6] group-hover:text-white transition-colors duration-300">
+                    {s.icon}
+                  </span>
+                  <h3 className="relative mt-4 font-semibold text-[#0A0A0A] text-[14px] sm:text-[15.5px] leading-snug">
+                    {s.title}
+                  </h3>
                 </div>
               </Reveal>
             ))}
           </div>
-          <style>{`@keyframes pp-line-grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }`}</style>
         </div>
       </section>
 
