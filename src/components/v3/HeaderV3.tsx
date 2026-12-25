@@ -75,7 +75,7 @@ const OSTALE = [
   {
     title: "Održavanje ureda",
     desc: "Redovito, izvan radnog vremena",
-    href: "/usluge/poslovni-prostori",
+    href: "/usluge/uredi",
     icon: <ServiceIcon slug="poslovni-prostori" />,
   },
 ];
