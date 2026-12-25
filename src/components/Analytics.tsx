@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { TEL_NUMBER, WHATSAPP_NUMBER, EMAIL_ADDRESS } from "@/config/tracking";
 import { trackConversion, zapamtiAtribuciju, type VrstaKonverzije } from "@/lib/tracking";
 
@@ -37,9 +38,21 @@ function vrstaIzLinka(href: string): VrstaKonverzije | null {
 
 export function Analytics() {
   const [prikaziBanner, setPrikaziBanner] = useState(false);
+  const putanja = usePathname();
+
+  /**
+   * Portal za radnike nije marketinška stranica.
+   *
+   * Dvoje se ovdje gasi. Traka za kolačiće nema što tražiti u internom
+   * alatu i samo pokriva kartice. A hvatanje klikova na tel: brojalo bi
+   * svaki naš poziv klijentu kao konverziju iz oglasa — pa bi Google Ads
+   * pokazivao da oglasi donose pozive kojih nema.
+   */
+  const naPortalu = putanja?.startsWith("/portal") ?? false;
 
   // 1) pristanak + atribucija pri učitavanju
   useEffect(() => {
+    if (naPortalu) return;
     zapamtiAtribuciju();
     let spremljeno: string | null = null;
     try { spremljeno = localStorage.getItem(KLJUC_PRISTANAK); } catch { /* ignore */ }
@@ -48,10 +61,11 @@ export function Analytics() {
     } else {
       setPrikaziBanner(true);
     }
-  }, []);
+  }, [naPortalu]);
 
   // 2) centralno hvatanje klikova na tel:, wa.me i mailto:
   useEffect(() => {
+    if (naPortalu) return;
     const naKlik = (e: MouseEvent) => {
       const cilj = (e.target as HTMLElement | null)?.closest?.("a[href]");
       if (!cilj) return;
@@ -61,11 +75,11 @@ export function Analytics() {
     };
     document.addEventListener("click", naKlik, { capture: true });
     return () => document.removeEventListener("click", naKlik, { capture: true });
-  }, []);
+  }, [naPortalu]);
 
   const odluci = (izbor: Pristanak) => { postaviPristanak(izbor); setPrikaziBanner(false); };
 
-  if (!prikaziBanner) return null;
+  if (naPortalu || !prikaziBanner) return null;
 
   return (
     <div
