@@ -196,12 +196,7 @@ const TIPOVI = [
 ];
 
 
-const WHY = [
-  { title: "Radimo van radnog vremena", desc: "Nakon zatvaranja, noću, vikendom ili praznicima — bez ometanja vašeg poslovanja." },
-  { title: "Jednokratno ili redovito", desc: "Generalno čišćenje kad prostor treba temeljit zahvat, ili dolazak po dogovoru — kako vama odgovara." },
-  { title: "R1 račun", desc: "Izdajemo R1 za obrtnike, tvrtke i investitore. PDV uključen, bez skrivenih troškova." },
-  { title: "Vlastita oprema", desc: "Profesionalni strojevi, sredstva i ekipa koja zna što radi. Bez improvizacije." },
-];
+
 
 const FAQ = [
   {
@@ -510,43 +505,6 @@ export default function PoslovniProstoriPage() {
           </Reveal>
 
           <ProcessFlow koraci={STEPS} />
-        </div>
-      </section>
-
-      {/* ── ZAŠTO PRO CLEAN ── */}
-      <section className="border-y border-black/5 bg-white py-20 lg:py-28">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
-          <Reveal className="mb-14 lg:mb-16 max-w-2xl">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-4">Zašto Pro Clean</p>
-            <h2 className="font-semibold text-[#0A0A0A] text-[32px] lg:text-[44px] leading-[1.05] tracking-[-0.02em]" style={{ fontFamily: "var(--font-v3-display)" }}>
-              Standard kojem se<br />
-              <span className="italic font-normal text-[#3B82F6]">vraćaju klijenti.</span>
-            </h2>
-          </Reveal>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-12">
-            {WHY.map((it, i) => (
-              <Reveal key={it.title} delay={i * 120} variant="up">
-                <div className="group relative">
-                  <span
-                    className="absolute -top-3 left-0 h-[2px] w-8 bg-[#3B82F6] origin-left"
-                    style={{ animation: "pp-line-grow 800ms cubic-bezier(0.16,1,0.3,1) backwards", animationDelay: `${i * 120}ms` }}
-                  />
-                  <p className="text-[12px] text-[#3B82F6] tabular-nums mb-3 font-medium" style={{ fontFamily: "var(--font-v3-display)" }}>
-                    0{i + 1}
-                  </p>
-                  <h3 className="text-[20px] lg:text-[22px] text-[#0A0A0A] font-semibold mb-2 tracking-tight" style={{ fontFamily: "var(--font-v3-display)" }}>
-                    {it.title}
-                  </h3>
-                  <p className="text-[14px] text-[#3F3F3F] leading-[1.55]">
-                    {it.desc}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <style>{`@keyframes pp-line-grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }`}</style>
         </div>
       </section>
 

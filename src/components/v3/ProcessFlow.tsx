@@ -106,7 +106,7 @@ export function ProcessFlow({ koraci }: { koraci: Korak[] }) {
           stoje u jednom redu. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute left-0 top-[50px] hidden h-px w-full origin-left bg-gradient-to-r from-[#BFDBFE] via-[#3B82F6]/45 to-[#BFDBFE] lg:block"
+        className="pointer-events-none absolute left-0 top-[48px] hidden h-px w-full origin-left bg-gradient-to-r from-[#BFDBFE] via-[#3B82F6]/45 to-[#BFDBFE] lg:block"
         style={tracnica}
       />
 
@@ -114,27 +114,29 @@ export function ProcessFlow({ koraci }: { koraci: Korak[] }) {
         {koraci.map((k, i) => (
           <div
             key={k.n}
-            className="group relative h-full overflow-hidden rounded-[18px] bg-[#FAFAF7] px-4 py-6 hover:bg-white hover:shadow-[0_14px_34px_-16px_rgba(59,130,246,0.3)] sm:px-5 sm:py-7"
+            className="group relative flex h-full flex-col overflow-hidden rounded-[18px] bg-white px-4 pb-2 pt-6 shadow-[0_2px_14px_-6px_rgba(10,10,10,0.12)] ring-1 ring-black/[0.04] hover:shadow-[0_18px_40px_-18px_rgba(59,130,246,0.35)] hover:ring-[#BFDBFE] sm:px-6 sm:pb-3 sm:pt-7"
             style={plocica(i)}
           >
             <span
-              aria-hidden
-              className="pointer-events-none absolute -bottom-3 right-1 select-none text-[64px] font-bold leading-none text-[#3B82F6]/[0.07] transition-colors duration-300 group-hover:text-[#3B82F6]/[0.14] sm:text-[78px]"
-              style={{ fontFamily: "var(--font-v3-display)" }}
-            >
-              {k.n}
-            </span>
-
-            <span
-              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#3B82F6] shadow-sm ring-1 ring-black/5 group-hover:bg-[#3B82F6] group-hover:text-white"
+              className="relative inline-flex h-10 w-10 items-center justify-center text-[#3B82F6] transition-transform duration-300 group-hover:scale-110"
               style={krug(i)}
             >
               {k.icon}
             </span>
 
-            <h3 className="relative mt-4 text-[14px] font-semibold leading-snug text-[#0A0A0A] sm:text-[15.5px]">
+            <h3 className="relative mt-3 text-[14px] font-semibold leading-snug text-[#3B82F6] sm:mt-4 sm:text-[16px]">
               {k.title}
             </h3>
+
+            {/* Broj zatvara pločicu umjesto da lebdi iza teksta — kao u
+                predlošku, ali blijed da ne natkrili naslov. */}
+            <span
+              aria-hidden
+              className="relative mt-3 select-none text-[52px] font-bold leading-none text-[#0A0A0A]/[0.13] transition-colors duration-300 group-hover:text-[#3B82F6]/25 sm:text-[64px]"
+              style={{ fontFamily: "var(--font-v3-display)" }}
+            >
+              {k.n}
+            </span>
           </div>
         ))}
 
@@ -147,7 +149,7 @@ export function ProcessFlow({ koraci }: { koraci: Korak[] }) {
           <span
             key={`strelica-${k.n}`}
             aria-hidden
-            className="pointer-events-none absolute top-[42px] z-10 hidden -translate-x-1/2 text-[#3B82F6] lg:block"
+            className="pointer-events-none absolute top-[36px] z-10 hidden -translate-x-1/2 text-[#3B82F6]/70 lg:block"
             style={{
               left: `${((i + 1) / koraci.length) * 100}%`,
               opacity: vidljivo ? 1 : 0,
@@ -164,7 +166,7 @@ export function ProcessFlow({ koraci }: { koraci: Korak[] }) {
                 : {}),
             }}
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <path d="m9 6 6 6-6 6" />
             </svg>
           </span>
