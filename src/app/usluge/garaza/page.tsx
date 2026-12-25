@@ -171,6 +171,10 @@ export default function GarazaPage() {
 
       <GarazaShowcaseProvider
         images={[
+          "/images/photos/garaza/garaza-epoksi-prije.jpg",
+          "/images/photos/garaza/garaza-epoksi-poslije.jpg",
+          "/images/photos/garaza/garaza-prije-7.jpg",
+          "/images/photos/garaza/garaza-poslije-7.jpg",
           "/images/photos/garaza/garaza-prije.jpg",
           "/images/photos/garaza/garaza-poslije.jpg",
           "/images/photos/garaza/garaza-prije-6.jpg",
@@ -201,6 +205,8 @@ export default function GarazaPage() {
             <BeforeAfterGrid
               startIndex={0}
               pairs={[
+                { before: "/images/photos/garaza/garaza-epoksi-prije.jpg", after: "/images/photos/garaza/garaza-epoksi-poslije.jpg" },
+                { before: "/images/photos/garaza/garaza-prije-7.jpg", after: "/images/photos/garaza/garaza-poslije-7.jpg" },
                 { before: "/images/photos/garaza/garaza-prije.jpg", after: "/images/photos/garaza/garaza-poslije.jpg" },
                 { before: "/images/photos/garaza/garaza-prije-6.jpg", after: "/images/photos/garaza/garaza-poslije-6.jpg" },
                 { before: "/images/photos/garaza/garaza-prije-2.jpg", after: "/images/photos/garaza/garaza-poslije-2.jpg" },
@@ -265,7 +271,7 @@ export default function GarazaPage() {
           </Reveal>
           <Reveal variant="up" delay={100}>
             <WorkGallery
-              startIndex={10}
+              startIndex={14}
               images={[
                 { src: "/images/photos/garaza/garaza-rad-1.jpg", alt: "Kärcher stroj za strojno ribanje poda garaže — Pro Clean Zagreb" },
                 { src: "/images/photos/garaza/garaza-rad-2.jpg", alt: "Strojno pranje poda garaže s pjenom — Pro Clean Zagreb" },

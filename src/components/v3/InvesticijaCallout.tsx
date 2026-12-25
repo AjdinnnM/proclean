@@ -77,8 +77,8 @@ export function InvesticijaCallout() {
             transition: "opacity 800ms ease 350ms, transform 800ms cubic-bezier(0.16,1,0.3,1) 350ms",
           }}
         >
-          Redovito pranje garaže stvar je higijene i sigurnosti. Zaprljane površine, vlaga i organski otpad
-          stvaraju idealne uvjete za nametke i plijesan — probleme koje je višestruko skuplje sanirati nego spriječiti.
+          Garaža je prvo što stanari vide kad dođu doma i zadnje kad odlaze. Oprana garaža diže dojam
+          cijele zgrade, a pod koji se redovito pere traje duže od onog po kojem se godinama mlje pijesak.
         </p>
       </div>
     </section>
