@@ -300,14 +300,14 @@ export default function GarazaPage() {
             </p>
           </Reveal>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
             {PODOVI.map((pod, i) => (
               <Reveal key={pod.slug} delay={i * 80} variant="up" className="h-full">
                 <Link
                   href={`/usluge/garaza/podovi/${pod.slug}`}
                   className="group flex h-full flex-col rounded-[20px] overflow-hidden border border-black/5 bg-white hover:border-[#BFDBFE] hover:shadow-[0_20px_40px_-15px_rgba(59,130,246,0.2)] hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden">
+                  <div className="relative aspect-[3/2] overflow-hidden">
                     <Image
                       src={pod.slika}
                       alt={pod.slikaAlt}
@@ -315,20 +315,20 @@ export default function GarazaPage() {
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                       sizes="(min-width:1024px) 280px, (min-width:640px) 50vw, 100vw"
                     />
-                    <span className="absolute top-3 left-3 bg-white/95 backdrop-blur text-[#0A0A0A] text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                    <span className="absolute top-2 left-2 lg:top-3 lg:left-3 bg-white/95 backdrop-blur text-[#0A0A0A] text-[9px] lg:text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-full">
                       {pod.oznaka}
                     </span>
                   </div>
-                  <div className="flex flex-1 flex-col p-5">
+                  <div className="flex flex-1 flex-col p-3.5 lg:p-5">
                     <h3
-                      className="font-semibold text-[#0A0A0A] text-[17px] tracking-tight mb-2"
+                      className="font-semibold text-[#0A0A0A] text-[14.5px] lg:text-[17px] tracking-tight mb-1.5 lg:mb-2"
                       style={{ fontFamily: "var(--font-v3-display)" }}
                     >
                       {pod.naziv}
                     </h3>
-                    <p className="text-[13.5px] text-[#6B7280] leading-[1.6] flex-1">{pod.kratko}</p>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#3B82F6]">
-                      Više o ovom podu
+                    <p className="text-[12px] lg:text-[13.5px] text-[#6B7280] leading-[1.55] flex-1">{pod.kratko}</p>
+                    <span className="mt-3 lg:mt-4 inline-flex items-center gap-1.5 text-[12px] lg:text-[13px] font-semibold text-[#3B82F6]">
+                      <span className="lg:hidden">Više</span><span className="hidden lg:inline">Više o ovom podu</span>
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="group-hover:translate-x-0.5 transition-transform">
                         <path d="M5 12h14M12 5l7 7-7 7" />
                       </svg>

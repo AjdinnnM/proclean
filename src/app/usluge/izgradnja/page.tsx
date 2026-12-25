@@ -290,14 +290,16 @@ export default function IzgradnjaPage() {
             {[
               { before: "/images/photos/izgradnja/ciscenje-nakon-izgradnje-prije.jpg", after: "/images/photos/izgradnja/ciscenje-nakon-izgradnje-poslije.jpg" },
               { before: "/images/photos/izgradnja/ciscenje-novogradnje-prije.jpg", after: "/images/photos/izgradnja/ciscenje-novogradnje-poslije.jpg" },
-            ].map((pair, i) => (
+              { before: "/images/photos/izgradnja/ciscenje-wc-a-nakon-gradevinskih-radova-zagreb-prije.jpg", after: "/images/photos/izgradnja/ciscenje-wc-a-nakon-gradevinskih-radova-zagreb-poslije.jpg", opis: "WC nakon građevinskih radova", aspekt: "4/5" },
+              { before: "/images/photos/izgradnja/ciscenje-kade-nakon-gradevinskih-radova-zagreb-prije.jpg", after: "/images/photos/izgradnja/ciscenje-kade-nakon-gradevinskih-radova-zagreb-poslije.jpg", opis: "Kada nakon građevinskih radova", aspekt: "4/5" },
+            ].map((pair: { before: string; after: string; opis?: string; aspekt?: string }, i) => (
               <Reveal key={i} delay={i * 100} variant={i % 2 === 0 ? "left" : "right"}>
               <div className="rounded-[20px] overflow-hidden shadow-lg border border-gray-100">
-                <div className="flex relative" style={{ aspectRatio: "16/9" }}>
+                <div className="flex relative" style={{ aspectRatio: pair.aspekt ?? "16/9" }}>
                   <div className="relative w-1/2 overflow-hidden">
                     <Image
                       src={pair.before}
-                      alt="Prostor prije čišćenja"
+                      alt={`${pair.opis ?? "Prostor"} — prije čišćenja, Pro Clean Zagreb`}
                       fill
                       className="object-cover"
                       sizes="(min-width:1024px) 25vw, 50vw"
@@ -307,9 +309,9 @@ export default function IzgradnjaPage() {
                   <div className="relative w-1/2 overflow-hidden">
                     <Image
                       src={pair.after}
-                      alt="Prostor poslije čišćenja"
+                      alt={`${pair.opis ?? "Prostor"} — poslije čišćenja, Pro Clean Zagreb`}
                       fill
-                      className="object-cover object-right"
+                      className={pair.aspekt ? "object-cover" : "object-cover object-right"}
                       sizes="(min-width:1024px) 25vw, 50vw"
                     />
                   </div>
