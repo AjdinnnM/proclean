@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
-import { ProcessStepsAnimated } from "@/components/v3/ProcessStepsAnimated";
 import { TypewriterText } from "@/components/v3/TypewriterText";
 import { AnimatedChecklist } from "@/components/v3/AnimatedChecklist";
 import { ServiceIcon } from "@/components/ServiceIcon";
@@ -508,9 +507,9 @@ export default function PoslovniProstoriPage() {
       </section>
 
       {/* ── PROCESS ── */}
-      <section className="bg-white py-20 lg:py-24">
+      <section className="bg-white py-14 lg:py-18">
         <div className="max-w-6xl mx-auto px-5">
-          <Reveal className="text-center mb-12 max-w-xl mx-auto">
+          <Reveal className="text-center mb-10 max-w-xl mx-auto">
             <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-3">Naš proces</p>
             <h2 className="font-semibold text-[#0A0A0A] text-[28px] lg:text-[40px] leading-[1.05] tracking-[-0.02em]" style={{ fontFamily: "var(--font-v3-display)" }}>
               4 koraka do<br />
@@ -518,17 +517,13 @@ export default function PoslovniProstoriPage() {
             </h2>
           </Reveal>
 
-          <div className="md:hidden max-w-sm mx-auto">
-            <ProcessStepsAnimated steps={STEPS} />
-          </div>
-
-          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
             {STEPS.map((s, i) => (
-              <Reveal key={s.n} delay={i * 100} variant={i % 2 === 0 ? "left" : "right"}>
-                <div className="group bg-[#FAFAF7] rounded-[20px] p-7 border border-gray-100 hover:-translate-y-1.5 hover:shadow-xl hover:border-[#BFDBFE]/60 hover:bg-white transition-all duration-300 h-full cursor-default">
-                  <div className="font-extrabold text-6xl text-[#DBEAFE] group-hover:text-[#93C5FD] leading-none mb-4 select-none transition-colors duration-300">{s.n}</div>
-                  <h3 className="font-extrabold text-[#0A0A0A] text-base leading-snug mb-3">{s.title}</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{s.desc}</p>
+              <Reveal key={s.n} delay={i * 80} variant="up">
+                <div className="border-t border-black/10 pt-4">
+                  <div className="text-[13px] font-semibold text-[#3B82F6] mb-2 tabular-nums">{s.n}</div>
+                  <h3 className="font-semibold text-[#0A0A0A] text-[15px] leading-snug mb-1.5">{s.title}</h3>
+                  <p className="text-[13.5px] text-[#6B7280] leading-[1.6]">{s.desc}</p>
                 </div>
               </Reveal>
             ))}
