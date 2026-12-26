@@ -19,14 +19,6 @@ const SERVICES: { slug: string; title: string; desc: string; image: string; href
     tags: ["Podzemne i nadzemne", "Vlastita oprema"],
   },
   {
-    slug: "prozori",
-    title: "Pranje prozora",
-    desc: "Iznutra i izvana, na visini, za hotele, urede i privatne klijente.",
-    image: "/images/photos/prozori/pranje-prozora-stambena-zgrada.jpg",
-    href: "/usluge/prozori",
-    tags: ["Visine · Fasade", "Hoteli · Trgovine"],
-  },
-  {
     slug: "izgradnja",
     title: "Čišćenje nakon izgradnje",
     desc: "Spremno za useljenje — uklanjamo prašinu, boju, silikon i ostatke.",
@@ -41,6 +33,14 @@ const SERVICES: { slug: string; title: string; desc: string; image: string; href
     image: "/images/photos/cvjecarnica-skrinjaric.jpg",
     href: "/usluge/poslovni-prostori",
     tags: ["Generalno", "Jednokratno"],
+  },
+  {
+    slug: "prozori",
+    title: "Pranje prozora",
+    desc: "Iznutra i izvana, na visini, za hotele, urede i privatne klijente.",
+    image: "/images/photos/prozori/pranje-prozora-stambena-zgrada.jpg",
+    href: "/usluge/prozori",
+    tags: ["Visine · Fasade", "Hoteli · Trgovine"],
   },
 ];
 
