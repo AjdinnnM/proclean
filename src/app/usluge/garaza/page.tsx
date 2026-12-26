@@ -222,23 +222,16 @@ export default function GarazaPage() {
               <span className="italic font-normal text-[#3B82F6]">pranje garaže.</span>
             </h2>
 
-            <p className="text-[15px] lg:text-[17px] text-[#3F3F3F] leading-[1.7] mb-5">
-              Garažni pod skuplja sve što automobili donesu s ceste — pijesak, zimsku sol, prašinu od
-              kočnica i tragove guma. Metla to razmaže, ne skine. Stroj za ribanje radi drukčije:
-              nanosi sredstvo, četkom ga utrlja u pod i odmah usisa prljavu vodu, pa prostor iza nas
-              ostaje suh i prohodan, bez lokvi i bez blata po prilazu.
+            <p className="text-[17px] lg:text-[19px] text-[#3F3F3F] leading-[1.6] mb-5">
+              Metla pijesak samo razmaže. Stroj nanosi sredstvo, izriba pod i odmah usisa prljavu vodu —
+              iza nas je suho i prohodno.
             </p>
-            <p className="text-[15px] lg:text-[17px] text-[#3F3F3F] leading-[1.7] mb-5">
-              Jedan dolazak pokriva cijelu garažu, ne samo pod po sredini: rubove uz zidove i stupove
-              koje stroj ne doseže radimo ručno, skidamo paučinu s dostupnih instalacija, peremo
-              garažna vrata i rešetke te čistimo odvodne kanalice. Čista kanalica je razlog zašto se
-              garaža zimi ne pretvara u bazen kad se snijeg s automobila otopi.
+            <p className="text-[15px] lg:text-[16px] text-[#3F3F3F] leading-[1.65] mb-4">
+              Jedan dolazak pokriva cijelu garažu: pod, rubove uz zidove i stupove, paučinu, vrata,
+              rešetke i odvodne kanalice. Beton, epoksi i keramika.
             </p>
-            <p className="text-[15px] lg:text-[16px] text-[#3F3F3F] leading-[1.7] mb-8">
-              Radimo na betonu, epoksi premazu i keramici. Veće podzemne garaže čistimo u sekcijama,
-              red po red, pa stanari ne moraju sve automobile iseliti isti dan. Pristup rampi, vodu i
-              struju dogovorimo unaprijed s upraviteljem ili predstavnikom suvlasnika — na dan
-              čišćenja nema iznenađenja.
+            <p className="text-[15px] lg:text-[16px] text-[#3F3F3F] leading-[1.65] mb-8">
+              Veće garaže radimo u sekcijama, pa stanari ne moraju sve automobile iseliti isti dan.
             </p>
           </Reveal>
 
