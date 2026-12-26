@@ -213,88 +213,57 @@ export default function GarazaPage() {
 
       {/* ── ŠTO UKLJUČUJE STROJNO PRANJE GARAŽE ── */}
       <section className="bg-white py-16 lg:py-24">
-        <div className="max-w-6xl mx-auto px-5">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+        <div className="max-w-4xl mx-auto px-5">
+          <Reveal variant="up">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-4">Opseg posla</p>
+            <h2 className="font-semibold text-[#0A0A0A] text-[30px] lg:text-[44px] leading-[1.04] tracking-[-0.025em] mb-7" style={{ fontFamily: "var(--font-v3-display)" }}>
+              Što uključuje strojno<br />
+              <span className="italic font-normal text-[#3B82F6]">pranje garaže.</span>
+            </h2>
 
-            {/* Left — tekst */}
-            <Reveal variant="up">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-4">Opseg posla</p>
-              <h2 className="font-semibold text-[#0A0A0A] text-[30px] lg:text-[42px] leading-[1.04] tracking-[-0.025em] mb-6" style={{ fontFamily: "var(--font-v3-display)" }}>
-                Što uključuje strojno<br />
-                <span className="italic font-normal text-[#3B82F6]">pranje garaže.</span>
-              </h2>
+            <p className="text-[15px] lg:text-[17px] text-[#3F3F3F] leading-[1.7] mb-5">
+              Garažni pod skuplja sve što automobili donesu s ceste — pijesak, zimsku sol, prašinu od
+              kočnica i tragove guma. Metla to razmaže, ne skine. Stroj za ribanje radi drukčije:
+              nanosi sredstvo, četkom ga utrlja u pod i odmah usisa prljavu vodu, pa prostor iza nas
+              ostaje suh i prohodan, bez lokvi i bez blata po prilazu.
+            </p>
+            <p className="text-[15px] lg:text-[17px] text-[#3F3F3F] leading-[1.7] mb-5">
+              Jedan dolazak pokriva cijelu garažu, ne samo pod po sredini: rubove uz zidove i stupove
+              koje stroj ne doseže radimo ručno, skidamo paučinu s dostupnih instalacija, peremo
+              garažna vrata i rešetke te čistimo odvodne kanalice. Čista kanalica je razlog zašto se
+              garaža zimi ne pretvara u bazen kad se snijeg s automobila otopi.
+            </p>
+            <p className="text-[15px] lg:text-[16px] text-[#3F3F3F] leading-[1.7] mb-8">
+              Radimo na betonu, epoksi premazu i keramici. Veće podzemne garaže čistimo u sekcijama,
+              red po red, pa stanari ne moraju sve automobile iseliti isti dan. Pristup rampi, vodu i
+              struju dogovorimo unaprijed s upraviteljem ili predstavnikom suvlasnika — na dan
+              čišćenja nema iznenađenja.
+            </p>
+          </Reveal>
 
-              <p className="text-[15px] lg:text-[16px] text-[#3F3F3F] leading-[1.7] mb-5">
-                Garažni pod skuplja sve što automobili donesu s ceste — pijesak, zimsku sol, prašinu od
-                kočnica i tragove guma. Metla to razmaže, ne skine. Stroj za ribanje radi drukčije:
-                nanosi sredstvo, četkom ga utrlja u pod i odmah usisa prljavu vodu, pa prostor iza nas
-                ostaje suh i prohodan, bez lokvi i bez blata po prilazu.
-              </p>
-              <p className="text-[15px] lg:text-[16px] text-[#3F3F3F] leading-[1.7] mb-5">
-                Jedan dolazak pokriva cijelu garažu, ne samo pod po sredini: rubove uz zidove i stupove
-                koje stroj ne doseže radimo ručno, skidamo paučinu s dostupnih instalacija, peremo
-                garažna vrata i rešetke te čistimo odvodne kanalice. Čista kanalica je razlog zašto se
-                garaža zimi ne pretvara u bazen kad se snijeg s automobila otopi.
-              </p>
-              <p className="text-[14px] lg:text-[15px] text-[#3F3F3F] leading-[1.7] mb-7">
-                Radimo na betonu, epoksi premazu i keramici. Veće podzemne garaže čistimo u sekcijama,
-                red po red, pa stanari ne moraju sve automobile iseliti isti dan. Pristup rampi, vodu i
-                struju dogovorimo unaprijed s upraviteljem ili predstavnikom suvlasnika — na dan
-                čišćenja nema iznenađenja.
-              </p>
-
-              <div className="flex flex-wrap gap-3">
-                <a href="/kontakt" className="inline-flex items-center gap-2 bg-[#3B82F6] text-white font-medium px-6 py-3.5 rounded-full text-[14px] hover:bg-[#2563EB] active:scale-[0.97] transition-all shadow-[0_0_30px_-10px_rgba(59,130,246,0.6)]">
-                  Zatraži ponudu za garažu
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <Link href="/usluge/strojno" className="inline-flex items-center gap-2 bg-white text-[#0A0A0A] font-medium px-5 py-3.5 rounded-full text-[14px] border border-black/10 hover:border-[#3B82F6]/40 transition-all">
-                  Skladišta i hale
-                </Link>
+          <Reveal variant="up" delay={120}>
+            <div className="rounded-[18px] bg-[#FAFAF7] border border-gray-100 p-6 lg:p-7 mb-9">
+              <div className="flex items-start gap-3.5">
+                <span className="mt-0.5 h-7 w-7 rounded-full bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 8v5" /><path d="M12 16.5h.01" /><circle cx="12" cy="12" r="9" /></svg>
+                </span>
+                <p className="text-[14px] lg:text-[15px] text-[#3F3F3F] leading-[1.65]">
+                  <span className="font-semibold text-[#0A0A0A]">Bez visokotlačnog perača.</span>{" "}
+                  Jak mlaz skida epoksi premaz i obojane oznake parkirnih mjesta brže nego što ih
+                  očisti, a vodu samo rastjera po garaži. Zato ribamo strojem koji vodu odmah pokupi.
+                </p>
               </div>
-            </Reveal>
+            </div>
+          </Reveal>
 
-            {/* Right — popis + napomena */}
-            <Reveal variant="up" delay={120}>
-              <div className="rounded-[24px] bg-[#FAFAF7] border border-gray-100 p-7 lg:p-9">
-                <h3 className="font-semibold text-[#0A0A0A] text-[18px] mb-6" style={{ fontFamily: "var(--font-v3-display)" }}>
-                  U svakom dolasku
-                </h3>
-                <ul className="grid gap-3 mb-8">
-                  {[
-                    "Strojno metenje i skupljanje krupnog otpada",
-                    "Strojno ribanje poda — beton, epoksi, keramika",
-                    "Rubovi, kutovi i okolina stupova — ručno",
-                    "Uklanjanje paučine s dostupnih instalacija",
-                    "Pranje garažnih vrata i rešetki",
-                    "Čišćenje dostupnih odvodnih kanalica",
-                    "Usisavanje vode — pod ostaje suh",
-                    "Rad u sekcijama kad garaža mora ostati u upotrebi",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-[14px] text-[#0A0A0A]">
-                      <span className="mt-0.5 h-5 w-5 rounded-full bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                      </span>
-                      <span className="font-medium leading-snug">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="rounded-[16px] bg-white border border-gray-100 p-5">
-                  <div className="flex items-start gap-3">
-                    <span className="mt-0.5 h-6 w-6 rounded-full bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 8v5" /><path d="M12 16.5h.01" /><circle cx="12" cy="12" r="9" /></svg>
-                    </span>
-                    <p className="text-[13.5px] text-[#3F3F3F] leading-[1.6]">
-                      <span className="font-semibold text-[#0A0A0A]">Bez visokotlačnog perača.</span>{" "}
-                      Jak mlaz skida epoksi premaz i obojane oznake parkirnih mjesta brže nego što ih
-                      očisti, a vodu samo rastjera po garaži. Zato ribamo strojem koji vodu odmah pokupi.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
+          <Reveal variant="up" delay={200}>
+            <div className="flex flex-wrap gap-3">
+              <a href="/kontakt" className="inline-flex items-center gap-2 bg-[#3B82F6] text-white font-medium px-6 py-3.5 rounded-full text-[14px] hover:bg-[#2563EB] active:scale-[0.97] transition-all shadow-[0_0_30px_-10px_rgba(59,130,246,0.6)]">
+                Zatraži ponudu za garažu
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </Reveal>
         </div>
       </section>
 
