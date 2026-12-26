@@ -59,8 +59,8 @@ const FAQ = [
 
 const RAZLOZI = [
   {
-    title: "Higijena, ne kozmetika",
-    desc: "Garaža u kojoj se godinama skuplja prašina, lišće i ostaci oko kanti za smeće prestaje biti samo prljava. Postaje ugodno mjesto za insekte i glodavce, a miris vlage se zadrži u hodnicima i dizalu. Redovito pranje im oduzima i hranu i zaklon — prije nego što zatreba deratizacija.",
+    title: "Higijena",
+    desc: "Prašina, lišće i vlaga privlače insekte i glodavce. Pranje im uzima zaklon.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M20.8 6.6a5.5 5.5 0 0 0-7.8 0L12 7.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 23l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" />
@@ -68,8 +68,8 @@ const RAZLOZI = [
     ),
   },
   {
-    title: "Manje kvarova i poplava",
-    desc: "Kanalice i rešetke se pune pijeskom i lišćem dok se voda jednog dana ne počne skupljati po podu. Instalacije koje onda stoje u vlazi — razvodne kutije, cijevi, pumpe — kvare se prije vremena, a popravak u garaži nikad nije jeftin. Čišćenje dostupnih odvoda dio je svakog našeg dolaska.",
+    title: "Manje kvarova",
+    desc: "Začepljene kanalice znače vodu po podu. Instalacije u vlazi kvare se prije vremena.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2.7s5.5 5.4 5.5 9.3a5.5 5.5 0 0 1-11 0C6.5 8.1 12 2.7 12 2.7z" />
@@ -77,8 +77,8 @@ const RAZLOZI = [
     ),
   },
   {
-    title: "Pod koji traje duže",
-    desc: "Pijesak i zimska sol koji ostanu na podu rade kao brusni papir pod gumama. Epoksi premaz se izlizava u tragovima, a beton počinje prašiti i mrviti se oko odvoda. Redovito ribanje skida abraziv prije nego što napravi štetu koja se popravlja samo novim premazom — a to je trošak drugog reda veličine.",
+    title: "Pod traje duže",
+    desc: "Pijesak i sol troše epoksi kao brusni papir. Novi premaz košta puno više od pranja.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="m12 3 9 5-9 5-9-5 9-5z" /><path d="m3 13 9 5 9-5" />
@@ -86,8 +86,8 @@ const RAZLOZI = [
     ),
   },
   {
-    title: "Dojam cijele zgrade",
-    desc: "Garaža je prvo što stanari vide kad dođu doma i zadnje kad odlaze. Čist pod, bez paučine i bez mirisa vlage, mijenja dojam zgrade više nego većina ulaganja u zajedničke prostore — i kod stanara, i kod onih koji dolaze razgledati stan.",
+    title: "Dojam zgrade",
+    desc: "Garaža je prvo što stanari vide kad dođu doma.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="m11 3 1.7 4.6L17 9l-4.3 1.4L11 15l-1.7-4.6L5 9l4.3-1.4z" /><path d="M18 14v4" /><path d="M16 16h4" />
@@ -404,10 +404,9 @@ export default function GarazaPage() {
               Zašto se garaža pere<br />
               <span className="italic font-normal text-[#3B82F6]">prije nego što se vidi da treba.</span>
             </h2>
-            <p className="text-[15px] lg:text-[16px] text-[#3F3F3F] leading-[1.7]">
-              Garaža koja se pere dvaput godišnje gotova je za pola vremena one koja se nije prala
-              godinama — i ispadne jeftinija po kvadratu. Prljavština koja godinama stoji ulazi u pore
-              betona i više se ne skida u jednom prolazu.
+            <p className="text-[16px] lg:text-[18px] text-[#3F3F3F] leading-[1.6]">
+              Garaža koja se pere dvaput godišnje gotova je za pola vremena — i ispada jeftinija po
+              kvadratu.
             </p>
           </Reveal>
 
@@ -421,7 +420,7 @@ export default function GarazaPage() {
                   <h3 className="font-semibold text-[#0A0A0A] text-[19px] mb-3 tracking-tight" style={{ fontFamily: "var(--font-v3-display)" }}>
                     {r.title}
                   </h3>
-                  <p className="text-[14px] text-[#3F3F3F] leading-[1.65]">{r.desc}</p>
+                  <p className="text-[14.5px] text-[#3F3F3F] leading-[1.6]">{r.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -434,15 +433,9 @@ export default function GarazaPage() {
                 <h3 className="font-semibold text-[#0A0A0A] text-[19px] mb-4 tracking-tight" style={{ fontFamily: "var(--font-v3-display)" }}>
                   Strojevi su naši
                 </h3>
-                <p className="text-[14px] text-[#3F3F3F] leading-[1.7] mb-4">
-                  Strojeve i sredstva kupujemo, ne iznajmljujemo po potrebi. To znači da dolazimo s
-                  opremom koju poznajemo i koja odgovara podlozi — četka za epoksi nije ista kao za goli
-                  beton, a kriva kombinacija ostavlja tragove koje poslije nitko ne skida.
-                </p>
-                <p className="text-[14px] text-[#3F3F3F] leading-[1.7]">
-                  Ljudi koji ih voze rade s njima svaki dan. Nema dana izgubljenog na dogovaranje
-                  najma, nema dodatne stavke za opremu na računu i nema čekanja ako stroj treba
-                  zamijeniti usred posla.
+                <p className="text-[14.5px] text-[#3F3F3F] leading-[1.65]">
+                  Strojeve i sredstva imamo svoje. Četka za epoksi nije ista kao za goli beton — dolazimo
+                  s pravom. Bez najma, bez dodatne stavke na računu.
                 </p>
               </div>
 
@@ -450,19 +443,22 @@ export default function GarazaPage() {
                 <h3 className="font-semibold text-[#0A0A0A] text-[19px] mb-4 tracking-tight" style={{ fontFamily: "var(--font-v3-display)" }}>
                   Kako se računa cijena
                 </h3>
-                <p className="text-[14px] text-[#3F3F3F] leading-[1.7] mb-4">
-                  Cijena ide po kvadratu i ovisi o dvije stvari: koliko je garaža velika i u kakvom je
-                  stanju pod. Veća površina znači nižu cijenu po m², a pod koji se nije prao godinama
-                  traži više prolaza strojem pa je skuplji od onog koji se održava.
-                </p>
-                <p className="text-[14px] text-[#3F3F3F] leading-[1.7] mb-5">
-                  Za redovno održavanje — dva ili četiri puta godišnje — cijena po kvadratu je niža nego
-                  za jednokratno čišćenje. Stambenim zajednicama i upraviteljima izdajemo R1 račun bez
-                  naknade.
-                </p>
-                <p className="text-[13.5px] text-[#0A0A0A] font-medium leading-[1.6]">
-                  Pošaljite kvadraturu, tip poda i par fotografija — ponudu dobivate unutar 24 sata, bez
-                  obaveze.
+                <ul className="grid gap-2.5 mb-5">
+                  {[
+                    "Cijena ide po kvadratu.",
+                    "Veća garaža — niža cijena po m².",
+                    "Zapušten pod traži više prolaza, pa je skuplji.",
+                    "Redovno održavanje jeftinije od jednokratnog.",
+                    "R1 račun bez naknade.",
+                  ].map((t) => (
+                    <li key={t} className="flex items-start gap-2.5 text-[14.5px] text-[#3F3F3F]">
+                      <span className="mt-[7px] h-1.5 w-1.5 rounded-full bg-[#3B82F6] shrink-0" />
+                      <span className="leading-[1.5]">{t}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-[14px] text-[#0A0A0A] font-medium leading-[1.55]">
+                  Pošaljite kvadraturu i par fotografija — ponuda u 24 sata.
                 </p>
               </div>
             </div>
@@ -474,14 +470,8 @@ export default function GarazaPage() {
               <h3 className="font-semibold text-[#0A0A0A] text-[18px] mb-3" style={{ fontFamily: "var(--font-v3-display)" }}>
                 Koje garaže peremo
               </h3>
-              <p className="text-[14px] text-[#3F3F3F] leading-[1.7] mb-6">
-                Podzemne garaže stambenih zgrada i novogradnji, nadzemne i etažne garaže, pojedinačna
-                garažna mjesta, garaže poslovnih zgrada i hotela te privatne garaže uz kuću. Za
-                skladišta, hale i radionice pogledajte{" "}
-                <Link href="/usluge/strojno" className="text-[#3B82F6] font-medium hover:underline">
-                  strojno pranje podova
-                </Link>
-                , a nakon radova u zgradi{" "}
+              <p className="text-[14.5px] text-[#3F3F3F] leading-[1.6] mb-6">
+                Od podzemnih garaža stambenih zgrada do privatne garaže uz kuću. Nakon radova u zgradi{" "}
                 <Link href="/usluge/izgradnja" className="text-[#3B82F6] font-medium hover:underline">
                   čišćenje nakon izgradnje
                 </Link>
