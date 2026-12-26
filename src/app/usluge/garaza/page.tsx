@@ -242,21 +242,6 @@ export default function GarazaPage() {
             </p>
           </Reveal>
 
-          <Reveal variant="up" delay={120}>
-            <div className="rounded-[18px] bg-[#FAFAF7] border border-gray-100 p-6 lg:p-7 mb-9">
-              <div className="flex items-start gap-3.5">
-                <span className="mt-0.5 h-7 w-7 rounded-full bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 8v5" /><path d="M12 16.5h.01" /><circle cx="12" cy="12" r="9" /></svg>
-                </span>
-                <p className="text-[14px] lg:text-[15px] text-[#3F3F3F] leading-[1.65]">
-                  <span className="font-semibold text-[#0A0A0A]">Bez visokotlačnog perača.</span>{" "}
-                  Jak mlaz skida epoksi premaz i obojane oznake parkirnih mjesta brže nego što ih
-                  očisti, a vodu samo rastjera po garaži. Zato ribamo strojem koji vodu odmah pokupi.
-                </p>
-              </div>
-            </div>
-          </Reveal>
-
           <Reveal variant="up" delay={200}>
             <div className="flex flex-wrap gap-3">
               <a href="/kontakt" className="inline-flex items-center gap-2 bg-[#3B82F6] text-white font-medium px-6 py-3.5 rounded-full text-[14px] hover:bg-[#2563EB] active:scale-[0.97] transition-all shadow-[0_0_30px_-10px_rgba(59,130,246,0.6)]">
