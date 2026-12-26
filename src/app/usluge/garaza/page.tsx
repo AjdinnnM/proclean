@@ -434,8 +434,8 @@ export default function GarazaPage() {
                   Strojevi su naši
                 </h3>
                 <p className="text-[14.5px] text-[#3F3F3F] leading-[1.65]">
-                  Strojeve i sredstva imamo svoje. Četka za epoksi nije ista kao za goli beton — dolazimo
-                  s pravom. Bez najma, bez dodatne stavke na računu.
+                  Strojeve i sredstva imamo svoje. Četka za epoksi nije ista kao ona za goli beton, pa
+                  donosimo onu koja odgovara vašem podu. Bez najma, bez dodatne stavke na računu.
                 </p>
               </div>
 
