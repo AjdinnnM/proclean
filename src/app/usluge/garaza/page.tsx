@@ -6,6 +6,8 @@ import { Reveal } from "@/components/Reveal";
 import { TypewriterText } from "@/components/v3/TypewriterText";
 import { InvesticijaCallout } from "@/components/v3/InvesticijaCallout";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { ProcessFlow } from "@/components/v3/ProcessFlow";
+import { KORACI } from "@/content/proces-koraka";
 import { SITE_URL, abs } from "@/lib/site-url";
 import { faqJsonLd } from "@/lib/schema";
 
@@ -55,47 +57,19 @@ const FAQ = [
   { q: "Mogu li dobiti R1 račun?", a: "Da. Izdajemo R1 za tvrtke, stambene zajednice i upravitelje zgrada bez naknade." },
 ];
 
-/**
- * Cetiri koraka — pisani za garazu, ne opcenito.
- * Opci KORACI iz src/content stoje na drugim stranicama; ovdje su
- * rampa, kvadratura i rad u sekcijama ono sto klijenta zanima.
- */
-const KORACI_GARAZA = [
-  {
-    n: "1",
-    title: "Opišete prostor",
-    desc: "Kvadratura, tip poda i par fotografija mobitelom. Iz toga vidimo koji stroj treba, koliko ljudi i koliko dugo.",
-  },
-  {
-    n: "2",
-    title: "Ponuda u 24 sata",
-    desc: "Dobivate cijenu i okvirno trajanje. Za veće podzemne garaže prvo izađemo na teren i pogledamo pod.",
-  },
-  {
-    n: "3",
-    title: "Termin i pristup",
-    desc: "Dogovaramo rampu, vodu i struju s upraviteljem. Radimo i izvan uobičajenog radnog vremena da garaža ne stoji zatvorena.",
-  },
-  {
-    n: "4",
-    title: "Čišćenje i pregled",
-    desc: "Kad završimo, prolazimo garažu s vama ili s predstavnikom suvlasnika i rješavamo sve prije nego što spremimo opremu.",
-  },
-];
-
 const RAZLOZI = [
   {
-    title: "Pod koji traje duže",
-    desc: "Pijesak i zimska sol koji ostanu na podu rade kao brusni papir pod gumama. Epoksi premaz se izlizava u tragovima, a beton počinje prašiti. Redovito ribanje skida abraziv prije nego što napravi štetu koja se popravlja samo novim premazom.",
+    title: "Higijena, ne kozmetika",
+    desc: "Garaža u kojoj se godinama skuplja prašina, lišće i ostaci oko kanti za smeće prestaje biti samo prljava. Postaje ugodno mjesto za insekte i glodavce, a miris vlage se zadrži u hodnicima i dizalu. Redovito pranje im oduzima i hranu i zaklon — prije nego što zatreba deratizacija.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m12 3 9 5-9 5-9-5 9-5z" /><path d="m3 13 9 5 9-5" />
+        <path d="M20.8 6.6a5.5 5.5 0 0 0-7.8 0L12 7.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 23l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" />
       </svg>
     ),
   },
   {
-    title: "Odvodi koji rade",
-    desc: "Kanalice i rešetke se pune pijeskom i lišćem dok se jednog dana voda ne počne skupljati po podu. Čišćenje dostupnih odvoda dio je svakog našeg dolaska — izlazi jeftinije od intervencije kad garažu zalije.",
+    title: "Manje kvarova i poplava",
+    desc: "Kanalice i rešetke se pune pijeskom i lišćem dok se voda jednog dana ne počne skupljati po podu. Instalacije koje onda stoje u vlazi — razvodne kutije, cijevi, pumpe — kvare se prije vremena, a popravak u garaži nikad nije jeftin. Čišćenje dostupnih odvoda dio je svakog našeg dolaska.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2.7s5.5 5.4 5.5 9.3a5.5 5.5 0 0 1-11 0C6.5 8.1 12 2.7 12 2.7z" />
@@ -103,8 +77,17 @@ const RAZLOZI = [
     ),
   },
   {
+    title: "Pod koji traje duže",
+    desc: "Pijesak i zimska sol koji ostanu na podu rade kao brusni papir pod gumama. Epoksi premaz se izlizava u tragovima, a beton počinje prašiti i mrviti se oko odvoda. Redovito ribanje skida abraziv prije nego što napravi štetu koja se popravlja samo novim premazom — a to je trošak drugog reda veličine.",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m12 3 9 5-9 5-9-5 9-5z" /><path d="m3 13 9 5 9-5" />
+      </svg>
+    ),
+  },
+  {
     title: "Dojam cijele zgrade",
-    desc: "Garaža je prvo što stanari vide kad dođu doma i zadnje kad odlaze. Čist pod, bez paučine i bez mirisa vlage, mijenja dojam zgrade više nego većina ulaganja u zajedničke prostore.",
+    desc: "Garaža je prvo što stanari vide kad dođu doma i zadnje kad odlaze. Čist pod, bez paučine i bez mirisa vlage, mijenja dojam zgrade više nego većina ulaganja u zajedničke prostore — i kod stanara, i kod onih koji dolaze razgledati stan.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="m11 3 1.7 4.6L17 9l-4.3 1.4L11 15l-1.7-4.6L5 9l4.3-1.4z" /><path d="M18 14v4" /><path d="M16 16h4" />
@@ -428,28 +411,18 @@ export default function GarazaPage() {
       </section>
       </GarazaShowcaseProvider>
 
-      {/* ── KAKO TEČE DAN ČIŠĆENJA ── */}
-      <section className="bg-white py-20 lg:py-24">
+      {/* ── PROCESS ── */}
+      <section className="bg-white py-14 lg:py-18">
         <div className="max-w-6xl mx-auto px-5">
-          <Reveal className="text-center mb-12 max-w-xl mx-auto">
+          <Reveal className="text-center mb-10 max-w-xl mx-auto">
             <p className="text-[11px] uppercase tracking-[0.18em] text-[#3B82F6] font-medium mb-3">Naš proces</p>
             <h2 className="font-semibold text-[#0A0A0A] text-[28px] lg:text-[40px] leading-[1.05] tracking-[-0.02em]" style={{ fontFamily: "var(--font-v3-display)" }}>
-              Kako teče dan<br />
-              <span className="italic font-normal text-[#3B82F6]">čišćenja garaže.</span>
+              4 koraka do<br />
+              <span className="italic font-normal text-[#3B82F6]">čiste garaže.</span>
             </h2>
           </Reveal>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {KORACI_GARAZA.map((s, i) => (
-              <Reveal key={s.n} delay={i * 100} variant={i % 2 === 0 ? "left" : "right"}>
-                <div className="group bg-[#FAFAF7] rounded-[20px] p-7 border border-gray-100 hover:-translate-y-1.5 hover:shadow-xl hover:border-[#BFDBFE]/60 hover:bg-white transition-all duration-300 h-full cursor-default">
-                  <div className="font-extrabold text-6xl text-[#DBEAFE] group-hover:text-[#93C5FD] leading-none mb-4 select-none transition-colors duration-300">{s.n}</div>
-                  <h3 className="font-extrabold text-[#0A0A0A] text-base leading-snug mb-3">{s.title}</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{s.desc}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <ProcessFlow koraci={KORACI} />
         </div>
       </section>
 
@@ -469,7 +442,7 @@ export default function GarazaPage() {
             </p>
           </Reveal>
 
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid md:grid-cols-2 gap-5">
             {RAZLOZI.map((r, i) => (
               <Reveal key={r.title} delay={i * 110} variant="up">
                 <div className="h-full bg-white rounded-[20px] border border-gray-100 p-7 lg:p-8">
@@ -484,6 +457,47 @@ export default function GarazaPage() {
               </Reveal>
             ))}
           </div>
+
+          {/* Oprema i cijena */}
+          <Reveal variant="up" delay={160}>
+            <div className="mt-12 grid lg:grid-cols-2 gap-5">
+              <div className="h-full bg-white rounded-[20px] border border-gray-100 p-7 lg:p-9">
+                <h3 className="font-semibold text-[#0A0A0A] text-[19px] mb-4 tracking-tight" style={{ fontFamily: "var(--font-v3-display)" }}>
+                  Strojevi su naši
+                </h3>
+                <p className="text-[14px] text-[#3F3F3F] leading-[1.7] mb-4">
+                  Strojeve i sredstva kupujemo, ne iznajmljujemo po potrebi. To znači da dolazimo s
+                  opremom koju poznajemo i koja odgovara podlozi — četka za epoksi nije ista kao za goli
+                  beton, a kriva kombinacija ostavlja tragove koje poslije nitko ne skida.
+                </p>
+                <p className="text-[14px] text-[#3F3F3F] leading-[1.7]">
+                  Ljudi koji ih voze rade s njima svaki dan. Nema dana izgubljenog na dogovaranje
+                  najma, nema dodatne stavke za opremu na računu i nema čekanja ako stroj treba
+                  zamijeniti usred posla.
+                </p>
+              </div>
+
+              <div className="h-full rounded-[20px] border border-[#BFDBFE] bg-[#EFF6FF] p-7 lg:p-9">
+                <h3 className="font-semibold text-[#0A0A0A] text-[19px] mb-4 tracking-tight" style={{ fontFamily: "var(--font-v3-display)" }}>
+                  Kako se računa cijena
+                </h3>
+                <p className="text-[14px] text-[#3F3F3F] leading-[1.7] mb-4">
+                  Cijena ide po kvadratu i ovisi o dvije stvari: koliko je garaža velika i u kakvom je
+                  stanju pod. Veća površina znači nižu cijenu po m², a pod koji se nije prao godinama
+                  traži više prolaza strojem pa je skuplji od onog koji se održava.
+                </p>
+                <p className="text-[14px] text-[#3F3F3F] leading-[1.7] mb-5">
+                  Za redovno održavanje — dva ili četiri puta godišnje — cijena po kvadratu je niža nego
+                  za jednokratno čišćenje. Stambenim zajednicama i upraviteljima izdajemo R1 račun bez
+                  naknade.
+                </p>
+                <p className="text-[13.5px] text-[#0A0A0A] font-medium leading-[1.6]">
+                  Pošaljite kvadraturu, tip poda i par fotografija — ponudu dobivate unutar 24 sata, bez
+                  obaveze.
+                </p>
+              </div>
+            </div>
+          </Reveal>
 
           {/* Tipovi garaža — interna poveznica + ključne riječi */}
           <Reveal variant="up" delay={200}>
