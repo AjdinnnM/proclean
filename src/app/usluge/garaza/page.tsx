@@ -281,8 +281,6 @@ export default function GarazaPage() {
           "/images/photos/garaza/ciscenje-garaznog-mjesta-zagreb-poslije.jpg",
           "/images/photos/garaza/ciscenje-keramickih-ploca-u-garazi-zagreb-prije.jpg",
           "/images/photos/garaza/ciscenje-keramickih-ploca-u-garazi-zagreb-poslije.jpg",
-          "/images/photos/garaza/strojno-pranje-epoksi-poda-garaze-zagreb-prije.jpg",
-          "/images/photos/garaza/strojno-pranje-epoksi-poda-garaze-zagreb-poslije.jpg",
           "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-1.jpg",
           "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-2.jpg",
           "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-3.jpg",
@@ -308,7 +306,6 @@ export default function GarazaPage() {
                 { before: "/images/photos/garaza/strojno-pranje-podzemne-garaze-zagreb-prije.jpg", after: "/images/photos/garaza/strojno-pranje-podzemne-garaze-zagreb-poslije.jpg", opis: "Podzemna garaža stambene zgrade u Zagrebu" },
                 { before: "/images/photos/garaza/ciscenje-garaznog-mjesta-zagreb-prije.jpg", after: "/images/photos/garaza/ciscenje-garaznog-mjesta-zagreb-poslije.jpg", opis: "Garažno mjesto s motociklima" },
                 { before: "/images/photos/garaza/ciscenje-keramickih-ploca-u-garazi-zagreb-prije.jpg", after: "/images/photos/garaza/ciscenje-keramickih-ploca-u-garazi-zagreb-poslije.jpg", opis: "Prilaz i rampa podzemne garaže" },
-                { before: "/images/photos/garaza/strojno-pranje-epoksi-poda-garaze-zagreb-prije.jpg", after: "/images/photos/garaza/strojno-pranje-epoksi-poda-garaze-zagreb-poslije.jpg", opis: "Garažni hodnik sa zaštitnim rubnjacima" },
               ]}
             />
           </Reveal>
@@ -368,7 +365,7 @@ export default function GarazaPage() {
           </Reveal>
           <Reveal variant="up" delay={100}>
             <WorkGallery
-              startIndex={12}
+              startIndex={10}
               images={[
                 { src: "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-1.jpg", alt: "Kärcher stroj za strojno ribanje poda garaže — Pro Clean Zagreb" },
                 { src: "/images/photos/garaza/strojno-pranje-garaze-zagreb-stroj-2.jpg", alt: "Strojno pranje poda garaže s pjenom — Pro Clean Zagreb" },
