@@ -7,6 +7,7 @@ import { TypewriterText } from "@/components/v3/TypewriterText";
 import { InvesticijaCallout } from "@/components/v3/InvesticijaCallout";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { ProcessFlow } from "@/components/v3/ProcessFlow";
+import { RazloziGrid } from "@/components/v3/RazloziGrid";
 import { KORACI } from "@/content/proces-koraka";
 import { SITE_URL, abs } from "@/lib/site-url";
 import { faqJsonLd } from "@/lib/schema";
@@ -410,25 +411,11 @@ export default function GarazaPage() {
             </p>
           </Reveal>
 
-          <div className="grid md:grid-cols-2 gap-5">
-            {RAZLOZI.map((r, i) => (
-              <Reveal key={r.title} delay={i * 110} variant="up">
-                <div className="h-full bg-white rounded-[20px] border border-gray-100 p-7 lg:p-8">
-                  <span className="h-11 w-11 rounded-[14px] bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center mb-5">
-                    {r.icon}
-                  </span>
-                  <h3 className="font-semibold text-[#0A0A0A] text-[19px] mb-3 tracking-tight" style={{ fontFamily: "var(--font-v3-display)" }}>
-                    {r.title}
-                  </h3>
-                  <p className="text-[14.5px] text-[#3F3F3F] leading-[1.6]">{r.desc}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <RazloziGrid razlozi={RAZLOZI} />
 
           {/* Oprema i cijena */}
-          <Reveal variant="up" delay={160}>
-            <div className="mt-12 grid lg:grid-cols-2 gap-5">
+          <div className="mt-12 grid lg:grid-cols-2 gap-5">
+            <Reveal variant="left" className="h-full">
               <div className="h-full bg-white rounded-[20px] border border-gray-100 p-7 lg:p-9">
                 <h3 className="font-semibold text-[#0A0A0A] text-[19px] mb-4 tracking-tight" style={{ fontFamily: "var(--font-v3-display)" }}>
                   Strojevi su naši
@@ -439,6 +426,9 @@ export default function GarazaPage() {
                 </p>
               </div>
 
+            </Reveal>
+
+            <Reveal variant="right" delay={110} className="h-full">
               <div className="h-full rounded-[20px] border border-[#BFDBFE] bg-[#EFF6FF] p-7 lg:p-9">
                 <h3 className="font-semibold text-[#0A0A0A] text-[19px] mb-4 tracking-tight" style={{ fontFamily: "var(--font-v3-display)" }}>
                   Kako se računa cijena
@@ -461,8 +451,8 @@ export default function GarazaPage() {
                   Pošaljite kvadraturu i par fotografija — ponuda u 24 sata.
                 </p>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
           {/* Tipovi garaža — interna poveznica + ključne riječi */}
           <Reveal variant="up" delay={200}>
